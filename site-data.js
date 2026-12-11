@@ -83,7 +83,7 @@ window.SITE_DATA = {
         "Fully coupled thermo–hydro–mechanical–chemical modeling of pore–fracture seepage, thermal cracking, and fault activation in EGS.",
       detailDesc:
         "We integrate continuous–discontinuous pore–fracture seepage and thermal-cracking heat transport into node-binding FDEM to simulate cold-fluid injection, thermal fracturing, and fault reactivation in deep geothermal reservoirs and unconventional shale formations.",
-      figure: "assets/egs-thm-coupling.png",
+      figure: "assets/egs-thm-coupling.png?v=hd",
       figureCaption:
         "Coupled thermo–hydro–mechanical (THM) and fracturing interactions in an enhanced geothermal system (EGS) reservoir, linking solid deformation/contact, hydraulic and thermal fracturing, pore–fracture seepage, and heat transfer.",
       methods: ["THMC Coupling", "Pore–Fracture Seepage", "Thermal Cracking", "Fault Activation"],
@@ -108,7 +108,7 @@ window.SITE_DATA = {
         "Coupled FDEM–LBM–IBM frameworks for fracturing fluid–solid systems, wind farm LES/aeroelasticity, and endolaryngeal biomechanics.",
       detailDesc:
         "We develop high-resolution coupled FDEM–LBM–IBM frameworks to resolve moving fluid–solid boundaries involving active solid fracturing, alongside LES wind-farm aerodynamics, synthetic actuator disk turbine analysis, and biomechanical FSI modeling of vocal fold vibration and mobilization.",
-      figure: "assets/fdem-lbm-ibm-framework.png",
+      figure: "assets/fdem-lbm-ibm-framework.png?v=hd",
       figureCaption:
         "Coupled FDEM–LBM–IBM computational framework for fluid–structure interaction involving active solid fracturing, integrating D2Q9 lattice Boltzmann flow, immersed boundary coupling, cohesive fracture mechanics, and potential-based contact.",
       methods: ["FDEM–LBM–IBM", "Fluid–Structure Interaction", "Wind Farm LES", "Biomechanics"],
@@ -259,7 +259,7 @@ window.SITE_DATA = {
 
   researchPageIntro: {
     lead: "My research integrates computational rock mechanics, multiphysics THMC coupling, FDEM–LBM–IBM fluid–structure interaction, and MPI+GPU high-performance computing to tackle challenging fracture and energy engineering problems.",
-    featuredImage: "assets/thm-model.png",
+    featuredImage: "assets/thm-model.png?v=hd",
     isDiagram: true,
     featuredCaption:
       "Fully coupled Thermo–Hydro–Mechanical (THM) FDEM framework developed during Ph.D. research, integrating cohesive fracturing, unified potential-based contact, matrix pore seepage and solid heat conduction, and fracture seepage with fluid heat conduction and convection."
