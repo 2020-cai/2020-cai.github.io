@@ -25,6 +25,8 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4.5" fill="currentColor"/><text x="4.2" y="18.2" font-family="Georgia, Times New Roman, serif" font-size="13.5" font-weight="700" fill="var(--bg)">R</text><text x="13.5" y="11.2" font-family="Georgia, Times New Roman, serif" font-size="8.2" font-weight="700" fill="var(--bg)">G</text></svg>',
     github:
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+    link:
+      '<svg viewBox="0 0 640 512" fill="currentColor" aria-hidden="true"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg>',
     sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
   };
@@ -340,133 +342,55 @@
   }
 
   function renderPublications() {
-    const years = ["All", ...Array.from(new Set(data.publications.map((p) => String(p.year)))).sort((a, b) => b - a)];
-    const types = ["All", "First / Corr.", ...Array.from(new Set(data.publications.map((p) => p.type)))];
-
-    const q = state.pubQuery.trim().toLowerCase();
-    const filtered = data.publications.filter((p) => {
-      if (state.pubYear !== "All" && String(p.year) !== state.pubYear) return false;
-      if (state.pubType === "First / Corr." && !p.firstOrCorr) return false;
-      if (state.pubType !== "All" && state.pubType !== "First / Corr." && p.type !== state.pubType) return false;
-      if (!q) return true;
-      return (
-        p.title.toLowerCase().includes(q) ||
-        p.authors.toLowerCase().includes(q) ||
-        p.venue.toLowerCase().includes(q)
-      );
-    });
-
     const grouped = {};
-    filtered.forEach((p) => {
+    data.publications.forEach((p) => {
       if (!grouped[p.year]) grouped[p.year] = [];
       grouped[p.year].push(p);
     });
     const sortedYears = Object.keys(grouped).sort((a, b) => b - a);
 
     return `
-      <section class="page-section">
-        <h1 class="page-title">Publications &amp; Patents</h1>
+      <section class="page-section publications-page">
+        <h1 class="page-title pub-page-title">Publications</h1>
 
-        <div class="filter-bar">
-          <input
-            id="pub-search"
-            type="search"
-            class="search-input"
-            placeholder="Search by title, author, or venue..."
-            value="${escapeHtml(state.pubQuery)}"
-          />
-          <div class="pill-group" aria-label="Filter by year">
-            ${years
-              .map(
-                (y) =>
-                  `<button type="button" class="filter-pill ${state.pubYear === y ? "active" : ""}" data-pub-year="${y}">${y}</button>`
-              )
-              .join("")}
-          </div>
-          <div class="pill-group" aria-label="Filter by type">
-            ${types
-              .map(
-                (tp) =>
-                  `<button type="button" class="filter-pill ${state.pubType === tp ? "active" : ""}" data-pub-type="${tp}">${tp}</button>`
-              )
-              .join("")}
-          </div>
-        </div>
-
-        ${
-          sortedYears.length === 0
-            ? `<div class="empty-state">No publications match your current filter.</div>`
-            : sortedYears
-                .map(
-                  (year) => `
-              <div class="pub-year-group">
-                <h2 class="pub-year-heading">${year} (${grouped[year].length})</h2>
-                ${grouped[year]
-                  .map((pub) => {
-                    const activeDrawer = state.openPubDrawer[pub.id] || null;
-                    return `
-                    <article class="pub-item">
-                      <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
-                      <p class="pub-authors">${highlightAuthor(pub.authors)}</p>
-                      <div class="pub-venue-row">
-                        <span class="pub-venue">${escapeHtml(pub.venue)}</span>
-                        <span>· ${escapeHtml(pub.volumeInfo)}</span>
-                        ${pub.note ? `<span class="badge">${escapeHtml(pub.note)}</span>` : ""}
-                      </div>
-                      <div class="pub-actions">
-                        ${pub.doiUrl ? `<a class="action-btn" href="${escapeHtml(pub.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI / Paper</a>` : ""}
-                        ${pub.pdfUrl ? `<a class="action-btn" href="${escapeHtml(pub.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF</a>` : ""}
-                        ${pub.codeUrl ? `<a class="action-btn" href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer">Code</a>` : ""}
-                        <button type="button" class="action-btn" data-pub-drawer="${pub.id}:abstract">
-                          ${activeDrawer === "abstract" ? "Hide Abstract" : "Abstract"}
-                        </button>
-                        <button type="button" class="action-btn" data-pub-drawer="${pub.id}:bibtex">
-                          ${activeDrawer === "bibtex" ? "Hide BibTeX" : "Cite (BibTeX)"}
-                        </button>
-                      </div>
-                      ${
-                        activeDrawer === "abstract"
-                          ? `<div class="pub-drawer">
-                              <div class="drawer-header"><span>Abstract</span></div>
-                              <div>${escapeHtml(pub.abstract)}</div>
-                            </div>`
-                          : ""
-                      }
-                      ${
-                        activeDrawer === "bibtex"
-                          ? `<div class="pub-drawer">
-                              <div class="drawer-header">
-                                <span>BibTeX Citation</span>
-                                <button type="button" class="action-btn" data-copy-bib="${pub.id}">Copy BibTeX</button>
-                              </div>
-                              <pre>${escapeHtml(pub.bibtex)}</pre>
-                            </div>`
-                          : ""
-                      }
-                    </article>`;
-                  })
-                  .join("")}
-              </div>`
-                )
-                .join("")
-        }
+        ${sortedYears
+          .map(
+            (year) => `
+          <div class="pub-year-group">
+            <h2 class="pub-year-heading">${year}</h2>
+            <ul class="pub-cite-list">
+              ${grouped[year]
+                .map((pub) => {
+                  const cleanTitle = pub.title.replace(/\.+$/, "");
+                  const vol = pub.volumeInfo ? `, ${pub.volumeInfo.replace(/\.+$/, "")}` : "";
+                  const linkHtml = pub.doiUrl
+                    ? ` <a class="pub-inline-link" href="${escapeHtml(pub.doiUrl)}" target="_blank" rel="noopener noreferrer" title="Open publication" aria-label="Open publication">${ICONS.link}</a>`
+                    : "";
+                  return `<li><p>${highlightAuthor(pub.authors)}. ${escapeHtml(cleanTitle)}. ${escapeHtml(pub.venue)}${escapeHtml(vol)}.${linkHtml}</p></li>`;
+                })
+                .join("")}
+            </ul>
+          </div>`
+          )
+          .join("")}
 
         ${
           data.patents && data.patents.length
-            ? `<div class="content-block" style="margin-top: 38px;">
-                <h2 class="section-heading">Invention Patents (${data.patents.filter((pt) => pt.status === "Granted").length} Granted, ${data.patents.length} Total)</h2>
-                <ul class="honors-list">
+            ? `<div class="pub-year-group">
+                <h2 class="pub-year-heading">Invention Patents</h2>
+                <ul class="pub-cite-list">
                   ${data.patents
-                    .map(
-                      (pt) => `
-                    <li class="honor-item">
-                      <span class="honor-title">
-                        <strong>${escapeHtml(pt.title)}</strong><br/>
-                        <span style="font-size:0.84rem;color:var(--ink-secondary)">${highlightAuthor(pt.inventors)} · ${escapeHtml(pt.region)} (${escapeHtml(pt.number)})</span>
-                      </span>
-                      <span class="honor-year">${escapeHtml(pt.status)}${pt.date && pt.date !== "Pending" ? ` · ${escapeHtml(pt.date)}` : ""}</span>
-                    </li>`
-                    )
+                    .map((pt) => {
+                      const cleanTitle = pt.title.replace(/\.+$/, "");
+                      const meta = [
+                        pt.region,
+                        pt.number,
+                        pt.date && pt.date !== "Pending" ? `${pt.status}, ${pt.date}` : pt.status
+                      ]
+                        .filter(Boolean)
+                        .join(", ");
+                      return `<li><p>${highlightAuthor(pt.inventors)}. ${escapeHtml(cleanTitle)}. ${escapeHtml(meta)}.</p></li>`;
+                    })
                     .join("")}
                 </ul>
               </div>`

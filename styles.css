@@ -841,64 +841,77 @@ button {
   font-weight: 600;
 }
 
+.pub-page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0 0 0.55rem;
+}
+
 .pub-year-group {
-  margin-bottom: 28px;
+  margin-top: 2.15rem;
 }
 
 .pub-year-heading {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  margin: 0 0 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
-}
-
-.pub-item {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.pub-item:last-child {
+  font-family: var(--font-sans);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 0.85rem;
+  padding: 0;
   border-bottom: none;
 }
 
-.pub-title {
-  font-size: 1rem;
-  font-weight: 600;
+.pub-cite-list {
+  list-style-type: disc;
+  margin: 0;
+  padding-left: 1.9rem;
+}
+
+.pub-cite-list li {
+  font-size: 1.05rem;
+  line-height: 1.56;
+  color: var(--ink-body);
+  margin-bottom: 1.15rem;
+}
+
+.pub-cite-list li:last-child {
+  margin-bottom: 0;
+}
+
+.pub-cite-list li p {
+  margin: 0;
+}
+
+.pub-cite-list li strong {
+  font-weight: 700;
   color: var(--ink);
-  line-height: 1.45;
-  margin: 0 0 6px;
+  text-decoration: none;
 }
 
-.pub-authors {
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
-  margin: 0 0 6px;
-}
-
-.pub-authors strong {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 3px;
-}
-
-.pub-venue-row {
-  display: flex;
-  flex-wrap: wrap;
+.pub-inline-link {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.87rem;
-  color: var(--ink-muted);
-  margin-bottom: 11px;
+  vertical-align: -2px;
+  margin-left: 4px;
+  color: #2979ab;
+  transition: transform 0.2s ease-in-out, color 0.15s ease;
 }
 
-.pub-venue {
-  font-style: italic;
-  color: var(--ink-secondary);
-  font-weight: 500;
+[data-theme="dark"] .pub-inline-link {
+  color: var(--accent);
+}
+
+.pub-inline-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pub-inline-link:hover {
+  transform: scale(1.25);
+  color: var(--accent);
 }
 
 .badge {

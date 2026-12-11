@@ -87,7 +87,7 @@ window.SITE_DATA = {
       figureCaption:
         "Coupled thermo–hydro–mechanical (THM) and fracturing interactions in an enhanced geothermal system (EGS) reservoir, linking solid deformation/contact, hydraulic and thermal fracturing, pore–fracture seepage, and heat transfer.",
       methods: ["THMC Coupling", "Pore–Fracture Seepage", "Thermal Cracking", "Fault Activation"],
-      representativePubIds: ["pub-2026-1", "pub-2025-3", "pub-2024-1", "pub-2026-ms2"]
+      representativePubIds: ["pub-2026-1", "pub-2025-3", "pub-2024-1"]
     },
     {
       id: "theme-3",
@@ -112,7 +112,7 @@ window.SITE_DATA = {
       figureCaption:
         "Coupled FDEM–LBM–IBM computational framework for fluid–structure interaction involving active solid fracturing, integrating D2Q9 lattice Boltzmann flow, immersed boundary coupling, cohesive fracture mechanics, and potential-based contact.",
       methods: ["FDEM–LBM–IBM", "Fluid–Structure Interaction", "Wind Farm LES", "Biomechanics"],
-      representativePubIds: ["pub-2026-5", "pub-2026-ms1", "pub-2025-1", "pub-2025-4", "pub-2025-6"]
+      representativePubIds: ["pub-2026-5", "pub-2025-1", "pub-2025-4", "pub-2025-6"]
     },
     {
       id: "theme-5",
@@ -123,7 +123,7 @@ window.SITE_DATA = {
       detailDesc:
         "To overcome the computational cost of 3D multiphysics continuum–discontinuum modeling, we architect heterogeneous MPI + GPU parallelization schemes that accelerate contact detection, matrix/fracture solvers, and thermal-hydraulic fracturing simulations for enhanced geothermal systems.",
       methods: ["GPGPU / CUDA", "MPI Parallelization", "Heterogeneous HPC", "Scalable Solvers"],
-      representativePubIds: ["pub-2026-ms2", "pub-2025-3", "pub-2025-2"]
+      representativePubIds: ["pub-2025-3", "pub-2025-2"]
     }
   ],
 
@@ -414,52 +414,6 @@ window.SITE_DATA = {
   pages   = {100346},
   year    = {2026},
   doi     = {10.1016/j.rockmb.2026.100346}
-}`
-    },
-    {
-      id: "pub-2026-ms1",
-      year: 2026,
-      type: "Manuscript",
-      firstOrCorr: true,
-      title:
-        "A coupled FDEM-LBM-IBM framework for simulating fluid-solid interactions involving solid fracturing",
-      authors: "Weibing Cai, C. Yuan†, Ke Gao†, Shugang Ai, Shuai Zhang",
-      venue: "Manuscript in Preparation (To be submitted)",
-      volumeInfo: "2026",
-      note: "First Author · Manuscript",
-      doiUrl: "",
-      pdfUrl: "",
-      codeUrl: "",
-      abstract:
-        "Develops a tightly coupled FDEM–LBM–IBM computational framework capable of capturing two-way fluid–structure interactions simultaneously with dynamic brittle solid fracturing.",
-      bibtex: `@misc{cai2026fdem_lbm_ibm,
-  title  = {A coupled FDEM-LBM-IBM framework for simulating fluid-solid interactions involving solid fracturing},
-  author = {Cai, Weibing and Yuan, C. and Gao, Ke and Ai, Shugang and Zhang, Shuai},
-  year   = {2026},
-  note   = {To be submitted}
-}`
-    },
-    {
-      id: "pub-2026-ms2",
-      year: 2026,
-      type: "Manuscript",
-      firstOrCorr: true,
-      title:
-        "A GPGPU-accelerated, thermo-hydro-mechanical modeling for thermal fracturing induced by cold fluid injection for enhanced geothermal systems",
-      authors: "Weibing Cai, Wei Wang†, Y. Luo, Shuai Zhang, Yong Li",
-      venue: "Manuscript in Preparation (To be submitted)",
-      volumeInfo: "2026",
-      note: "First Author · Manuscript",
-      doiUrl: "",
-      pdfUrl: "",
-      codeUrl: "",
-      abstract:
-        "Introduces a GPGPU-accelerated thermo–hydro–mechanical FDEM solver for large-scale simulation of thermal fracturing induced by cold fluid injection in enhanced geothermal systems (EGS).",
-      bibtex: `@misc{cai2026gpgpu_thm_egs,
-  title  = {A GPGPU-accelerated, thermo-hydro-mechanical modeling for thermal fracturing induced by cold fluid injection for enhanced geothermal systems},
-  author = {Cai, Weibing and Wang, Wei and Luo, Y. and Zhang, Shuai and Li, Yong},
-  year   = {2026},
-  note   = {To be submitted}
 }`
     },
     {
