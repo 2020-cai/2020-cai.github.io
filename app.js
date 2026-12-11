@@ -360,14 +360,6 @@
             : ""
         }
 
-        ${
-          data.patents && data.patents.length
-            ? `<div class="publication-tools">
-                <button type="button" class="pub-jump-btn" id="jump-patents-btn">View invention patents →</button>
-              </div>`
-            : ""
-        }
-
         ${sortedYears
           .map(
             (year) => `
@@ -404,34 +396,6 @@
           </div>`
           )
           .join("")}
-
-        ${
-          data.patents && data.patents.length
-            ? `<div class="pub-year-group" id="patents-section">
-                <h2 class="pub-year-heading">Invention Patents</h2>
-                <div class="pub-list">
-                  ${data.patents
-                    .map((pt) => {
-                      const cleanTitle = pt.title.replace(/\.+$/, "");
-                      const meta = [
-                        pt.region,
-                        pt.number,
-                        pt.date && pt.date !== "Pending" ? `${pt.status}, ${pt.date}` : pt.status
-                      ]
-                        .filter(Boolean)
-                        .join(", ");
-                      return `
-                        <article class="pub-card">
-                          <div class="pub-title">${escapeHtml(cleanTitle)}</div>
-                          <div class="pub-authors">${highlightAuthor(pt.inventors)}</div>
-                          <div class="pub-journal-text">${escapeHtml(meta)}.</div>
-                        </article>`;
-                    })
-                    .join("")}
-                </div>
-              </div>`
-            : ""
-        }
       </section>
     `;
   }
@@ -584,14 +548,6 @@
     main.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-nav")));
     });
-
-    const jumpPatentsBtn = document.getElementById("jump-patents-btn");
-    if (jumpPatentsBtn) {
-      jumpPatentsBtn.addEventListener("click", () => {
-        const target = document.getElementById("patents-section");
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
 
     const searchInput = document.getElementById("pub-search");
     if (searchInput) {

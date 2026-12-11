@@ -204,57 +204,6 @@ window.SITE_DATA = {
     }
   ],
 
-  patents: [
-    {
-      status: "Granted",
-      region: "China",
-      number: "ZL202210839079.1",
-      date: "2023-04-11",
-      inventors: "Ke Gao, Weibing Cai",
-      title: "A continuous–discontinuous coupled two-dimensional solid fracture simulation method"
-    },
-    {
-      status: "Granted",
-      region: "China",
-      number: "ZL202211109855.9",
-      date: "2023-04-21",
-      inventors: "Ke Gao, Weibing Cai",
-      title: "Acoustic emission simulation and analysis method for rock fracturing based on finite–discrete element coupling"
-    },
-    {
-      status: "Granted",
-      region: "China",
-      number: "ZL201711404665.9",
-      date: "2023-07-28",
-      inventors: "Song Yu, Bangxiang Li, Weibing Cai, Weishen Zhu, Yiguo Xue, Chao Wei",
-      title: "A lateral biaxial loading test apparatus and method"
-    },
-    {
-      status: "Granted",
-      region: "China",
-      number: "ZL201711446285.1",
-      date: "2023-06-02",
-      inventors: "Song Yu, Bangxiang Li, Weibing Cai, Chao Wei, Weishen Zhu, Yiguo Xue, Lei Yang, Yajuan Xie, Zhenxing Dong",
-      title: "A variable-frequency hydraulic control loading system and method"
-    },
-    {
-      status: "Substantive Examination",
-      region: "China",
-      number: "In Review",
-      date: "Pending",
-      inventors: "Ke Gao, Weibing Cai",
-      title: "Method for constructing an energy-conserving two-dimensional numerical simulation contact model"
-    },
-    {
-      status: "Pending",
-      region: "USA",
-      number: "US Patent Application",
-      date: "Pending",
-      inventors: "Ke Gao, Weibing Cai",
-      title: "Continuous–discontinuous coupling two-dimensional solid fracture simulation method"
-    }
-  ],
-
   honors: [],
 
   researchPageIntro: {
