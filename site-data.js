@@ -902,44 +902,44 @@ window.SITE_DATA = {
 
   news: [
     {
-      date: "2026-11",
-      category: "Milestone",
-      text: "Joined <strong>The University of Osaka</strong>, Japan as a <strong>Specially Appointed Associate Professor (Lecturer) in Rock Mechanics</strong>."
+      date: "Nov 2026",
+      category: "Appointment",
+      text: "Joined The University of Osaka as a Specially Appointed Associate Professor (Lecturer)."
     },
     {
-      date: "2026-10",
-      category: "Paper",
-      text: "Published two first-author papers in <strong>Rock Mechanics and Rock Engineering</strong> (2D fully coupled THM fault activation in FDEM, and ECZM implementation & verification) and a first-author paper in <strong>Laryngoscope Investigative Otolaryngology</strong>."
+      date: "Oct 2026",
+      category: "Publication",
+      text: "Two first-author papers on THM fault activation and ECZM verification published in <em>Rock Mechanics and Rock Engineering</em>."
     },
     {
-      date: "2026-03",
-      category: "Milestone",
-      text: "Joined <strong>Nanyang Technological University (NTU)</strong>, Singapore as a Postdoctoral Research Fellow, and published a first-author paper in <strong>Rock Mechanics Bulletin</strong>."
+      date: "Mar 2026",
+      category: "Appointment",
+      text: "Joined Nanyang Technological University (NTU) as a Postdoctoral Research Fellow; ECZM node-binding study published in <em>Rock Mechanics Bulletin</em>."
     },
     {
-      date: "2025-10",
-      category: "Paper",
-      text: "First & corresponding-author paper on a <strong>3D unified distance potential field contact algorithm for FDEM</strong> published in <strong>Engineering Analysis with Boundary Elements</strong>."
+      date: "Oct 2025",
+      category: "Publication",
+      text: "3D unified distance potential field contact algorithm for FDEM published in <em>Engineering Analysis with Boundary Elements</em>."
     },
     {
-      date: "2025-09",
-      category: "Paper",
-      text: "Published our 2D continuous–discontinuous thermal-cracking heat transport FDEM model in <strong>Engineering Fracture Mechanics</strong>, and FSI vocal fold study in <strong>Physics of Fluids</strong>."
+      date: "Sep 2025",
+      category: "Publication",
+      text: "Continuous–discontinuous thermal-cracking heat transport FDEM model published in <em>Engineering Fracture Mechanics</em>."
     },
     {
-      date: "2024-11",
+      date: "Nov 2024",
       category: "Service",
-      text: "Served as <strong>Session Chair and Organizer</strong> at the ASME International Mechanical Engineering Congress & Exposition (<strong>IMECE 2024</strong>)."
+      text: "Served as Session Chair and Organizer at ASME IMECE 2024."
     },
     {
-      date: "2024-07",
-      category: "Milestone",
-      text: "Started postdoctoral research at <strong>Johns Hopkins University / Morgan State University</strong> (Solid Mechanics & Biomechanics), participating in U.S. DOE and NASA research programs."
+      date: "Jul 2024",
+      category: "Appointment",
+      text: "Started postdoctoral research at Johns Hopkins University and Morgan State University."
     },
     {
-      date: "2024-06",
+      date: "Jun 2024",
       category: "Milestone",
-      text: "Earned Ph.D. in Rock Mechanics and Computational Mechanics from <strong>Southern University of Science and Technology (SUSTech)</strong>."
+      text: "Received Ph.D. from Southern University of Science and Technology (SUSTech)."
     }
   ],
 

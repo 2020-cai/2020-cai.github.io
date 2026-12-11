@@ -401,40 +401,24 @@
   }
 
   function renderNews() {
-    const categories = ["All", ...Array.from(new Set(data.news.map((n) => n.category)))];
-    const items =
-      state.newsCategory === "All"
-        ? data.news
-        : data.news.filter((n) => n.category === state.newsCategory);
-
     return `
-      <section class="page-section">
-        <h1 class="page-title">News</h1>
-        <p class="page-lead">Updates on publications, awards, invited talks, and research milestones.</p>
+      <section class="page-section news-page">
+        <h1 class="pub-page-title">News</h1>
+        <p class="news-intro">Selected research updates, publications, and academic activities. This page is continuously updated.</p>
 
-        <div class="filter-bar">
-          <div class="pill-group" aria-label="Filter news by category">
-            ${categories
-              .map(
-                (cat) =>
-                  `<button type="button" class="filter-pill ${state.newsCategory === cat ? "active" : ""}" data-news-cat="${cat}">${cat}</button>`
-              )
-              .join("")}
-          </div>
-        </div>
-
-        <ul class="news-list">
-          ${items
+        <div class="news-timeline">
+          ${data.news
             .map(
               (n) => `
-            <li class="news-row">
-              <span class="news-date">${escapeHtml(n.date)}</span>
-              <span class="news-cat">${escapeHtml(n.category)}</span>
-              <span class="news-text">${n.text}</span>
-            </li>`
+            <div class="news-item">
+              <div class="news-year">${escapeHtml(n.date)}</div>
+              <div class="news-content">
+                <strong>${escapeHtml(n.category)}</strong> — ${n.text}
+              </div>
+            </div>`
             )
             .join("")}
-        </ul>
+        </div>
       </section>
     `;
   }

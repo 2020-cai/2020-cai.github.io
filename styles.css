@@ -1058,50 +1058,66 @@ button {
   letter-spacing: 0.06em;
 }
 
-/* News Timeline */
-.news-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* News Timeline (inspired by weiquanzhan.github.io/news) */
+.news-intro {
+  max-width: 1050px;
+  margin: 0 0 2rem;
+  color: #555555;
+  font-size: 1.05rem;
+  line-height: 1.75;
 }
 
-.news-row {
-  display: grid;
-  grid-template-columns: 88px 72px minmax(0, 1fr);
-  gap: 14px;
-  align-items: baseline;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.93rem;
-}
-
-.news-row:last-child {
-  border-bottom: none;
-}
-
-.news-date {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-}
-
-.news-cat {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--tag-bg);
-  color: var(--tag-ink);
-  text-align: center;
-  white-space: nowrap;
-}
-
-.news-text {
+[data-theme="dark"] .news-intro {
   color: var(--ink-secondary);
 }
 
-.news-text strong {
+.news-timeline {
+  border-left: 2px solid var(--tag-bg);
+  margin-left: 0.45rem;
+  padding-left: 1.6rem;
+}
+
+.news-item {
+  position: relative;
+  margin-bottom: 1.55rem;
+}
+
+.news-item:last-child {
+  margin-bottom: 0;
+}
+
+.news-item::before {
+  content: "";
+  position: absolute;
+  left: -2.04rem;
+  top: 0.36rem;
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.news-year {
+  color: var(--accent);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.5;
+  margin-bottom: 0.25rem;
+}
+
+.news-content {
+  color: var(--ink-secondary);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.news-content strong {
   color: var(--ink);
+  font-weight: 700;
+}
+
+.news-content em {
+  font-style: italic;
 }
 
 /* Gallery Grid */
