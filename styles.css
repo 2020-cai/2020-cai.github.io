@@ -339,10 +339,19 @@ button {
 }
 
 .profile-meta-item svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-  color: var(--ink);
+  color: #2c3e50;
+  transition: color 0.15s ease;
+}
+
+[data-theme="dark"] .profile-meta-item svg {
+  color: var(--ink-secondary);
+}
+
+.profile-meta-item:hover svg {
+  color: var(--accent);
 }
 
 .profile-meta-item a,
@@ -765,6 +774,10 @@ button {
   gap: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
+}
+
+.page-title + .filter-bar {
+  margin-top: 18px;
 }
 
 /* Publications Controls & List */

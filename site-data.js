@@ -56,7 +56,7 @@ window.SITE_DATA = {
   },
 
   about: [
-    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> in Rock Mechanics at <a href=\"https://www.osaka-u.ac.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">The University of Osaka</a>. Prior to this appointment, I conducted postdoctoral research at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University (NTU)</a> and <a href=\"https://www.jhu.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Johns Hopkins University</a> / <a href=\"https://www.morgan.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Morgan State University</a>, after receiving my Ph.D. from the <a href=\"https://www.sustech.edu.cn/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Southern University of Science and Technology (SUSTech)</a> in 2024.",
+    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> at <a href=\"https://www.osaka-u.ac.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">The University of Osaka</a>. Prior to this appointment, I conducted postdoctoral research at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University (NTU)</a> and <a href=\"https://www.jhu.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Johns Hopkins University</a> / <a href=\"https://www.morgan.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Morgan State University</a>, after receiving my Ph.D. from the <a href=\"https://www.sustech.edu.cn/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Southern University of Science and Technology (SUSTech)</a> in 2024.",
     "My research advances computational rock mechanics across <strong>finite–discrete element method (FDEM)</strong> formulations, coupled <strong>thermo–hydro–mechanical–chemical (THMC)</strong> modeling for deep subsurface energy, moment-tensor acoustic emission analysis, <strong>FDEM–LBM–IBM</strong> fluid–structure interaction, and heterogeneous <strong>MPI + GPU</strong> high-performance computing."
   ],
 
@@ -140,7 +140,7 @@ window.SITE_DATA = {
 
   appointments: [
     {
-      title: "Specially Appointed Associate Professor (Lecturer) in Rock Mechanics — The University of Osaka, Japan",
+      title: "Specially Appointed Associate Professor (Lecturer) — The University of Osaka, Japan",
       year: "11/2026–Present"
     },
     {
@@ -275,8 +275,8 @@ window.SITE_DATA = {
         "Extrinsic Cohesive Zone Model (ECZM): Implementation, Verification, and Comparison",
       authors: "Weibing Cai, Mingyang Wu†, Wei Wang, Yong Li",
       venue: "Rock Mechanics and Rock Engineering",
-      volumeInfo: "Oct 2026 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Oct 2026",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1007/s00603-026-05933-x",
       pdfUrl: "",
       codeUrl: "",
@@ -299,8 +299,8 @@ window.SITE_DATA = {
         "A 2D Fully Coupled, Thermo-hydro-mechanical Modeling for Fault Activation Using the Combined Finite–Discrete Element Method (FDEM)",
       authors: "Weibing Cai, Lei Yang†, Shuai Zhang, Wei Wang, Yong Li",
       venue: "Rock Mechanics and Rock Engineering",
-      volumeInfo: "Oct 2026 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Oct 2026",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1007/s00603-026-05369-3",
       pdfUrl: "",
       codeUrl: "",
@@ -324,7 +324,7 @@ window.SITE_DATA = {
       authors:
         "Weibing Cai, Azure Wilson, Guofeng He, E. Hary, I. Tkac, S. Misono, Lea Sayce, Zheng Li†",
       venue: "Laryngoscope Investigative Otolaryngology",
-      volumeInfo: "2026 (JCR Q2)",
+      volumeInfo: "2026",
       note: "First Author",
       doiUrl: "https://doi.org/10.1002/lio2.70419",
       pdfUrl: "",
@@ -348,8 +348,8 @@ window.SITE_DATA = {
         "Node binding scheme based realization of extrinsic cohesive zone model (ECZM) to overcome the time discontinuity problem in 2D finite-discrete element method (FDEM)",
       authors: "Weibing Cai, Ke Gao†, Shugang Ai, Shuai Zhang, Lei Yang",
       venue: "Rock Mechanics Bulletin",
-      volumeInfo: "Mar 2026, 100320 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Mar 2026, 100320",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1016/j.rockmb.2026.100320",
       pdfUrl: "",
       codeUrl: "",
@@ -374,8 +374,8 @@ window.SITE_DATA = {
       authors:
         "Wei Wang, Hanpeng Wang†, Xinyuan Xie, Zicheng Wang, Weibing Cai, Yunhao Wu, Y. Zhou",
       venue: "Tunnelling and Underground Space Technology",
-      volumeInfo: "2026, 171, 107421 (JCR Q1, Top)",
-      note: "Top",
+      volumeInfo: "2026, 171, 107421",
+      note: "",
       doiUrl: "https://www.sciencedirect.com/science/article/pii/S0886779825010594",
       pdfUrl: "",
       codeUrl: "",
@@ -400,7 +400,7 @@ window.SITE_DATA = {
       authors:
         "Wei Wang, Hanpeng Wang, Su Wang, Xinyuan Xie, Zicheng Wang, Jiahui Song, Weibing Cai, Yunhao Wu, Chuangen Zhu",
       venue: "Rock Mechanics Bulletin",
-      volumeInfo: "Jun 2026, 100346 (JCR Q1, Top)",
+      volumeInfo: "Jun 2026, 100346",
       note: "",
       doiUrl: "https://doi.org/10.1016/j.rockmb.2026.100346",
       pdfUrl: "",
@@ -472,8 +472,8 @@ window.SITE_DATA = {
       authors:
         "Muhammad Rubayat Bin Shahadat, Mohammad Hossein Doranehgard, Weibing Cai, Charles Meneveau, Benjamin Schafer, Zheng Li†",
       venue: "Renewable Energy",
-      volumeInfo: "Dec 2025, 123780 (JCR Q1, Top)",
-      note: "Top",
+      volumeInfo: "Dec 2025, 123780",
+      note: "",
       doiUrl: "https://doi.org/10.1016/j.renene.2025.123780",
       pdfUrl: "",
       codeUrl: "",
@@ -497,7 +497,7 @@ window.SITE_DATA = {
         "A 3D contact interaction algorithm using unified distance potential field for the combined finite-discrete element method (FDEM)",
       authors: "Weibing Cai†, Wei Wang†, Shuai Zhang, Yong Li",
       venue: "Engineering Analysis with Boundary Elements",
-      volumeInfo: "Oct 2025, 106336 (JCR Q1)",
+      volumeInfo: "Oct 2025, 106336",
       note: "First & Corr. Author",
       doiUrl: "https://doi.org/10.1016/j.enganabound.2025.106336",
       pdfUrl: "",
@@ -522,8 +522,8 @@ window.SITE_DATA = {
         "A 2D continuous-discontinuous heat transport model considering thermal cracking for the combined finite-discrete element method (FDEM) using node binding scheme",
       authors: "Weibing Cai, Ke Gao†, Shugang Ai, Shuai Zhang, Yu Feng",
       venue: "Engineering Fracture Mechanics",
-      volumeInfo: "Sep 2025, 326, 111365 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Sep 2025, 326, 111365",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1016/j.engfracmech.2025.111365",
       pdfUrl: "",
       codeUrl: "",
@@ -549,7 +549,7 @@ window.SITE_DATA = {
       authors:
         "Guofeng He, Qilin Liu, Weibing Cai, Azure Wilson, Mohammad Hossein Doranehgard, Lea Sayce, Haoxiang Luo, Zheng Li†",
       venue: "Physics of Fluids",
-      volumeInfo: "Sep 2025, 37(9), 091921 (JCR Q1)",
+      volumeInfo: "Sep 2025, 37(9), 091921",
       note: "",
       doiUrl: "https://doi.org/10.1063/5.0282547",
       pdfUrl: "",
@@ -576,8 +576,8 @@ window.SITE_DATA = {
         "A 2D Unified Distance Potential Field-Based Contact Interaction Algorithm for Combined Finite-Discrete Element Method (FDEM)",
       authors: "Weibing Cai, Ke Gao†, Shu-Gang Ai, Yan Qiao",
       venue: "Rock Mechanics and Rock Engineering",
-      volumeInfo: "Jun 2025, 6869–6892 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Jun 2025, 6869–6892",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1007/s00603-025-04395-x",
       pdfUrl: "",
       codeUrl: "",
@@ -602,8 +602,8 @@ window.SITE_DATA = {
       authors:
         "Muhammad Rubayat Bin Shahadat, Mohammad Hossein Doranehgard, Weibing Cai, Zheng Li†",
       venue: "Energy",
-      volumeInfo: "May 2025, 135569 (JCR Q1, Top)",
-      note: "Top",
+      volumeInfo: "May 2025, 135569",
+      note: "",
       doiUrl: "https://doi.org/10.1016/j.energy.2025.135569",
       pdfUrl: "",
       codeUrl: "",
@@ -627,8 +627,8 @@ window.SITE_DATA = {
         "A 2D continuous-discontinuous unified pore-fracture seepage model for hydro-mechanical coupling in the combined finite-discrete element method (FDEM) using node binding scheme",
       authors: "Weibing Cai, Ke Gao†, Yan Qiao, Shu-Gang Ai, Yu Feng",
       venue: "Computers and Geotechnics",
-      volumeInfo: "Sep 2024, 106517 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Sep 2024, 106517",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1016/j.compgeo.2024.106517",
       pdfUrl: "",
       codeUrl: "",
@@ -652,8 +652,8 @@ window.SITE_DATA = {
         "A 2D energy-conserving contact model for the combined finite-discrete element method (FDEM)",
       authors: "Weibing Cai, Ke Gao†, Shugang Ai, Sheng Zhi",
       venue: "Computers and Geotechnics",
-      volumeInfo: "Feb 2024, 105972 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Feb 2024, 105972",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1016/j.compgeo.2023.105972",
       pdfUrl: "",
       codeUrl: "",
@@ -702,8 +702,8 @@ window.SITE_DATA = {
         "Implementation of extrinsic cohesive zone model (ECZM) in 2D finite-discrete element method (FDEM) using node binding scheme",
       authors: "Weibing Cai, Ke Gao†, Shugang Ai, Min Wang, Y.T. Feng",
       venue: "Computers and Geotechnics",
-      volumeInfo: "Jul 2023, 105470 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Jul 2023, 105470",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1016/j.compgeo.2023.105470",
       pdfUrl: "",
       codeUrl: "",
@@ -727,8 +727,8 @@ window.SITE_DATA = {
         "Moment Tensor-Based Approach for Acoustic Emission Simulation in Brittle Rocks Using Combined Finite-Discrete Element Method (FDEM)",
       authors: "Weibing Cai, Ke Gao†, Shan Wu, Wei Long",
       venue: "Rock Mechanics and Rock Engineering",
-      volumeInfo: "Jun 2023, 3903–3925 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Jun 2023, 3903–3925",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1007/s00603-023-03261-y",
       pdfUrl: "",
       codeUrl: "",
@@ -752,8 +752,8 @@ window.SITE_DATA = {
         "Crack propagation mechanism of rock-like specimens containing non-parallel flaws subjected to internal hydraulic pressure and shear loading",
       authors: "Weibing Cai, Yong Li†, Kai Wang",
       venue: "Theoretical and Applied Fracture Mechanics",
-      volumeInfo: "Jun 2022, 103350 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Jun 2022, 103350",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1016/j.tafmec.2022.103350",
       pdfUrl: "",
       codeUrl: "",
@@ -777,8 +777,8 @@ window.SITE_DATA = {
         "Crack propagation mechanism in rock-like specimens containing intermittent flaws under shear loading",
       authors: "Weibing Cai, Yong Li†, Ke Gao†, Kai Wang",
       venue: "Theoretical and Applied Fracture Mechanics",
-      volumeInfo: "Feb 2022, 103187 (JCR Q1, Top)",
-      note: "First Author · Top",
+      volumeInfo: "Feb 2022, 103187",
+      note: "First Author",
       doiUrl: "https://doi.org/10.1016/j.tafmec.2021.103187",
       pdfUrl: "",
       codeUrl: "",
@@ -828,8 +828,8 @@ window.SITE_DATA = {
       authors:
         "Zhiheng Wang, Yong Li†, Weibing Cai†, Weishen Zhu, Weiqiu Kong, Feng Dai, Chen Wang, Kai Wang",
       venue: "Theoretical and Applied Fracture Mechanics",
-      volumeInfo: "Aug 2021, 102983 (JCR Q1, Top)",
-      note: "Corr. Author · Top",
+      volumeInfo: "Aug 2021, 102983",
+      note: "Corr. Author",
       doiUrl: "https://doi.org/10.1016/j.tafmec.2021.102983",
       pdfUrl: "",
       codeUrl: "",
@@ -854,8 +854,8 @@ window.SITE_DATA = {
       authors:
         "Bang-Xiang Li, Song Yu†, Wei-Shen Zhu, Lei Yang, Wei-Bing Cai, Yi-Guo Xue, Yong Li",
       venue: "Theoretical and Applied Fracture Mechanics",
-      volumeInfo: "Dec 2020, 102836 (JCR Q1, Top)",
-      note: "Top",
+      volumeInfo: "Dec 2020, 102836",
+      note: "",
       doiUrl: "https://doi.org/10.1016/j.tafmec.2020.102836",
       pdfUrl: "",
       codeUrl: "",
@@ -880,8 +880,8 @@ window.SITE_DATA = {
       authors:
         "Bangxiang Li, Song Yu†, Weishen Zhu, Weibing Cai, Lei Yang, Yiguo Xue, Yong Li†",
       venue: "Rock Mechanics and Rock Engineering",
-      volumeInfo: "Nov 2020, 5239–5255 (JCR Q1, Top)",
-      note: "Top",
+      volumeInfo: "Nov 2020, 5239–5255",
+      note: "",
       doiUrl: "https://doi.org/10.1007/s00603-020-02214-z",
       pdfUrl: "",
       codeUrl: "",
@@ -905,7 +905,7 @@ window.SITE_DATA = {
         "Stability monitoring of surrounding rock mass on a forked tunnel using both strain gauges and FBG sensors",
       authors: "Yong Li, Hanpeng Wang†, Weibing Cai†, Shucai Li, Qiangyong Zhang",
       venue: "Measurement",
-      volumeInfo: "Mar 2020, 107449 (JCR Q1)",
+      volumeInfo: "Mar 2020, 107449",
       note: "Corr. Author",
       doiUrl: "https://doi.org/10.1016/j.measurement.2019.107449",
       pdfUrl: "",
@@ -930,8 +930,8 @@ window.SITE_DATA = {
         "Experimental and PFC Analysis on Crack Propagation and Evolution Mechanisms under Hydro-Mechanical Coupling (in Chinese)",
       authors: "Yong Li, Weibing Cai, Weishen Zhu, et al.",
       venue: "Advanced Engineering Sciences (工程科学与技术)",
-      volumeInfo: "2020 (EI)",
-      note: "EI",
+      volumeInfo: "2020",
+      note: "",
       doiUrl: "https://journal.scu.edu.cn/info/1099/6470.htm",
       pdfUrl: "",
       codeUrl: "",
@@ -981,8 +981,8 @@ window.SITE_DATA = {
         "PFC Analysis on Evolution Mechanisms of Parallel Double Flaws under Uniaxial Compression (in Chinese)",
       authors: "Yong Li, Weibing Cai, Weishen Zhu, et al.",
       venue: "Journal of Central South University (Science and Technology)",
-      volumeInfo: "2019 (EI)",
-      note: "EI",
+      volumeInfo: "2019",
+      note: "",
       doiUrl: "https://d.wanfangdata.com.cn/periodical/zngydxxb201912013",
       pdfUrl: "",
       codeUrl: "",
@@ -1041,24 +1041,6 @@ window.SITE_DATA = {
   ],
 
   gallery: [
-    {
-      src: "assets/egs-thm-coupling.png",
-      category: "Diagram",
-      isDiagram: true,
-      title: "Enhanced Geothermal System (EGS) & THM–Fracture Coupling",
-      date: "2024–2026",
-      caption:
-        "Schematic of an enhanced geothermal system (EGS) reservoir and the coupled mechanical, thermal, hydraulic, and fracture fields governing solid deformation, hydraulic/thermal fracturing, pore–fracture seepage, and heat transfer."
-    },
-    {
-      src: "assets/fdem-lbm-ibm-framework.png",
-      category: "Diagram",
-      isDiagram: true,
-      title: "Coupled FDEM–LBM–IBM Framework for Fracturing FSI",
-      date: "2025–2026",
-      caption:
-        "Schematic of the coupled FDEM–LBM–IBM fluid–structure interaction framework, integrating D2Q9 lattice Boltzmann fluid flow, immersed boundary (IBM) Eulerian–Lagrangian coupling, cohesive zone fracturing, and potential-based contact mechanics."
-    },
     {
       src: "assets/sim-tm-thermal-shock-disc.gif",
       category: "Thermo-Mechanical",
@@ -1148,24 +1130,6 @@ window.SITE_DATA = {
       date: "Benchmark",
       caption:
         "One-dimensional fracture heat advection–conduction benchmark verifying convective fluid thermal transport along a discrete fracture (fluid temperature 0–100 °C)."
-    },
-    {
-      src: "assets/thm-model.png",
-      category: "Diagram",
-      isDiagram: true,
-      title: "Fully Coupled THM–FDEM Framework (Ph.D. Research)",
-      date: "2024–2026",
-      caption:
-        "Schematic of the continuous–discontinuous Thermo–Hydro–Mechanical (THM) model in FDEM, coupling cohesive fracturing, potential-based contact, matrix pore seepage/heat conduction, and fracture seepage/heat convection."
-    },
-    {
-      src: "assets/thm-coupling-overview.png",
-      category: "Diagram",
-      isDiagram: true,
-      title: "Coupled TM, HM & TH Formulations and Benchmarks",
-      date: "2024–2026",
-      caption:
-        "Governing equations and benchmark simulations for Thermo-mechanical (TM), Hydraulic-mechanical (HM), and Thermo-hydraulic (TH) coupling with pore–fracture seepage, heat conduction, and fluid convection."
     }
   ]
 };

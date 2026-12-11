@@ -12,19 +12,19 @@
 
   const ICONS = {
     location:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+      '<svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>',
     institution:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/></svg>',
+      '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160v8c0 13.3 10.7 24 24 24H456c13.3 0 24-10.7 24-24v-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224H64V420.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512H480c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1V224H384V416H344V224H280V416H232V224H168V416H128V224zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>',
     email:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+      '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>',
     scholar:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>',
     orcid:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 10v6"/><path d="M9 7.5h.01"/><path d="M12.5 10h2a3 3 0 0 1 0 6h-2z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>',
     researchgate:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4.5" fill="currentColor"/><text x="4.2" y="18.2" font-family="Georgia, Times New Roman, serif" font-size="13.5" font-weight="700" fill="var(--bg)">R</text><text x="13.5" y="11.2" font-family="Georgia, Times New Roman, serif" font-size="8.2" font-weight="700" fill="var(--bg)">G</text></svg>',
     github:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
     sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
     moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
   };
@@ -276,7 +276,7 @@
         <h1 class="page-title">Research</h1>
         <p class="page-lead">${escapeHtml(data.researchPageIntro.lead)}</p>
 
-        <figure class="editorial-figure">
+        <figure class="editorial-figure pillar-figure is-clickable" data-zoom-src="${escapeHtml(data.researchPageIntro.featuredImage)}" data-zoom-title="Fully Coupled THM–FDEM Framework" data-zoom-caption="${escapeHtml(data.researchPageIntro.featuredCaption)}" role="button" tabindex="0" title="Click to inspect full diagram">
           <img src="${escapeHtml(data.researchPageIntro.featuredImage)}" alt="Research framework diagram" class="${data.researchPageIntro.isDiagram ? "diagram-img" : ""}" />
           <figcaption>${escapeHtml(data.researchPageIntro.featuredCaption)}</figcaption>
         </figure>
@@ -287,9 +287,6 @@
               const related = t.representativePubIds
                 .map((id) => data.publications.find((p) => p.id === id))
                 .filter(Boolean);
-              const galleryIdx = t.figure
-                ? data.gallery.findIndex((g) => g.src === t.figure)
-                : -1;
               return `
                 <article class="pillar-card">
                   <div class="pillar-header">
@@ -299,7 +296,7 @@
                   <p class="pillar-desc">${escapeHtml(t.detailDesc)}</p>
                   ${
                     t.figure
-                      ? `<figure class="editorial-figure pillar-figure${galleryIdx >= 0 ? " is-clickable" : ""}"${galleryIdx >= 0 ? ` data-gallery-idx="${galleryIdx}" role="button" tabindex="0" title="Click to inspect full diagram"` : ""}>
+                      ? `<figure class="editorial-figure pillar-figure is-clickable" data-zoom-src="${escapeHtml(t.figure)}" data-zoom-title="${escapeHtml(t.title)}" data-zoom-caption="${escapeHtml(t.figureCaption || "")}" role="button" tabindex="0" title="Click to inspect full diagram">
                           <img src="${escapeHtml(t.figure)}" alt="${escapeHtml(t.title)}" class="diagram-img" loading="lazy" />
                           ${t.figureCaption ? `<figcaption>${escapeHtml(t.figureCaption)}</figcaption>` : ""}
                         </figure>`
@@ -369,7 +366,6 @@
     return `
       <section class="page-section">
         <h1 class="page-title">Publications &amp; Patents</h1>
-        <p class="page-lead">Showing ${filtered.length} of ${data.publications.length} works († indicates corresponding author; 15 SCI papers as first or corresponding author, 12 in JCR Q1 Top journals).</p>
 
         <div class="filter-bar">
           <input
@@ -538,7 +534,7 @@
     return `
       <section class="page-section">
         <h1 class="page-title">Gallery</h1>
-        <p class="page-lead">Numerical modeling frameworks, THM simulation animations, and academic highlights. Click any item to inspect in full view.</p>
+        <p class="page-lead">Multiphysics simulation animations across thermo–mechanical (TM), hydro–mechanical (HM), and thermo–hydraulic (TH) coupling. Click any simulation to inspect in full view.</p>
 
         ${
           categories.length > 1
@@ -690,21 +686,50 @@
       el.addEventListener("click", () => {
         openLightbox(Number(el.getAttribute("data-gallery-idx")));
       });
-      if (el.tagName !== "BUTTON") {
-        el.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openLightbox(Number(el.getAttribute("data-gallery-idx")));
-          }
-        });
-      }
+    });
+
+    main.querySelectorAll("[data-zoom-src]").forEach((el) => {
+      const openZoom = () => {
+        openLightboxStandalone(
+          el.getAttribute("data-zoom-src"),
+          el.getAttribute("data-zoom-title") || "",
+          el.getAttribute("data-zoom-caption") || ""
+        );
+      };
+      el.addEventListener("click", openZoom);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openZoom();
+        }
+      });
     });
   }
 
   /* Lightbox */
   function openLightbox(index) {
     state.lightboxIndex = index;
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    if (prevBtn) prevBtn.style.display = "";
+    if (nextBtn) nextBtn.style.display = "";
     updateLightbox();
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  function openLightboxStandalone(src, title, caption) {
+    state.lightboxIndex = -2;
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    if (prevBtn) prevBtn.style.display = "none";
+    if (nextBtn) nextBtn.style.display = "none";
+    const media = document.querySelector(".lightbox-media");
+    if (media) {
+      media.classList.add("diagram-bg");
+      media.innerHTML = `<img id="lightbox-img" src="${escapeHtml(src)}" alt="${escapeHtml(title)}" />`;
+    }
+    document.getElementById("lightbox-title").textContent = title;
+    document.getElementById("lightbox-caption").textContent = caption;
     document.getElementById("lightbox").classList.add("open");
   }
 
@@ -767,10 +792,10 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (state.lightboxIndex < 0) return;
+      if (state.lightboxIndex === -1) return;
       if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
+      if (state.lightboxIndex >= 0 && e.key === "ArrowLeft") stepLightbox(-1);
+      if (state.lightboxIndex >= 0 && e.key === "ArrowRight") stepLightbox(1);
     });
 
     window.addEventListener("hashchange", () => {
