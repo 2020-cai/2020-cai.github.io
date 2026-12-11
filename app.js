@@ -98,9 +98,7 @@
   /* Theme */
   function initTheme() {
     const saved = localStorage.getItem("academic-site-theme");
-    const prefersDark =
-      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = saved || (prefersDark ? "dark" : "light");
+    const theme = saved || "light";
     applyTheme(theme);
   }
 
@@ -141,9 +139,8 @@
       <div class="avatar-frame">
         <img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" />
       </div>
-      <div>
+      <div class="profile-info">
         <div class="profile-name">${escapeHtml(p.name)}</div>
-        <p class="profile-role">${escapeHtml(p.role)}<br/>${escapeHtml(p.affiliation)}</p>
         <ul class="profile-focus-list">
           ${p.focusTags.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
         </ul>
@@ -152,8 +149,8 @@
           <li class="profile-meta-item">${ICONS.institution}<span>${escapeHtml(p.institutionShort)}</span></li>
           <li class="profile-meta-item">
             ${ICONS.email}
-            <button type="button" class="copy-email-btn" id="copy-email-btn" title="Click to copy email" style="word-break: break-all;">
-              <span>${escapeHtml(p.email)}</span>
+            <button type="button" class="copy-email-btn" id="copy-email-btn" title="${escapeHtml(p.email)} (click to copy)">
+              <span>Email</span>
             </button>
           </li>
           ${p.links
@@ -176,41 +173,34 @@
 
   /* Page Renderers */
   function renderHome() {
-    const recentNews = data.news.slice(0, 3);
+    const heroBg = data.hero.image
+      ? ` style="background-image: linear-gradient(90deg, rgba(16, 57, 73, 0.78) 0%, rgba(16, 57, 73, 0.48) 52%, rgba(16, 57, 73, 0.14) 100%), url('${escapeHtml(data.hero.image)}');"`
+      : "";
     return `
-      <section class="page-section">
-        <div class="hero-banner">
-          <p class="hero-eyebrow">${escapeHtml(data.hero.eyebrow)}</p>
-          <h1 class="hero-title">${escapeHtml(data.hero.title)}</h1>
-          <p class="hero-subtitle">${escapeHtml(data.hero.subtitle)}</p>
+      <section class="page-section home-section">
+        <div class="hero-banner"${heroBg}>
+          <div class="hero-content">
+            <h1 class="hero-title">${escapeHtml(data.hero.title)}</h1>
+            <p class="hero-subtitle">${escapeHtml(data.hero.subtitle)}</p>
+          </div>
         </div>
 
-        <div class="content-block prose">
+        <div class="content-block home-bio prose">
           ${data.about.map((para) => `<p>${para}</p>`).join("")}
         </div>
 
         <div class="content-block">
           <h2 class="section-heading">Research Vision</h2>
-          <div class="prose"><p>${escapeHtml(data.researchVision)}</p></div>
+          <div class="home-vision prose"><p>${escapeHtml(data.researchVision)}</p></div>
         </div>
 
         <div class="content-block">
-          <h2 class="section-heading">
-            <span>Research Themes</span>
-            <button type="button" class="section-link" data-nav="research">Explore details →</button>
-          </h2>
-          <div class="themes-grid">
+          <h2 class="section-heading">Research Themes</h2>
+          <ol class="home-theme-list">
             ${data.researchThemes
-              .map(
-                (t) => `
-              <button type="button" class="theme-card" data-nav="research">
-                <span class="theme-num">${escapeHtml(t.number)}</span>
-                <h3 class="theme-title">${escapeHtml(t.title)}</h3>
-                <p class="theme-desc">${escapeHtml(t.shortDesc)}</p>
-              </button>`
-              )
+              .map((t) => `<li>${escapeHtml(t.title)}</li>`)
               .join("")}
-          </div>
+          </ol>
         </div>
 
         <div class="content-block">
@@ -226,14 +216,11 @@
           data.appointments && data.appointments.length
             ? `<div class="content-block">
                 <h2 class="section-heading">Academic Appointments</h2>
-                <ul class="honors-list">
+                <ul class="home-bullets">
                   ${data.appointments
                     .map(
-                      (a) => `
-                    <li class="honor-item">
-                      <span class="honor-title">${escapeHtml(a.title)}</span>
-                      <span class="honor-year">${escapeHtml(a.year)}</span>
-                    </li>`
+                      (a) =>
+                        `<li><strong>${escapeHtml(a.year)}</strong> — ${escapeHtml(a.title)}</li>`
                     )
                     .join("")}
                 </ul>
@@ -245,14 +232,11 @@
           data.education && data.education.length
             ? `<div class="content-block">
                 <h2 class="section-heading">Education</h2>
-                <ul class="honors-list">
+                <ul class="home-bullets">
                   ${data.education
                     .map(
-                      (e) => `
-                    <li class="honor-item">
-                      <span class="honor-title">${escapeHtml(e.title)}</span>
-                      <span class="honor-year">${escapeHtml(e.year)}</span>
-                    </li>`
+                      (e) =>
+                        `<li><strong>${escapeHtml(e.year)}</strong> — ${escapeHtml(e.title)}</li>`
                     )
                     .join("")}
                 </ul>
@@ -264,14 +248,11 @@
           data.service && data.service.length
             ? `<div class="content-block">
                 <h2 class="section-heading">Academic Service</h2>
-                <ul class="honors-list">
+                <ul class="home-bullets">
                   ${data.service
                     .map(
-                      (s) => `
-                    <li class="honor-item">
-                      <span class="honor-title">${escapeHtml(s.title)}</span>
-                      <span class="honor-year">${escapeHtml(s.year)}</span>
-                    </li>`
+                      (s) =>
+                        `<li><strong>${escapeHtml(s.year)}</strong> — ${escapeHtml(s.title)}</li>`
                     )
                     .join("")}
                 </ul>
@@ -279,42 +260,11 @@
             : ""
         }
 
-        ${
-          data.honors && data.honors.length
-            ? `<div class="content-block">
-                <h2 class="section-heading">Selected Honors</h2>
-                <ul class="honors-list">
-                  ${data.honors
-                    .map(
-                      (h) => `
-                    <li class="honor-item">
-                      <span class="honor-title">${escapeHtml(h.title)}</span>
-                      <span class="honor-year">${escapeHtml(h.year)}</span>
-                    </li>`
-                    )
-                    .join("")}
-                </ul>
-              </div>`
-            : ""
-        }
-
-        <div class="content-block">
-          <h2 class="section-heading">
-            <span>Recent News</span>
-            <button type="button" class="section-link" data-nav="news">All news →</button>
-          </h2>
-          <ul class="news-list">
-            ${recentNews
-              .map(
-                (n) => `
-              <li class="news-row">
-                <span class="news-date">${escapeHtml(n.date)}</span>
-                <span class="news-cat">${escapeHtml(n.category)}</span>
-                <span class="news-text">${n.text}</span>
-              </li>`
-              )
-              .join("")}
-          </ul>
+        <div class="home-quick-links">
+          <button type="button" class="quick-link-btn" data-nav="research">Research</button>
+          <button type="button" class="quick-link-btn" data-nav="publications">Publications</button>
+          <button type="button" class="quick-link-btn" data-nav="news">News</button>
+          <button type="button" class="quick-link-btn" data-nav="gallery">Gallery</button>
         </div>
       </section>
     `;

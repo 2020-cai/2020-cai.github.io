@@ -17,9 +17,9 @@ window.SITE_DATA = {
     location: "Osaka, Japan",
     avatar: "assets/avatar.jpg",
     focusTags: [
-      "FDEM Rock Fracturing & Contact",
-      "THMC Multiphysics & Deep Energy",
-      "FDEM-LBM-IBM & MPI+GPU HPC"
+      "Computational Rock Mechanics",
+      "THMC & Deep Energy",
+      "FDEM–LBM–IBM & HPC"
     ],
     email: "u757223i@icho2.osaka-u.ac.jp",
     secondaryEmail: "12031254@mail.sustech.edu.cn",
@@ -49,14 +49,14 @@ window.SITE_DATA = {
   },
 
   hero: {
-    eyebrow: "COMPUTATIONAL ROCK MECHANICS & MULTIPHYSICS HPC",
-    title: "Finite–Discrete Element Method, Multiphysics Coupling & High-Performance Computing",
+    image: "assets/home-hero.jpg",
+    title: "Computational Rock Mechanics & Deep Energy",
     subtitle:
-      "Developing energy-conserving, fully coupled continuum–discontinuum numerical frameworks and MPI+GPU solvers for rock fracturing, deep geothermal energy, and fluid–structure interaction."
+      "Multiphysics continuum–discontinuum modeling for subsurface energy exploitation and rock fracturing"
   },
 
   about: [
-    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> in Rock Mechanics at <strong>The University of Osaka</strong>. Prior to this appointment, I conducted postdoctoral research at <strong>Nanyang Technological University (NTU)</strong> and <strong>Johns Hopkins University</strong> / <strong>Morgan State University</strong>, after receiving my Ph.D. from the <strong>Southern University of Science and Technology (SUSTech)</strong> in 2024.",
+    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> in Rock Mechanics at <a href=\"https://www.osaka-u.ac.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">The University of Osaka</a>. Prior to this appointment, I conducted postdoctoral research at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University (NTU)</a> and <a href=\"https://www.jhu.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Johns Hopkins University</a> / <a href=\"https://www.morgan.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Morgan State University</a>, after receiving my Ph.D. from the <a href=\"https://www.sustech.edu.cn/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Southern University of Science and Technology (SUSTech)</a> in 2024.",
     "My research advances computational rock mechanics across <strong>finite–discrete element method (FDEM)</strong> formulations, coupled <strong>thermo–hydro–mechanical–chemical (THMC)</strong> modeling for deep subsurface energy, moment-tensor acoustic emission analysis, <strong>FDEM–LBM–IBM</strong> fluid–structure interaction, and heterogeneous <strong>MPI + GPU</strong> high-performance computing."
   ],
 
@@ -129,14 +129,13 @@ window.SITE_DATA = {
 
   researchInterests: [
     "Finite–Discrete Element Method (FDEM)",
-    "Extrinsic Cohesive Zone Model (ECZM)",
+    "Extrinsic Cohesive Zone Model",
     "THMC Multiphysics Coupling",
-    "Deep Geothermal & Shale Energy",
-    "Acoustic Emission & Micro-Fracturing",
-    "FDEM–LBM–IBM Fluid–Structure Interaction",
-    "MPI + GPU High-Performance Computing",
-    "Contact Mechanics",
-    "Wind Energy & Biomechanics FSI"
+    "Deep Geothermal Energy",
+    "Acoustic Emission Modeling",
+    "FDEM–LBM–IBM FSI",
+    "MPI + GPU Computing",
+    "Contact Mechanics"
   ],
 
   appointments: [
