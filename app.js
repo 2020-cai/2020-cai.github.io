@@ -348,37 +348,68 @@
       grouped[p.year].push(p);
     });
     const sortedYears = Object.keys(grouped).sort((a, b) => b - a);
+    const scholarLink = (data.profile.links || []).find((l) => l.icon === "scholar");
 
     return `
       <section class="page-section publications-page">
-        <h1 class="page-title pub-page-title">Publications</h1>
+        <h1 class="pub-page-title">Publications</h1>
+
+        ${
+          scholarLink
+            ? `<p class="publications-intro">A complete list of my peer-reviewed publications is also available on <a href="${escapeHtml(scholarLink.url)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>`
+            : ""
+        }
+
+        ${
+          data.patents && data.patents.length
+            ? `<div class="publication-tools">
+                <button type="button" class="pub-jump-btn" id="jump-patents-btn">View invention patents →</button>
+              </div>`
+            : ""
+        }
 
         ${sortedYears
           .map(
             (year) => `
           <div class="pub-year-group">
             <h2 class="pub-year-heading">${year}</h2>
-            <ul class="pub-cite-list">
+            <div class="pub-list">
               ${grouped[year]
                 .map((pub) => {
                   const cleanTitle = pub.title.replace(/\.+$/, "");
                   const vol = pub.volumeInfo ? `, ${pub.volumeInfo.replace(/\.+$/, "")}` : "";
-                  const linkHtml = pub.doiUrl
-                    ? ` <a class="pub-inline-link" href="${escapeHtml(pub.doiUrl)}" target="_blank" rel="noopener noreferrer" title="Open publication" aria-label="Open publication">${ICONS.link}</a>`
-                    : "";
-                  return `<li><p>${highlightAuthor(pub.authors)}. ${escapeHtml(cleanTitle)}. ${escapeHtml(pub.venue)}${escapeHtml(vol)}.${linkHtml}</p></li>`;
+                  const links = [
+                    pub.pdfUrl
+                      ? `<a class="pub-link-btn" href="${escapeHtml(pub.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF</a>`
+                      : "",
+                    pub.doiUrl
+                      ? `<a class="pub-link-btn" href="${escapeHtml(pub.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI</a>`
+                      : "",
+                    pub.codeUrl
+                      ? `<a class="pub-link-btn" href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer">Code</a>`
+                      : ""
+                  ]
+                    .filter(Boolean)
+                    .join("");
+                  return `
+                    <article class="pub-card">
+                      <div class="pub-title">${escapeHtml(cleanTitle)}</div>
+                      <div class="pub-authors">${highlightAuthor(pub.authors)}</div>
+                      <div class="pub-journal-text"><em>${escapeHtml(pub.venue)}</em>${escapeHtml(vol)}.</div>
+                      ${links ? `<div class="pub-links">${links}</div>` : ""}
+                    </article>`;
                 })
                 .join("")}
-            </ul>
+            </div>
           </div>`
           )
           .join("")}
 
         ${
           data.patents && data.patents.length
-            ? `<div class="pub-year-group">
+            ? `<div class="pub-year-group" id="patents-section">
                 <h2 class="pub-year-heading">Invention Patents</h2>
-                <ul class="pub-cite-list">
+                <div class="pub-list">
                   ${data.patents
                     .map((pt) => {
                       const cleanTitle = pt.title.replace(/\.+$/, "");
@@ -389,10 +420,15 @@
                       ]
                         .filter(Boolean)
                         .join(", ");
-                      return `<li><p>${highlightAuthor(pt.inventors)}. ${escapeHtml(cleanTitle)}. ${escapeHtml(meta)}.</p></li>`;
+                      return `
+                        <article class="pub-card">
+                          <div class="pub-title">${escapeHtml(cleanTitle)}</div>
+                          <div class="pub-authors">${highlightAuthor(pt.inventors)}</div>
+                          <div class="pub-journal-text">${escapeHtml(meta)}.</div>
+                        </article>`;
                     })
                     .join("")}
-                </ul>
+                </div>
               </div>`
             : ""
         }
@@ -548,6 +584,14 @@
     main.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-nav")));
     });
+
+    const jumpPatentsBtn = document.getElementById("jump-patents-btn");
+    if (jumpPatentsBtn) {
+      jumpPatentsBtn.addEventListener("click", () => {
+        const target = document.getElementById("patents-section");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
 
     const searchInput = document.getElementById("pub-search");
     if (searchInput) {
