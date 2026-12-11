@@ -8,12 +8,12 @@
 window.SITE_DATA = {
   profile: {
     name: "Weibing Cai",
-    siteTitle: "Weibing Cai — Osaka University | Computational Rock Mechanics",
+    siteTitle: "Weibing Cai — The University of Osaka | Computational Rock Mechanics",
     metaDescription:
-      "Academic homepage of Dr. Weibing Cai, Specially Appointed Lecturer in Rock Mechanics at Osaka University. Research in FDEM rock fracturing, THMC multiphysics coupling, FDEM-LBM-IBM fluid-structure interaction, and MPI+GPU high-performance computing.",
-    role: "Specially Appointed Lecturer",
-    affiliation: "Rock Mechanics, Osaka University",
-    institutionShort: "Osaka University",
+      "Academic homepage of Dr. Weibing Cai, Specially Appointed Associate Professor (Lecturer) in Rock Mechanics at The University of Osaka. Research in FDEM rock fracturing, THMC multiphysics coupling, FDEM-LBM-IBM fluid-structure interaction, and MPI+GPU high-performance computing.",
+    role: "Specially Appointed Associate Professor (Lecturer)",
+    affiliation: "Rock Mechanics, The University of Osaka",
+    institutionShort: "The University of Osaka",
     location: "Osaka, Japan",
     avatar: "assets/avatar.jpg",
     focusTags: [
@@ -56,12 +56,12 @@ window.SITE_DATA = {
   },
 
   about: [
-    "I am a <strong>Specially Appointed Lecturer in Rock Mechanics</strong> at <strong>Osaka University</strong>, Japan (since November 2026). Previously, I served as a Postdoctoral Research Fellow in Geotechnical Engineering at <strong>Nanyang Technological University (NTU)</strong>, Singapore (2026), and as a Postdoctoral Research Fellow / Visiting Scholar in Solid Mechanics and Biomechanics at <strong>Johns Hopkins University</strong> and <strong>Morgan State University</strong>, USA (2024–2025). I earned my Ph.D. in Rock Mechanics and Computational Mechanics from the <strong>Southern University of Science and Technology (SUSTech)</strong> in 2024, my M.Eng. in Geotechnical Engineering from <strong>Shandong University</strong> in 2020, and my B.Eng. in Civil Engineering from <strong>Wuhan University of Science and Technology</strong> in 2017.",
-    "My research focuses on algorithmic innovation in the <strong>Combined Finite–Discrete Element Method (FDEM)</strong>, multiphysics (THMC) coupling for deep energy exploitation, moment-tensor acoustic emission modeling, high-precision fluid–structure interaction (<strong>FDEM–LBM–IBM</strong>), and heterogeneous parallel computing (<strong>MPI + GPU</strong>). I have published <strong>15 SCI journal papers as first or corresponding author</strong> (including <strong>12 in top JCR Q1 journals</strong> such as <em>Rock Mechanics and Rock Engineering</em>, <em>Computers and Geotechnics</em>, <em>Engineering Fracture Mechanics</em>, and <em>Theoretical and Applied Fracture Mechanics</em>), along with <strong>4 granted invention patents</strong> (and 2 pending, including a U.S. patent application)."
+    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> in Rock Mechanics at <strong>The University of Osaka</strong>. Prior to this appointment, I conducted postdoctoral research at <strong>Nanyang Technological University (NTU)</strong> and <strong>Johns Hopkins University</strong> / <strong>Morgan State University</strong>, after receiving my Ph.D. from the <strong>Southern University of Science and Technology (SUSTech)</strong> in 2024.",
+    "My research advances computational rock mechanics across <strong>finite–discrete element method (FDEM)</strong> formulations, coupled <strong>thermo–hydro–mechanical–chemical (THMC)</strong> modeling for deep subsurface energy, moment-tensor acoustic emission analysis, <strong>FDEM–LBM–IBM</strong> fluid–structure interaction, and heterogeneous <strong>MPI + GPU</strong> high-performance computing."
   ],
 
   researchVision:
-    "My long-term vision is to establish next-generation, GPGPU-accelerated continuum–discontinuum multiphysics simulation platforms that faithfully connect grain-scale brittle fracturing with reservoir- and structure-scale engineering behavior. By resolving core bottlenecks in extrinsic cohesive fracturing, unified contact mechanics, THMC transport, and coupled FDEM–LBM–IBM dynamics, I aim to enable predictive modeling for enhanced geothermal systems, unconventional subsurface energy, underground safety, and biomechanics.",
+    "My long-term research vision is to develop scalable, GPGPU-accelerated continuum–discontinuum multiphysics frameworks that bridge grain-scale brittle fracture mechanics with reservoir- and structure-scale engineering response. By advancing fundamental formulations in extrinsic cohesive fracture, unified contact mechanics, coupled THMC transport, and FDEM–LBM–IBM fluid–structure interaction, my work aims to deliver physics-based predictive simulations for enhanced geothermal systems, unconventional subsurface energy, underground engineering safety, and computational biomechanics.",
 
   researchThemes: [
     {
@@ -83,6 +83,9 @@ window.SITE_DATA = {
         "Fully coupled thermo–hydro–mechanical–chemical modeling of pore–fracture seepage, thermal cracking, and fault activation in EGS.",
       detailDesc:
         "We integrate continuous–discontinuous pore–fracture seepage and thermal-cracking heat transport into node-binding FDEM to simulate cold-fluid injection, thermal fracturing, and fault reactivation in deep geothermal reservoirs and unconventional shale formations.",
+      figure: "assets/egs-thm-coupling.png",
+      figureCaption:
+        "Coupled thermo–hydro–mechanical (THM) and fracturing interactions in an enhanced geothermal system (EGS) reservoir, linking solid deformation/contact, hydraulic and thermal fracturing, pore–fracture seepage, and heat transfer.",
       methods: ["THMC Coupling", "Pore–Fracture Seepage", "Thermal Cracking", "Fault Activation"],
       representativePubIds: ["pub-2026-1", "pub-2025-3", "pub-2024-1", "pub-2026-ms2"]
     },
@@ -105,6 +108,9 @@ window.SITE_DATA = {
         "Coupled FDEM–LBM–IBM frameworks for fracturing fluid–solid systems, wind farm LES/aeroelasticity, and endolaryngeal biomechanics.",
       detailDesc:
         "We develop high-resolution coupled FDEM–LBM–IBM frameworks to resolve moving fluid–solid boundaries involving active solid fracturing, alongside LES wind-farm aerodynamics, synthetic actuator disk turbine analysis, and biomechanical FSI modeling of vocal fold vibration and mobilization.",
+      figure: "assets/fdem-lbm-ibm-framework.png",
+      figureCaption:
+        "Coupled FDEM–LBM–IBM computational framework for fluid–structure interaction involving active solid fracturing, integrating D2Q9 lattice Boltzmann flow, immersed boundary coupling, cohesive fracture mechanics, and potential-based contact.",
       methods: ["FDEM–LBM–IBM", "Fluid–Structure Interaction", "Wind Farm LES", "Biomechanics"],
       representativePubIds: ["pub-2026-5", "pub-2026-ms1", "pub-2025-1", "pub-2025-4", "pub-2025-6"]
     },
@@ -135,7 +141,7 @@ window.SITE_DATA = {
 
   appointments: [
     {
-      title: "Specially Appointed Lecturer (Rock Mechanics) — Osaka University, Japan",
+      title: "Specially Appointed Associate Professor (Lecturer) in Rock Mechanics — The University of Osaka, Japan",
       year: "11/2026–Present"
     },
     {
@@ -996,7 +1002,7 @@ window.SITE_DATA = {
     {
       date: "2026-11",
       category: "Milestone",
-      text: "Joined <strong>Osaka University</strong>, Japan as a <strong>Specially Appointed Lecturer in Rock Mechanics</strong>."
+      text: "Joined <strong>The University of Osaka</strong>, Japan as a <strong>Specially Appointed Associate Professor (Lecturer) in Rock Mechanics</strong>."
     },
     {
       date: "2026-10",
@@ -1035,39 +1041,118 @@ window.SITE_DATA = {
     }
   ],
 
-  talks: {
-    featuredImage: "assets/conference-talk.jpg",
-    featuredCaption:
-      "Replace assets/conference-talk.jpg with your own ASME IMECE 2024 or ISRM conference photo.",
-    items: [
-      {
-        date: "Nov 2024",
-        kind: "Session Chair & Organizer",
-        title: "Technical Session Organization & Chairing in Mechanics and Multiphysics Modeling",
-        event: "ASME International Mechanical Engineering Congress & Exposition (IMECE 2024)",
-        location: "USA",
-        slidesUrl: "",
-        abstract:
-          "Served as Session Chair and Organizer at ASME IMECE 2024, coordinating technical presentations and discussions across computational solid mechanics and multiphysics engineering."
-      },
-      {
-        date: "Oct 2023",
-        kind: "Conference Presentation",
-        title:
-          "A Continuum-Oriented Finite-Discrete Element Method (cFDEM) for Rock Fracturing Simulation",
-        event: "15th ISRM Congress (International Society for Rock Mechanics and Rock Engineering)",
-        location: "Salzburg, Austria",
-        slidesUrl:
-          "https://onepetro.org/isrmcongress/proceedings/CONGRESS23/CONGRESS23/ISRM-15CONGRESS-2023-271/540037",
-        abstract:
-          "Introduces the continuum-oriented finite–discrete element method (cFDEM) framework developed at Southern University of Science and Technology for high-fidelity brittle rock fracturing simulations."
-      }
-    ]
-  },
-
   gallery: [
     {
+      src: "assets/egs-thm-coupling.png",
+      category: "Diagram",
+      isDiagram: true,
+      title: "Enhanced Geothermal System (EGS) & THM–Fracture Coupling",
+      date: "2024–2026",
+      caption:
+        "Schematic of an enhanced geothermal system (EGS) reservoir and the coupled mechanical, thermal, hydraulic, and fracture fields governing solid deformation, hydraulic/thermal fracturing, pore–fracture seepage, and heat transfer."
+    },
+    {
+      src: "assets/fdem-lbm-ibm-framework.png",
+      category: "Diagram",
+      isDiagram: true,
+      title: "Coupled FDEM–LBM–IBM Framework for Fracturing FSI",
+      date: "2025–2026",
+      caption:
+        "Schematic of the coupled FDEM–LBM–IBM fluid–structure interaction framework, integrating D2Q9 lattice Boltzmann fluid flow, immersed boundary (IBM) Eulerian–Lagrangian coupling, cohesive zone fracturing, and potential-based contact mechanics."
+    },
+    {
+      src: "assets/sim-tm-thermal-shock-disc.gif",
+      category: "Thermo-Mechanical",
+      isDiagram: true,
+      title: "TM Simulation: Thermal Shock Radial Cracking",
+      date: "Simulation",
+      caption:
+        "Thermo–mechanical FDEM simulation of radial thermal cracking in a high-temperature circular rock disc subjected to boundary quenching (temperature 68.2–236 °C)."
+    },
+    {
+      src: "assets/sim-tm-borehole-heating.gif",
+      category: "Thermo-Mechanical",
+      isDiagram: true,
+      title: "TM Simulation: Borehole Heating Thermal Fracturing",
+      date: "Simulation",
+      caption:
+        "Thermo–mechanical FDEM simulation of thermally induced radial crack initiation and propagation in a thick-walled hollow rock cylinder under internal borehole heating (temperature 20–145 °C)."
+    },
+    {
+      src: "assets/sim-tm-1d-conduction.gif",
+      category: "Thermo-Mechanical",
+      isDiagram: true,
+      title: "TM Benchmark: 1D Solid Heat Conduction",
+      date: "Benchmark",
+      caption:
+        "One-dimensional transient solid heat conduction verification benchmark in the node-binding FDEM thermal solver (solid temperature 0–100 °C)."
+    },
+    {
+      src: "assets/sim-hm-multicluster-fracturing.gif",
+      category: "Hydraulic-Mechanical",
+      isDiagram: true,
+      title: "HM Simulation: Multi-Cluster Hydraulic Fracturing",
+      date: "Simulation",
+      caption:
+        "Hydro–mechanical FDEM simulation of four-cluster hydraulic fracturing capturing fluid pressure evolution (0–22 MPa) and outward fracture deflection driven by inter-fracture stress shadowing."
+    },
+    {
+      src: "assets/sim-hm-parallel-fractures.gif",
+      category: "Hydraulic-Mechanical",
+      isDiagram: true,
+      title: "HM Simulation: Parallel Twin Hydraulic Fractures",
+      date: "Simulation",
+      caption:
+        "Coupled pore–fracture seepage simulation of two parallel hydraulic fractures propagating simultaneously and diverging due to mechanical stress interaction (fluid pressure 0–1.2 MPa)."
+    },
+    {
+      src: "assets/sim-hm-opposite-fractures.gif",
+      category: "Hydraulic-Mechanical",
+      isDiagram: true,
+      title: "HM Simulation: Staggered Opposing Hydraulic Fractures",
+      date: "Simulation",
+      caption:
+        "Hydro–mechanical FDEM modeling of two offset opposing hydraulic fractures advancing toward each other with curved tip interaction and matrix leak-off (fluid pressure 0–0.94 MPa)."
+    },
+    {
+      src: "assets/sim-hm-single-fracture.gif",
+      category: "Hydraulic-Mechanical",
+      isDiagram: true,
+      title: "HM Simulation: Single Hydraulic Fracture Initiation",
+      date: "Simulation",
+      caption:
+        "Coupled hydro–mechanical simulation of single hydraulic fracture initiation, pressurized opening, and propagation from a central injection flaw (fluid pressure 0–43 MPa)."
+    },
+    {
+      src: "assets/sim-th-fracture-network-egs.gif",
+      category: "Thermo-Hydraulic",
+      isDiagram: true,
+      title: "TH Simulation: Multi-Branch Fracture Network Heat Extraction",
+      date: "Simulation",
+      caption:
+        "Thermo–hydraulic simulation of cold-fluid circulation and thermal drawdown across a multi-branch fracture network in a hot geothermal rock reservoir (solid temperature 20–200 °C)."
+    },
+    {
+      src: "assets/sim-th-single-fracture-cooling.gif",
+      category: "Thermo-Hydraulic",
+      isDiagram: true,
+      title: "TH Simulation: Cold-Fluid Cooling Around a Fracture",
+      date: "Simulation",
+      caption:
+        "Coupled fracture-fluid convection and rock-matrix heat conduction illustrating progressive cooling around a single fluid-conducting fracture (solid temperature 63.2–82.5 °C)."
+    },
+    {
+      src: "assets/sim-th-1d-convection.gif",
+      category: "Thermo-Hydraulic",
+      isDiagram: true,
+      title: "TH Benchmark: 1D Fracture Fluid Heat Convection",
+      date: "Benchmark",
+      caption:
+        "One-dimensional fracture heat advection–conduction benchmark verifying convective fluid thermal transport along a discrete fracture (fluid temperature 0–100 °C)."
+    },
+    {
       src: "assets/thm-model.png",
+      category: "Diagram",
       isDiagram: true,
       title: "Fully Coupled THM–FDEM Framework (Ph.D. Research)",
       date: "2024–2026",
@@ -1076,25 +1161,12 @@ window.SITE_DATA = {
     },
     {
       src: "assets/thm-coupling-overview.png",
+      category: "Diagram",
       isDiagram: true,
       title: "Coupled TM, HM & TH Formulations and Benchmarks",
       date: "2024–2026",
       caption:
         "Governing equations and benchmark simulations for Thermo-mechanical (TM), Hydraulic-mechanical (HM), and Thermo-hydraulic (TH) coupling with pore–fracture seepage, heat conduction, and fluid convection."
-    },
-    {
-      src: "assets/conference-talk.jpg",
-      title: "International Conferences (ASME IMECE & ISRM)",
-      date: "2023–2026",
-      caption:
-        "Placeholder photo — replace assets/conference-talk.jpg with your conference and seminar presentation photos."
-    },
-    {
-      src: "assets/campus.jpg",
-      title: "Osaka University · NTU · JHU · SUSTech",
-      date: "2020–2026",
-      caption:
-        "Placeholder photo — replace assets/campus.jpg with your campus and research group photos."
     }
   ]
 };

@@ -583,6 +583,20 @@ button {
   border-top: 1px solid var(--border);
 }
 
+.pillar-figure {
+  margin: 14px 0 16px;
+}
+
+.pillar-figure.is-clickable {
+  cursor: zoom-in;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pillar-figure.is-clickable:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
 /* Detailed Research Pillars */
 .pillar-list {
   display: flex;
@@ -860,39 +874,6 @@ button {
 
 .news-text strong {
   color: var(--ink);
-}
-
-/* Talks List */
-.talk-card {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.talk-card:last-child {
-  border-bottom: none;
-}
-
-.talk-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-  font-size: 0.83rem;
-  color: var(--ink-muted);
-}
-
-.talk-title {
-  font-size: 1.03rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0 0 5px;
-}
-
-.talk-event {
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
-  margin: 0 0 10px;
 }
 
 /* Gallery Grid */

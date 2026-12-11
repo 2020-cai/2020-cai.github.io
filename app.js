@@ -7,7 +7,6 @@
     { id: "research", label: "Research" },
     { id: "publications", label: "Publications" },
     { id: "news", label: "News" },
-    { id: "talks", label: "Talks" },
     { id: "gallery", label: "Gallery" }
   ];
 
@@ -37,7 +36,7 @@
     pubType: "All",
     openPubDrawer: {}, // { [pubId]: 'abstract' | 'bibtex' | null }
     newsCategory: "All",
-    openTalkAbstract: {},
+    galleryCategory: "All",
     lightboxIndex: -1
   };
 
@@ -338,6 +337,9 @@
               const related = t.representativePubIds
                 .map((id) => data.publications.find((p) => p.id === id))
                 .filter(Boolean);
+              const galleryIdx = t.figure
+                ? data.gallery.findIndex((g) => g.src === t.figure)
+                : -1;
               return `
                 <article class="pillar-card">
                   <div class="pillar-header">
@@ -345,6 +347,14 @@
                     <h2 class="pillar-title">${escapeHtml(t.title)}</h2>
                   </div>
                   <p class="pillar-desc">${escapeHtml(t.detailDesc)}</p>
+                  ${
+                    t.figure
+                      ? `<figure class="editorial-figure pillar-figure${galleryIdx >= 0 ? " is-clickable" : ""}"${galleryIdx >= 0 ? ` data-gallery-idx="${galleryIdx}" role="button" tabindex="0" title="Click to inspect full diagram"` : ""}>
+                          <img src="${escapeHtml(t.figure)}" alt="${escapeHtml(t.title)}" class="diagram-img" loading="lazy" />
+                          ${t.figureCaption ? `<figcaption>${escapeHtml(t.figureCaption)}</figcaption>` : ""}
+                        </figure>`
+                      : ""
+                  }
                   <div class="pillar-footer">
                     <div class="tag-list">
                       ${t.methods.map((m) => `<span class="tag-chip">${escapeHtml(m)}</span>`).join("")}
@@ -559,62 +569,45 @@
     `;
   }
 
-  function renderTalks() {
-    return `
-      <section class="page-section">
-        <h1 class="page-title">Talks & Seminars</h1>
-        <p class="page-lead">Invited lectures, conference presentations, and academic seminars.</p>
-
-        <figure class="editorial-figure">
-          <img src="${escapeHtml(data.talks.featuredImage)}" alt="Conference presentation" />
-          <figcaption>${escapeHtml(data.talks.featuredCaption)}</figcaption>
-        </figure>
-
-        <div>
-          ${data.talks.items
-            .map((talk, idx) => {
-              const isOpen = Boolean(state.openTalkAbstract[idx]);
-              return `
-              <article class="talk-card">
-                <div class="talk-meta">
-                  <span class="news-date">${escapeHtml(talk.date)}</span>
-                  <span class="badge">${escapeHtml(talk.kind)}</span>
-                  <span>${escapeHtml(talk.location)}</span>
-                </div>
-                <h2 class="talk-title">${escapeHtml(talk.title)}</h2>
-                <p class="talk-event">${escapeHtml(talk.event)}</p>
-                <div class="pub-actions">
-                  ${talk.slidesUrl ? `<a class="action-btn" href="${escapeHtml(talk.slidesUrl)}" target="_blank" rel="noopener noreferrer">Slides</a>` : ""}
-                  <button type="button" class="action-btn" data-talk-abs="${idx}">
-                    ${isOpen ? "Hide Abstract" : "Abstract"}
-                  </button>
-                </div>
-                ${
-                  isOpen
-                    ? `<div class="pub-drawer">${escapeHtml(talk.abstract)}</div>`
-                    : ""
-                }
-              </article>`;
-            })
-            .join("")}
-        </div>
-      </section>
-    `;
-  }
-
   function isVideoSrc(src) {
     return /\.(mp4|webm|ogg)$/i.test(src || "");
   }
 
   function renderGallery() {
+    const categories = [
+      "All",
+      ...Array.from(new Set(data.gallery.map((g) => g.category).filter(Boolean)))
+    ];
+    const items = data.gallery
+      .map((item, idx) => ({ item, idx }))
+      .filter(
+        ({ item }) =>
+          state.galleryCategory === "All" || item.category === state.galleryCategory
+      );
+
     return `
       <section class="page-section">
         <h1 class="page-title">Gallery</h1>
-        <p class="page-lead">Numerical modeling frameworks, simulation animations, and academic highlights. Click any item to inspect in full view.</p>
+        <p class="page-lead">Numerical modeling frameworks, THM simulation animations, and academic highlights. Click any item to inspect in full view.</p>
+
+        ${
+          categories.length > 1
+            ? `<div class="filter-bar">
+                <div class="pill-group" aria-label="Filter gallery by category">
+                  ${categories
+                    .map(
+                      (cat) =>
+                        `<button type="button" class="filter-pill ${state.galleryCategory === cat ? "active" : ""}" data-gallery-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>`
+            : ""
+        }
 
         <div class="gallery-grid">
-          ${data.gallery
-            .map((item, idx) => {
+          ${items
+            .map(({ item, idx }) => {
               const cls = item.isDiagram ? "diagram-img" : "";
               const mediaHtml = isVideoSrc(item.src)
                 ? `<video src="${escapeHtml(item.src)}" class="${cls}" autoplay loop muted playsinline style="width:100%;aspect-ratio:16/10;object-fit:${item.isDiagram ? "contain" : "cover"};"></video>`
@@ -650,9 +643,6 @@
         break;
       case "news":
         html = renderNews();
-        break;
-      case "talks":
-        html = renderTalks();
         break;
       case "gallery":
         html = renderGallery();
@@ -739,18 +729,25 @@
       });
     });
 
-    main.querySelectorAll("[data-talk-abs]").forEach((btn) => {
+    main.querySelectorAll("[data-gallery-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = btn.getAttribute("data-talk-abs");
-        state.openTalkAbstract[idx] = !state.openTalkAbstract[idx];
+        state.galleryCategory = btn.getAttribute("data-gallery-cat");
         renderCurrentPage();
       });
     });
 
-    main.querySelectorAll("[data-gallery-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openLightbox(Number(btn.getAttribute("data-gallery-idx")));
+    main.querySelectorAll("[data-gallery-idx]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openLightbox(Number(el.getAttribute("data-gallery-idx")));
       });
+      if (el.tagName !== "BUTTON") {
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(Number(el.getAttribute("data-gallery-idx")));
+          }
+        });
+      }
     });
   }
 
