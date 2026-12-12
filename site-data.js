@@ -945,94 +945,103 @@ window.SITE_DATA = {
 
   gallery: [
     {
+      src: "assets/sim-fsi-dkt-sedimentation.gif",
+      category: "Fluid–Structure Interaction",
+      isDiagram: true,
+      title: "Drafting–Kissing–Tumbling (DKT) Sedimentation",
+      date: "FSI",
+      caption:
+        "Two-particle settling and wake interaction simulated via coupled FDEM–LBM–IBM."
+    },
+    {
       src: "assets/sim-tm-thermal-shock-disc.gif",
       category: "Thermo-Mechanical",
       isDiagram: true,
-      title: "TM Simulation: Thermal Shock Radial Cracking",
-      date: "Simulation",
+      title: "Thermal Shock Cracking in a Hot Rock Disc",
+      date: "TM",
       caption:
-        "Thermo–mechanical FDEM simulation of radial thermal cracking in a high-temperature circular rock disc subjected to boundary quenching (temperature 68.2–236 °C)."
+        "Radial thermal fracturing induced by rapid boundary cooling."
     },
     {
       src: "assets/sim-tm-borehole-heating.gif",
       category: "Thermo-Mechanical",
       isDiagram: true,
-      title: "TM Simulation: Borehole Heating Thermal Fracturing",
-      date: "Simulation",
+      title: "Borehole Heating Thermal Fracturing",
+      date: "TM",
       caption:
-        "Thermo–mechanical FDEM simulation of thermally induced radial crack initiation and propagation in a thick-walled hollow rock cylinder under internal borehole heating (temperature 20–145 °C)."
+        "Thermally driven radial cracking in a hollow rock cylinder under internal heating."
     },
     {
       src: "assets/sim-tm-1d-conduction.gif",
       category: "Thermo-Mechanical",
       isDiagram: true,
-      title: "TM Benchmark: 1D Solid Heat Conduction",
-      date: "Benchmark",
+      title: "1D Solid Heat Conduction",
+      date: "TM",
       caption:
-        "One-dimensional transient solid heat conduction verification benchmark in the node-binding FDEM thermal solver (solid temperature 0–100 °C)."
+        "Transient solid heat conduction benchmark in node-binding FDEM."
     },
     {
       src: "assets/sim-hm-multicluster-fracturing.gif",
       category: "Hydraulic-Mechanical",
       isDiagram: true,
-      title: "HM Simulation: Multi-Cluster Hydraulic Fracturing",
-      date: "Simulation",
+      title: "Multi-Cluster Hydraulic Fracturing",
+      date: "HM",
       caption:
-        "Hydro–mechanical FDEM simulation of four-cluster hydraulic fracturing capturing fluid pressure evolution (0–22 MPa) and outward fracture deflection driven by inter-fracture stress shadowing."
+        "Four-cluster fracture propagation and outward deflection under stress shadowing."
     },
     {
       src: "assets/sim-hm-parallel-fractures.gif",
       category: "Hydraulic-Mechanical",
       isDiagram: true,
-      title: "HM Simulation: Parallel Twin Hydraulic Fractures",
-      date: "Simulation",
+      title: "Parallel Twin Hydraulic Fractures",
+      date: "HM",
       caption:
-        "Coupled pore–fracture seepage simulation of two parallel hydraulic fractures propagating simultaneously and diverging due to mechanical stress interaction (fluid pressure 0–1.2 MPa)."
+        "Simultaneous propagation and mutual repulsion of two parallel hydraulic fractures."
     },
     {
       src: "assets/sim-hm-opposite-fractures.gif",
       category: "Hydraulic-Mechanical",
       isDiagram: true,
-      title: "HM Simulation: Staggered Opposing Hydraulic Fractures",
-      date: "Simulation",
+      title: "Opposing Hydraulic Fractures Interaction",
+      date: "HM",
       caption:
-        "Hydro–mechanical FDEM modeling of two offset opposing hydraulic fractures advancing toward each other with curved tip interaction and matrix leak-off (fluid pressure 0–0.94 MPa)."
+        "Curved propagation and tip interaction of two offset hydraulic fractures."
     },
     {
       src: "assets/sim-hm-single-fracture.gif",
       category: "Hydraulic-Mechanical",
       isDiagram: true,
-      title: "HM Simulation: Single Hydraulic Fracture Initiation",
-      date: "Simulation",
+      title: "Single Hydraulic Fracture Propagation",
+      date: "HM",
       caption:
-        "Coupled hydro–mechanical simulation of single hydraulic fracture initiation, pressurized opening, and propagation from a central injection flaw (fluid pressure 0–43 MPa)."
+        "Pressurized initiation and growth of a single hydraulic fracture with matrix leak-off."
     },
     {
       src: "assets/sim-th-fracture-network-egs.gif",
       category: "Thermo-Hydraulic",
       isDiagram: true,
-      title: "TH Simulation: Multi-Branch Fracture Network Heat Extraction",
-      date: "Simulation",
+      title: "Fracture-Network Geothermal Heat Extraction",
+      date: "TH",
       caption:
-        "Thermo–hydraulic simulation of cold-fluid circulation and thermal drawdown across a multi-branch fracture network in a hot geothermal rock reservoir (solid temperature 20–200 °C)."
+        "Cold-fluid circulation and thermal drawdown in a multi-branch fracture network."
     },
     {
       src: "assets/sim-th-single-fracture-cooling.gif",
       category: "Thermo-Hydraulic",
       isDiagram: true,
-      title: "TH Simulation: Cold-Fluid Cooling Around a Fracture",
-      date: "Simulation",
+      title: "Matrix Cooling Around a Single Fracture",
+      date: "TH",
       caption:
-        "Coupled fracture-fluid convection and rock-matrix heat conduction illustrating progressive cooling around a single fluid-conducting fracture (solid temperature 63.2–82.5 °C)."
+        "Coupled fracture advection and surrounding rock cooling during cold-fluid injection."
     },
     {
       src: "assets/sim-th-1d-convection.gif",
       category: "Thermo-Hydraulic",
       isDiagram: true,
-      title: "TH Benchmark: 1D Fracture Fluid Heat Convection",
-      date: "Benchmark",
+      title: "1D Fracture Heat Convection",
+      date: "TH",
       caption:
-        "One-dimensional fracture heat advection–conduction benchmark verifying convective fluid thermal transport along a discrete fracture (fluid temperature 0–100 °C)."
+        "Advective–conductive thermal transport benchmark along a discrete fracture."
     }
   ]
 };

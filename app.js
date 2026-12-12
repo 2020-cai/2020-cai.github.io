@@ -427,8 +427,8 @@
 
     return `
       <section class="page-section">
-        <h1 class="page-title">Gallery</h1>
-        <p class="page-lead">Multiphysics simulation animations across thermo–mechanical (TM), hydro–mechanical (HM), and thermo–hydraulic (TH) coupling. Click any simulation to inspect in full view.</p>
+        <h1 class="pub-page-title">Gallery</h1>
+        <p class="page-lead">Multiphysics simulation animations across thermo–mechanical (TM), hydro–mechanical (HM), thermo–hydraulic (TH), and fluid–structure interaction (FSI) modeling. Click any animation to inspect in full view.</p>
 
         ${
           categories.length > 1
