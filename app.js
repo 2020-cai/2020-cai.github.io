@@ -261,7 +261,7 @@
   function renderResearch() {
     return `
       <section class="page-section">
-        <h1 class="page-title">Research</h1>
+        <h1 class="pub-page-title">Research</h1>
         <p class="page-lead">${escapeHtml(data.researchPageIntro.lead)}</p>
 
         <figure class="editorial-figure pillar-figure is-clickable" data-zoom-src="${escapeHtml(data.researchPageIntro.featuredImage)}" data-zoom-title="Fully Coupled THM–FDEM Framework" data-zoom-caption="${escapeHtml(data.researchPageIntro.featuredCaption)}" role="button" tabindex="0" title="Click to inspect full diagram">
