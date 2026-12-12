@@ -431,7 +431,7 @@
     return `
       <section class="page-section">
         <h1 class="pub-page-title">Gallery</h1>
-        <p class="page-lead">Multiphysics simulation animations across fluid–structure interaction (FSI), thermo–mechanical (TM), hydro–mechanical (HM), and thermo–hydraulic (TH) coupling. Select any simulation to view full size.</p>
+        <p class="page-lead gallery-lead">Multiphysics FDEM animations (FSI, TM, HM, and TH coupling). Select any item to zoom.</p>
 
         ${
           categories.length > 1
