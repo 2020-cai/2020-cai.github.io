@@ -1214,7 +1214,7 @@ button {
 
 .cv-row {
   display: grid;
-  grid-template-columns: 162px minmax(0, 1fr);
+  grid-template-columns: 176px minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
   padding: 9px 0;

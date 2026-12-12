@@ -148,7 +148,7 @@ window.SITE_DATA = {
     },
     {
       title: "Postdoctoral Research Fellow (CEE) — Nanyang Technological University (NTU), Singapore",
-      year: "Mar – Nov 2026"
+      year: "Mar 2026 – Nov 2026"
     },
     {
       title: "Postdoctoral Research Fellow & Visiting Scholar — Johns Hopkins University / Morgan State University, USA",
