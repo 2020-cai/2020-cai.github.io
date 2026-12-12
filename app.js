@@ -28,8 +28,26 @@
     link:
       '<svg viewBox="0 0 640 512" fill="currentColor" aria-hidden="true"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg>',
     sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
-    moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+    moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    themeNight:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 3.2a6.4 6.4 0 0 0 8.6 8.6 8.8 8.8 0 1 1-8.6-8.6Z" fill="currentColor" fill-opacity="0.16"/><path d="M18.6 3.4v2.8M17.2 4.8h2.8" stroke-width="1.6"/></svg>',
+    themeSpring:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" fill-opacity="0.18"><path d="M12 10.3C9.5 7.7 9.7 4.2 11.3 3.3L12 4.4l.7-1.1c1.6.9 1.8 4.4-.7 7z"/><path d="M12 10.3C9.5 7.7 9.7 4.2 11.3 3.3L12 4.4l.7-1.1c1.6.9 1.8 4.4-.7 7z" transform="rotate(72 12 12)"/><path d="M12 10.3C9.5 7.7 9.7 4.2 11.3 3.3L12 4.4l.7-1.1c1.6.9 1.8 4.4-.7 7z" transform="rotate(144 12 12)"/><path d="M12 10.3C9.5 7.7 9.7 4.2 11.3 3.3L12 4.4l.7-1.1c1.6.9 1.8 4.4-.7 7z" transform="rotate(216 12 12)"/><path d="M12 10.3C9.5 7.7 9.7 4.2 11.3 3.3L12 4.4l.7-1.1c1.6.9 1.8 4.4-.7 7z" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="1.45" fill="currentColor" stroke="none"/></svg>',
+    themeSummer:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1" fill="currentColor" fill-opacity="0.18"/><path d="M12 2.4v2.1m0 15v2.1M5.2 5.2l1.5 1.5m10.6 10.6 1.5 1.5M2.4 12h2.1m15 0h2.1M5.2 18.8l1.5-1.5m10.6-10.6 1.5-1.5"/></svg>',
+    themeAutumn:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2 4.2 3.7-1.2-1.1 3.7 4.1 1.2-3 2.7 1.3 2.6-4.4-.6-.6 2.7h-4l-.6-2.7-4.4.6 1.3-2.6-3-2.7 4.1-1.2-1.1-3.7 3.7 1.2L12 2.5z" fill="currentColor" fill-opacity="0.18"/><path d="M12 15.2v6.3"/></svg>',
+    themeWinter:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25l-16.4 9.5"/><path d="M9.6 4.7L12 6.8l2.4-2.1M9.6 19.3L12 17.2l2.4 2.1M5.3 10.7L7.5 9.4 7.1 7M18.7 13.3l-2.2 1.3.4 2.4M18.7 10.7l-2.2-1.3.4-2.4M5.3 13.3l2.2 1.3-.4 2.4"/></svg>'
   };
+
+  const THEMES = [
+    { id: "dark", short: "Night", label: "Starry Night · Aurora", icon: "themeNight" },
+    { id: "spring", short: "Spring", label: "Spring · Sakura Blossom", icon: "themeSpring" },
+    { id: "summer", short: "Summer", label: "Summer · Azure Breeze", icon: "themeSummer" },
+    { id: "autumn", short: "Autumn", label: "Autumn · Golden Maple", icon: "themeAutumn" },
+    { id: "winter", short: "Winter", label: "Winter · Alpine Snow", icon: "themeWinter" }
+  ];
 
   const state = {
     page: "home",
@@ -97,26 +115,57 @@
     document.body.removeChild(ta);
   }
 
-  /* Theme (Default: Starry Night dark mode) */
-  const THEME_STORAGE_KEY = "academic-site-theme-v2";
+  /* Five-Scene Theme System (Default: Aurora Starry Night + Four Seasons) */
+  const THEME_STORAGE_KEY = "academic-site-theme-v3";
 
-  function initTheme() {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    const theme = saved || "dark";
-    applyTheme(theme);
+  function renderThemeSwitcher() {
+    const container = document.getElementById("theme-switcher");
+    if (!container) return;
+    container.innerHTML = THEMES.map(
+      (t) => `
+        <button
+          type="button"
+          class="theme-opt-btn"
+          role="radio"
+          aria-checked="false"
+          data-theme-opt="${t.id}"
+          data-tooltip="${escapeHtml(t.short)}"
+          aria-label="${escapeHtml(t.label)}"
+          title="${escapeHtml(t.label)}"
+        >${ICONS[t.icon]}</button>`
+    ).join("");
+
+    container.querySelectorAll("[data-theme-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextTheme = btn.getAttribute("data-theme-opt");
+        if (nextTheme !== document.documentElement.getAttribute("data-theme")) {
+          applyTheme(nextTheme, true);
+        }
+      });
+    });
   }
 
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
-    const btn = document.getElementById("theme-toggle");
-    if (btn) {
-      btn.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
-      btn.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to starry night mode"
-      );
-      btn.title = theme === "dark" ? "Switch to light mode" : "Switch to starry night mode";
+  function initTheme() {
+    renderThemeSwitcher();
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    const valid = THEMES.some((t) => t.id === saved) ? saved : "dark";
+    applyTheme(valid, false);
+  }
+
+  function applyTheme(theme, notify = false) {
+    const meta = THEMES.find((t) => t.id === theme) || THEMES[0];
+    document.documentElement.setAttribute("data-theme", meta.id);
+    localStorage.setItem(THEME_STORAGE_KEY, meta.id);
+
+    document.querySelectorAll("[data-theme-opt]").forEach((btn) => {
+      const isActive = btn.getAttribute("data-theme-opt") === meta.id;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-checked", isActive ? "true" : "false");
+    });
+
+    window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: meta.id } }));
+    if (notify) {
+      showToast(`Theme: ${meta.label}`);
     }
   }
 
@@ -1011,10 +1060,22 @@
     let nodes = [];
     let stars = [];
     let meteors = [];
+    let springPetals = [];
+    let springMotes = [];
+    let summerLeaves = [];
+    let summerDandelions = [];
+    let summerBokeh = [];
+    let summerRipples = [];
+    let autumnLeaves = [];
+    let autumnMotes = [];
+    let winterFlurries = [];
+    let winterCrystals = [];
+    let winterGlints = [];
     let rafId = null;
     let tick = 0;
     let nextMeteorAt = 35;
-    const mouse = { x: -9999, y: -9999, active: false };
+    let lastRippleAt = 0;
+    const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
 
     const STAR_PALETTE = [
       [240, 252, 255], // crisp arctic white
@@ -1022,6 +1083,42 @@
       [125, 211, 252], // glacier cyan star
       [216, 180, 254], // high-altitude aurora violet
       [224, 242, 254]  // pale sky star
+    ];
+
+    const SAKURA_PALETTE = [
+      { base: [255, 244, 248], tip: [244, 132, 168] },
+      { base: [255, 236, 243], tip: [236, 114, 156] },
+      { base: [255, 248, 250], tip: [249, 168, 198] },
+      { base: [254, 230, 238], tip: [224, 96, 140] }
+    ];
+
+    const SUMMER_LEAF_PALETTE = [
+      [16, 185, 129],
+      [52, 211, 153],
+      [13, 148, 136],
+      [45, 212, 191],
+      [110, 231, 183]
+    ];
+
+    const SUMMER_BOKEH_PALETTE = [
+      [56, 189, 248],
+      [45, 212, 191],
+      [253, 224, 71],
+      [125, 211, 252],
+      [110, 231, 183]
+    ];
+
+    const MAPLE_PALETTE = [
+      [201, 59, 43],  // deep Kyoto crimson
+      [220, 93, 40],  // vermilion maple
+      [232, 127, 36], // burnt autumn orange
+      [184, 50, 39]   // dark scarlet
+    ];
+
+    const GINKGO_PALETTE = [
+      [234, 179, 8],  // goldenrod ginkgo
+      [226, 154, 31], // honey amber
+      [245, 194, 66]  // sunlit yellow
     ];
 
     function buildScene() {
@@ -1080,8 +1177,173 @@
         });
       }
       meteors = [];
-      // Seed 2 initial meteors staggered right away so the sky feels alive immediately
       spawnMeteor();
+
+      // Spring: 3D-tumbling Sakura Petals & Warm Pollen Motes
+      const petalCount = Math.max(92, Math.min(138, Math.round(area / 10800)));
+      springPetals = [];
+      for (let i = 0; i < petalCount; i++) {
+        const depth = 0.48 + Math.random() * 0.88;
+        springPetals.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (0.42 + Math.random() * 0.85) * depth,
+          vy: (0.55 + Math.random() * 0.85) * depth,
+          size: (5.6 + Math.random() * 6.8) * depth,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.038,
+          flip: Math.random() * Math.PI * 2,
+          flipSpeed: 0.022 + Math.random() * 0.034,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.014 + Math.random() * 0.018,
+          swayAmp: 0.35 + Math.random() * 0.65,
+          alpha: 0.52 + Math.min(0.42, depth * 0.38),
+          palette: SAKURA_PALETTE[Math.floor(Math.random() * SAKURA_PALETTE.length)]
+        });
+      }
+      springMotes = [];
+      for (let i = 0; i < 48; i++) {
+        springMotes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.4) * 0.28,
+          vy: -(0.14 + Math.random() * 0.32),
+          r: 2.2 + Math.random() * 5.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.018 + Math.random() * 0.025,
+          warm: i % 2 === 0
+        });
+      }
+
+      // Summer: Sunlit Jade Leaves, Dandelion Fluff & Luminous Bokeh
+      summerLeaves = [];
+      const sumLeafCount = Math.max(54, Math.min(82, Math.round(area / 18000)));
+      for (let i = 0; i < sumLeafCount; i++) {
+        const depth = 0.58 + Math.random() * 0.72;
+        summerLeaves.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (0.55 + Math.random() * 0.85) * depth,
+          vy: (0.2 + Math.random() * 0.44) * depth,
+          size: (8 + Math.random() * 7.5) * depth,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.024,
+          flip: Math.random() * Math.PI * 2,
+          flipSpeed: 0.018 + Math.random() * 0.024,
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: 0.48 + Math.min(0.36, depth * 0.3),
+          rgb: SUMMER_LEAF_PALETTE[Math.floor(Math.random() * SUMMER_LEAF_PALETTE.length)]
+        });
+      }
+      summerDandelions = [];
+      for (let i = 0; i < 46; i++) {
+        summerDandelions.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: 0.35 + Math.random() * 0.55,
+          vy: -(0.18 + Math.random() * 0.35),
+          size: 6 + Math.random() * 6,
+          tilt: (Math.random() - 0.5) * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.62 + Math.random() * 0.32
+        });
+      }
+      summerBokeh = [];
+      for (let i = 0; i < 68; i++) {
+        summerBokeh.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.35) * 0.25,
+          vy: -(0.08 + Math.random() * 0.22),
+          r: 5 + Math.random() * 15,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.014 + Math.random() * 0.022,
+          alpha: 0.16 + Math.random() * 0.24,
+          rgb: SUMMER_BOKEH_PALETTE[Math.floor(Math.random() * SUMMER_BOKEH_PALETTE.length)]
+        });
+      }
+      summerRipples = [];
+
+      // Autumn: Japanese Maple (Momiji) & Golden Ginkgo Leaves + Amber Motes
+      const autCount = Math.max(76, Math.min(112, Math.round(area / 13200)));
+      autumnLeaves = [];
+      for (let i = 0; i < autCount; i++) {
+        const depth = 0.52 + Math.random() * 0.78;
+        const isMaple = Math.random() < 0.56;
+        const palette = isMaple ? MAPLE_PALETTE : GINKGO_PALETTE;
+        autumnLeaves.push({
+          kind: isMaple ? "maple" : "ginkgo",
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (0.4 + Math.random() * 0.85) * depth,
+          vy: (0.58 + Math.random() * 0.92) * depth,
+          size: (isMaple ? 9.5 + Math.random() * 7.8 : 9 + Math.random() * 6.8) * depth,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.032,
+          flip: Math.random() * Math.PI * 2,
+          flipSpeed: 0.02 + Math.random() * 0.03,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.014 + Math.random() * 0.018,
+          alpha: 0.58 + Math.min(0.36, depth * 0.32),
+          rgb: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+      autumnMotes = [];
+      for (let i = 0; i < 48; i++) {
+        autumnMotes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: 0.12 + Math.random() * 0.28,
+          vy: (Math.random() - 0.45) * 0.22,
+          r: 2 + Math.random() * 4.8,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.016 + Math.random() * 0.024
+        });
+      }
+
+      // Winter: Multi-Depth Snowfall, 6-Pointed Dendrite Crystals & Frost Glints
+      const flurryCount = Math.max(135, Math.min(195, Math.round(area / 8200)));
+      winterFlurries = [];
+      for (let i = 0; i < flurryCount; i++) {
+        const depth = 0.38 + Math.random() * 0.92;
+        winterFlurries.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.32) * 0.48 * depth,
+          vy: (0.55 + Math.random() * 1.15) * depth,
+          r: (1.5 + Math.random() * 3.1) * depth,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.012 + Math.random() * 0.02,
+          alpha: 0.54 + Math.min(0.44, depth * 0.42),
+          icy: i % 3 === 0
+        });
+      }
+      const crystalCount = Math.max(36, Math.min(54, Math.round(area / 29000)));
+      winterCrystals = [];
+      for (let i = 0; i < crystalCount; i++) {
+        const depth = 0.65 + Math.random() * 0.65;
+        winterCrystals.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.35) * 0.42 * depth,
+          vy: (0.42 + Math.random() * 0.68) * depth,
+          r: (7 + Math.random() * 7.5) * depth,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.016,
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: 0.36 + depth * 0.34
+        });
+      }
+      winterGlints = [];
+      for (let i = 0; i < 40; i++) {
+        winterGlints.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 3 + Math.random() * 5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.026 + Math.random() * 0.036
+        });
+      }
     }
 
     function spawnMeteor() {
@@ -1326,99 +1588,570 @@
       }
     }
 
-    function drawLightMesh() {
-      const maxEdge = 175;
-      const maxTri = 138;
-      const maxMouse = 195;
+    /* Spring — Drifting Osaka Sakura Petals & Sunlit Blossom Mist */
+    function drawSakuraPetal(p) {
+      const s = p.size;
+      const scaleY = 0.42 + 0.58 * Math.abs(Math.cos(p.flip));
+      const [br, bg, bb] = p.palette.base;
+      const [tr, tg, tb] = p.palette.tip;
 
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dab = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dab > maxTri) continue;
-          for (let k = j + 1; k < nodes.length; k++) {
-            const c = nodes[k];
-            const dac = Math.hypot(a.x - c.x, a.y - c.y);
-            if (dac > maxTri) continue;
-            const dbc = Math.hypot(b.x - c.x, b.y - c.y);
-            if (dbc > maxTri) continue;
-            const factor = 1 - Math.max(dab, dac, dbc) / maxTri;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.lineTo(c.x, c.y);
-            ctx.closePath();
-            ctx.fillStyle = `rgba(31, 138, 125, ${(0.042 * factor).toFixed(4)})`;
-            ctx.fill();
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.scale(1, scaleY);
+
+      const grad = ctx.createLinearGradient(0, -s * 0.8, 0, s * 0.9);
+      grad.addColorStop(0, `rgba(${br}, ${bg}, ${bb}, ${p.alpha.toFixed(3)})`);
+      grad.addColorStop(0.58, `rgba(${tr}, ${tg}, ${tb}, ${(p.alpha * 0.92).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${Math.max(0, tr - 22)}, ${Math.max(0, tg - 26)}, ${Math.max(0, tb - 18)}, ${(p.alpha * 0.86).toFixed(3)})`);
+
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.88);
+      ctx.bezierCurveTo(s * 0.78, -s * 0.52, s * 0.86, s * 0.45, s * 0.2, s * 0.92);
+      ctx.lineTo(0, s * 0.66); // iconic sakura apical notch
+      ctx.lineTo(-s * 0.2, s * 0.92);
+      ctx.bezierCurveTo(-s * 0.86, s * 0.45, -s * 0.78, -s * 0.52, 0, -s * 0.88);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = `rgba(255, 255, 255, ${(p.alpha * 0.35).toFixed(3)})`;
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawSpring(advance) {
+      const wind = Math.sin(tick * 0.0085) * 0.55 + Math.cos(tick * 0.004) * 0.24;
+
+      // Soft sunlit blossom pollen motes
+      for (let i = 0; i < springMotes.length; i++) {
+        const m = springMotes[i];
+        if (advance) {
+          m.x += m.vx + wind * 0.14;
+          m.y += m.vy;
+          if (m.y < -16) {
+            m.y = height + 16;
+            m.x = Math.random() * width;
           }
+          if (m.x > width + 16) m.x = -16;
+          if (m.x < -16) m.x = width + 16;
         }
-      }
-
-      ctx.lineWidth = 0.85;
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < maxEdge) {
-            const alpha = (1 - d / maxEdge) * 0.16;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(27, 79, 120, ${alpha.toFixed(3)})`;
-            ctx.stroke();
-          }
-        }
-      }
-
-      if (mouse.active) {
-        ctx.lineWidth = 1;
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-          if (dm < maxMouse) {
-            const alpha = (1 - dm / maxMouse) * 0.28;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(31, 138, 125, ${alpha.toFixed(3)})`;
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        const nearMouse = mouse.active && Math.hypot(n.x - mouse.x, n.y - mouse.y) < maxMouse;
+        const pulse = 0.45 + 0.55 * Math.sin(tick * m.speed + m.phase);
+        const grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 2.2);
+        const col = m.warm ? "255, 224, 178" : "248, 176, 206";
+        grad.addColorStop(0, `rgba(${col}, ${(0.42 * pulse).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${col}, 0)`);
         ctx.beginPath();
-        ctx.arc(n.x, n.y, nearMouse ? n.r + 0.9 : n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.accent || nearMouse ? "rgba(31, 138, 125, 0.42)" : "rgba(23, 48, 66, 0.24)";
+        ctx.arc(m.x, m.y, m.r * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
         ctx.fill();
+      }
+
+      // 3D-tumbling sakura petals with gentle mouse breeze deflection
+      for (let i = 0; i < springPetals.length; i++) {
+        const p = springPetals[i];
+        if (advance) {
+          const sway = Math.sin(tick * p.swaySpeed + p.swayPhase) * p.swayAmp;
+          p.x += p.vx + wind + sway * 0.45;
+          p.y += p.vy + Math.cos(tick * p.swaySpeed + p.swayPhase) * 0.18;
+          p.angle += p.spin + wind * 0.008;
+          p.flip += p.flipSpeed;
+
+          if (mouse.active) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 1 && dist < 135) {
+              const force = (1 - dist / 135) * 1.45;
+              p.x += (dx / dist) * force + mouse.vx * 0.08;
+              p.y += (dy / dist) * force + mouse.vy * 0.06;
+              p.angle += force * 0.04;
+            }
+          }
+
+          if (p.y > height + 24) {
+            p.y = -20;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 26) p.x = -22;
+          if (p.x < -26) p.x = width + 22;
+        }
+        drawSakuraPetal(p);
+      }
+    }
+
+    /* Summer — Crepuscular Sunbeams, Fresh Emerald Leaves, Dandelion Seeds & Bokeh */
+    function drawSummer(advance) {
+      // 1. Soft diagonal sunlit beams from top-right
+      ctx.save();
+      const beamPulse = 0.78 + 0.22 * Math.sin(tick * 0.012);
+      const beams = [
+        { x: width * 0.76, w: width * 0.16, a: 0.095 },
+        { x: width * 0.92, w: width * 0.2, a: 0.11 },
+        { x: width * 0.56, w: width * 0.12, a: 0.065 }
+      ];
+      for (let i = 0; i < beams.length; i++) {
+        const b = beams[i];
+        const drift = Math.sin(tick * 0.006 + i * 1.8) * 28;
+        const grad = ctx.createLinearGradient(b.x + drift, 0, b.x - height * 0.42 + drift, height * 0.85);
+        grad.addColorStop(0, `rgba(255, 250, 214, ${(b.a * beamPulse).toFixed(3)})`);
+        grad.addColorStop(0.6, `rgba(186, 240, 252, ${(b.a * 0.45 * beamPulse).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.beginPath();
+        ctx.moveTo(b.x - b.w * 0.5 + drift, 0);
+        ctx.lineTo(b.x + b.w * 0.5 + drift, 0);
+        ctx.lineTo(b.x - height * 0.42 + b.w * 0.85 + drift, height * 0.88);
+        ctx.lineTo(b.x - height * 0.42 - b.w * 0.35 + drift, height * 0.88);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 2. Luminous sunlit bokeh orbs
+      for (let i = 0; i < summerBokeh.length; i++) {
+        const o = summerBokeh[i];
+        if (advance) {
+          o.x += o.vx;
+          o.y += o.vy;
+          if (o.y < -28) {
+            o.y = height + 28;
+            o.x = Math.random() * width;
+          }
+          if (o.x > width + 28) o.x = -28;
+          if (o.x < -28) o.x = width + 28;
+        }
+        const pulse = 0.6 + 0.4 * Math.sin(tick * o.speed + o.phase);
+        const [r, g, b] = o.rgb;
+        const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(o.alpha * pulse).toFixed(3)})`);
+        grad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, ${(o.alpha * 0.38 * pulse).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // 3. Subtle interactive breeze/water ripple rings near pointer
+      if (advance) {
+        for (let i = summerRipples.length - 1; i >= 0; i--) {
+          const rp = summerRipples[i];
+          rp.r += 1.25;
+          rp.alpha *= 0.962;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(14, 165, 233, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          if (rp.alpha < 0.015 || rp.r > 90) summerRipples.splice(i, 1);
+        }
+      }
+
+      // 4. Drifting airy dandelion seeds
+      const breeze = Math.sin(tick * 0.009) * 0.45 + 0.25;
+      for (let i = 0; i < summerDandelions.length; i++) {
+        const d = summerDandelions[i];
+        if (advance) {
+          d.x += d.vx + breeze * 0.4;
+          d.y += d.vy + Math.sin(tick * 0.02 + d.phase) * 0.26;
+          if (d.y < -22) {
+            d.y = height + 22;
+            d.x = Math.random() * width;
+          }
+          if (d.x > width + 22) d.x = -22;
+        }
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        ctx.rotate(d.tilt + Math.sin(tick * 0.018 + d.phase) * 0.16);
+        const s = d.size;
+        // Stem + seed base
+        ctx.strokeStyle = `rgba(14, 116, 128, ${(d.alpha * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.85);
+        ctx.lineTo(0, -s * 0.2);
+        ctx.stroke();
+
+        // Delicate radiating teal-tinted white pappus umbrella for crisp readability on sunlit sky
+        ctx.strokeStyle = `rgba(14, 138, 138, ${(d.alpha * 0.46).toFixed(3)})`;
+        ctx.lineWidth = 0.9;
+        for (let k = -3; k <= 3; k++) {
+          const a = -Math.PI / 2 + k * 0.28;
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.18);
+          ctx.lineTo(Math.cos(a) * s * 0.98, -s * 0.18 + Math.sin(a) * s * 0.98);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(d.alpha * 0.92).toFixed(3)})`;
+        ctx.lineWidth = 0.55;
+        for (let k = -3; k <= 3; k++) {
+          const a = -Math.PI / 2 + k * 0.28;
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.18);
+          ctx.lineTo(Math.cos(a) * s * 0.92, -s * 0.18 + Math.sin(a) * s * 0.92);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(0, s * 0.85, 1.35, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(180, 148, 86, ${(d.alpha * 0.75).toFixed(3)})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Crisp summer green/jade leaves sailing on warm breeze
+      for (let i = 0; i < summerLeaves.length; i++) {
+        const l = summerLeaves[i];
+        if (advance) {
+          l.x += l.vx + breeze * 0.55;
+          l.y += l.vy + Math.sin(tick * 0.018 + l.swayPhase) * 0.35;
+          l.angle += l.spin;
+          l.flip += l.flipSpeed;
+          if (l.x > width + 28) {
+            l.x = -24;
+            l.y = Math.random() * height;
+          }
+          if (l.y > height + 28) {
+            l.y = -24;
+            l.x = Math.random() * width;
+          }
+        }
+        const [r, g, b] = l.rgb;
+        const s = l.size;
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.rotate(l.angle);
+        ctx.scale(1, 0.5 + 0.5 * Math.abs(Math.cos(l.flip)));
+        ctx.beginPath();
+        ctx.moveTo(-s, 0);
+        ctx.quadraticCurveTo(0, -s * 0.62, s, 0);
+        ctx.quadraticCurveTo(0, s * 0.62, -s, 0);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${l.alpha.toFixed(3)})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(l.alpha * 0.45).toFixed(3)})`;
+        ctx.lineWidth = 0.65;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.85, 0);
+        ctx.lineTo(s * 0.82, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* Autumn — Tumbling Japanese Maple (Momiji) & Golden Ginkgo Leaves */
+    function drawAutumnLeaf(l) {
+      const s = l.size;
+      const [r, g, b] = l.rgb;
+      const scaleY = 0.42 + 0.58 * Math.abs(Math.cos(l.flip));
+
+      ctx.save();
+      ctx.translate(l.x, l.y);
+      ctx.rotate(l.angle);
+      ctx.scale(1, scaleY);
+
+      if (l.kind === "maple") {
+        // 5-lobed pointed Japanese maple silhouette
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 1.05);
+        ctx.lineTo(s * 0.22, -s * 0.42);
+        ctx.lineTo(s * 0.78, -s * 0.62);
+        ctx.lineTo(s * 0.44, -s * 0.08);
+        ctx.lineTo(s * 0.92, s * 0.16);
+        ctx.lineTo(s * 0.34, s * 0.32);
+        ctx.lineTo(s * 0.46, s * 0.72);
+        ctx.lineTo(0, s * 0.42);
+        ctx.lineTo(-s * 0.46, s * 0.72);
+        ctx.lineTo(-s * 0.34, s * 0.32);
+        ctx.lineTo(-s * 0.92, s * 0.16);
+        ctx.lineTo(-s * 0.44, -s * 0.08);
+        ctx.lineTo(-s * 0.78, -s * 0.62);
+        ctx.lineTo(-s * 0.22, -s * 0.42);
+        ctx.closePath();
+
+        const grad = ctx.createRadialGradient(0, 0, s * 0.1, 0, 0, s);
+        grad.addColorStop(0, `rgba(${Math.min(255, r + 32)}, ${Math.min(255, g + 34)}, ${b}, ${l.alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, ${(l.alpha * 0.92).toFixed(3)})`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Stem & delicate center vein
+        ctx.strokeStyle = `rgba(${Math.max(0, r - 45)}, ${Math.max(0, g - 28)}, ${Math.max(0, b - 18)}, ${(l.alpha * 0.72).toFixed(3)})`;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.96);
+        ctx.lineTo(0, -s * 0.72);
+        ctx.stroke();
+      } else {
+        // Fan-shaped Ginkgo biloba leaf with top cleft
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.56);
+        ctx.quadraticCurveTo(s * 0.98, s * 0.12, s * 0.86, -s * 0.62);
+        ctx.quadraticCurveTo(s * 0.42, -s * 0.96, s * 0.09, -s * 0.74);
+        ctx.lineTo(0, -s * 0.36);
+        ctx.lineTo(-s * 0.09, -s * 0.74);
+        ctx.quadraticCurveTo(-s * 0.42, -s * 0.96, -s * 0.86, -s * 0.62);
+        ctx.quadraticCurveTo(-s * 0.98, s * 0.12, 0, s * 0.56);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, s * 0.56, 0, -s * 0.88);
+        grad.addColorStop(0, `rgba(${Math.max(0, r - 28)}, ${Math.max(0, g - 35)}, ${b}, ${(l.alpha * 0.88).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${Math.min(255, r + 18)}, ${Math.min(255, g + 22)}, ${Math.min(255, b + 16)}, ${l.alpha.toFixed(3)})`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Slender petiole stem
+        ctx.strokeStyle = `rgba(146, 86, 22, ${(l.alpha * 0.75).toFixed(3)})`;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.52);
+        ctx.lineTo(0, s * 1.05);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAutumn(advance) {
+      const gust = Math.sin(tick * 0.0075) * 0.62 + Math.sin(tick * 0.017) * 0.22;
+
+      // 1. Warm golden-hour diagonal sun-wash from upper-left
+      ctx.save();
+      const pulse = 0.82 + 0.18 * Math.sin(tick * 0.01);
+      const grad = ctx.createLinearGradient(0, 0, width * 0.55, height * 0.75);
+      grad.addColorStop(0, `rgba(255, 224, 148, ${(0.12 * pulse).toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(251, 180, 96, ${(0.05 * pulse).toFixed(3)})`);
+      grad.addColorStop(1, "rgba(255, 232, 185, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+      ctx.restore();
+
+      // 2. Floating golden amber dust motes
+      for (let i = 0; i < autumnMotes.length; i++) {
+        const m = autumnMotes[i];
+        if (advance) {
+          m.x += m.vx + gust * 0.16;
+          m.y += m.vy;
+          if (m.x > width + 14) m.x = -14;
+          if (m.x < -14) m.x = width + 14;
+          if (m.y > height + 14) m.y = -14;
+          if (m.y < -14) m.y = height + 14;
+        }
+        const glow = 0.4 + 0.6 * Math.sin(tick * m.speed + m.phase);
+        const rg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 2.2);
+        rg.addColorStop(0, `rgba(245, 178, 56, ${(0.38 * glow).toFixed(3)})`);
+        rg.addColorStop(1, "rgba(245, 178, 56, 0)");
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = rg;
+        ctx.fill();
+      }
+
+      // 3. Tumbling Maple & Ginkgo leaves
+      for (let i = 0; i < autumnLeaves.length; i++) {
+        const l = autumnLeaves[i];
+        if (advance) {
+          const sway = Math.sin(tick * l.swaySpeed + l.swayPhase) * 0.58;
+          l.x += l.vx + gust + sway;
+          l.y += l.vy + Math.cos(tick * l.swaySpeed + l.swayPhase) * 0.18;
+          l.angle += l.spin + gust * 0.006;
+          l.flip += l.flipSpeed;
+
+          if (mouse.active) {
+            const dx = l.x - mouse.x;
+            const dy = l.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 1 && dist < 140) {
+              const force = (1 - dist / 140) * 1.4;
+              l.x += (dx / dist) * force;
+              l.y += (dy / dist) * force;
+              l.angle += force * 0.04;
+            }
+          }
+
+          if (l.y > height + 28) {
+            l.y = -24;
+            l.x = Math.random() * width;
+          }
+          if (l.x > width + 32) l.x = -26;
+          if (l.x < -32) l.x = width + 26;
+        }
+        drawAutumnLeaf(l);
+      }
+    }
+
+    /* Winter — Multi-Depth Snowfall, 6-Pointed Dendrite Crystals & Frost Glints */
+    function drawSnowCrystal(c) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.angle);
+
+      const r = c.r;
+      // Subtle glacier-blue outline for high crispness on bright frost sky + luminous white core
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.strokeStyle =
+          pass === 0
+            ? `rgba(56, 128, 206, ${(c.alpha * 0.62).toFixed(3)})`
+            : `rgba(255, 255, 255, ${(c.alpha * 0.95).toFixed(3)})`;
+        ctx.lineWidth = pass === 0 ? 1.75 : 0.85;
+        ctx.lineCap = "round";
+
+        for (let arm = 0; arm < 6; arm++) {
+          ctx.save();
+          ctx.rotate((Math.PI / 3) * arm);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -r);
+          // Upper chevron branch
+          ctx.moveTo(0, -r * 0.62);
+          ctx.lineTo(-r * 0.26, -r * 0.82);
+          ctx.moveTo(0, -r * 0.62);
+          ctx.lineTo(r * 0.26, -r * 0.82);
+          // Inner chevron branch
+          ctx.moveTo(0, -r * 0.34);
+          ctx.lineTo(-r * 0.18, -r * 0.48);
+          ctx.moveTo(0, -r * 0.34);
+          ctx.lineTo(r * 0.18, -r * 0.48);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawWinter(advance) {
+      const wind = Math.sin(tick * 0.007) * 0.42;
+
+      // 1. Twinkling diamond-dust frost sparkles
+      for (let i = 0; i < winterGlints.length; i++) {
+        const g = winterGlints[i];
+        const tw = Math.max(0, Math.sin(tick * g.speed + g.phase));
+        if (tw < 0.25) continue;
+        const a = (tw - 0.25) / 0.75;
+        const s = g.size * (0.55 + 0.45 * a);
+        ctx.save();
+        ctx.strokeStyle = `rgba(59, 130, 214, ${(0.34 * a).toFixed(3)})`;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(g.x - s, g.y);
+        ctx.lineTo(g.x + s, g.y);
+        ctx.moveTo(g.x, g.y - s);
+        ctx.lineTo(g.x, g.y + s);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.9 * a).toFixed(3)})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Soft multi-depth snow flurries
+      for (let i = 0; i < winterFlurries.length; i++) {
+        const f = winterFlurries[i];
+        if (advance) {
+          f.x += f.vx + wind + Math.sin(tick * f.swaySpeed + f.swayPhase) * 0.36;
+          f.y += f.vy;
+
+          if (mouse.active) {
+            const dx = f.x - mouse.x;
+            const dy = f.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 1 && dist < 115) {
+              const force = (1 - dist / 115) * 1.1;
+              f.x += (dx / dist) * force;
+              f.y += (dy / dist) * force * 0.5;
+            }
+          }
+
+          if (f.y > height + 12) {
+            f.y = -12;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 12) f.x = -12;
+          if (f.x < -12) f.x = width + 12;
+        }
+
+        const rg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 2.1);
+        rg.addColorStop(0, `rgba(255, 255, 255, ${f.alpha.toFixed(3)})`);
+        rg.addColorStop(
+          0.55,
+          f.icy
+            ? `rgba(147, 197, 253, ${(f.alpha * 0.55).toFixed(3)})`
+            : `rgba(219, 234, 254, ${(f.alpha * 0.5).toFixed(3)})`
+        );
+        rg.addColorStop(1, "rgba(186, 230, 253, 0)");
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = rg;
+        ctx.fill();
+      }
+
+      // 3. Rotating 6-pointed geometric dendrite snow crystals
+      for (let i = 0; i < winterCrystals.length; i++) {
+        const c = winterCrystals[i];
+        if (advance) {
+          c.x += c.vx + wind * 0.8 + Math.sin(tick * 0.014 + c.swayPhase) * 0.32;
+          c.y += c.vy;
+          c.angle += c.spin;
+
+          if (mouse.active) {
+            const dx = c.x - mouse.x;
+            const dy = c.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 1 && dist < 130) {
+              const force = (1 - dist / 130) * 1.15;
+              c.x += (dx / dist) * force;
+              c.y += (dy / dist) * force * 0.45;
+              c.angle += force * 0.025;
+            }
+          }
+
+          if (c.y > height + 24) {
+            c.y = -24;
+            c.x = Math.random() * width;
+          }
+          if (c.x > width + 24) c.x = -24;
+          if (c.x < -24) c.x = width + 24;
+        }
+        drawSnowCrystal(c);
       }
     }
 
     function drawFrame(advance = true) {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const theme = document.documentElement.getAttribute("data-theme") || "dark";
       ctx.clearRect(0, 0, width, height);
 
       if (advance) {
         tick += 1;
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < -30) n.x = width + 30;
-          if (n.x > width + 30) n.x = -30;
-          if (n.y < -30) n.y = height + 30;
-          if (n.y > height + 30) n.y = -30;
+        if (theme === "dark") {
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < -30) n.x = width + 30;
+            if (n.x > width + 30) n.x = -30;
+            if (n.y < -30) n.y = height + 30;
+            if (n.y > height + 30) n.y = -30;
+          }
         }
       }
 
-      if (isDark) {
-        drawStarryNight(advance);
-      } else {
-        drawLightMesh();
+      switch (theme) {
+        case "spring":
+          drawSpring(advance);
+          break;
+        case "summer":
+          drawSummer(advance);
+          break;
+        case "autumn":
+          drawAutumn(advance);
+          break;
+        case "winter":
+          drawWinter(advance);
+          break;
+        default:
+          drawStarryNight(advance);
+          break;
       }
     }
 
@@ -1428,13 +2161,29 @@
     }
 
     window.addEventListener("resize", resize);
+    window.addEventListener("themechange", () => {
+      if (reducedMotion) drawFrame(false);
+    });
     window.addEventListener("mousemove", (e) => {
+      mouse.vx = mouse.active ? e.clientX - mouse.x : 0;
+      mouse.vy = mouse.active ? e.clientY - mouse.y : 0;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.active = true;
+
+      if (
+        document.documentElement.getAttribute("data-theme") === "summer" &&
+        tick - lastRippleAt > 18 &&
+        summerRipples.length < 6
+      ) {
+        lastRippleAt = tick;
+        summerRipples.push({ x: e.clientX, y: e.clientY, r: 8, alpha: 0.24 });
+      }
     });
     window.addEventListener("mouseleave", () => {
       mouse.active = false;
+      mouse.vx = 0;
+      mouse.vy = 0;
     });
 
     resize();
@@ -1457,11 +2206,6 @@
     document.getElementById("brand-link").addEventListener("click", (e) => {
       e.preventDefault();
       navigateTo("home");
-    });
-
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
     });
 
     document.getElementById("mobile-menu-btn").addEventListener("click", () => {
