@@ -5,12 +5,14 @@
    ========================================================================== */
 
 :root {
-  --bg: #fbfbf9;
+  --bg: #edf2f6;
   --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --surface-glass-strong: rgba(255, 255, 255, 0.9);
   --surface-subtle: #f4f6f7;
   --surface-banner: #0e2d3b;
-  --border: rgba(31, 59, 77, 0.11);
-  --border-strong: rgba(31, 59, 77, 0.22);
+  --border: rgba(23, 48, 66, 0.11);
+  --border-strong: rgba(23, 48, 66, 0.22);
 
   --ink: #173042;
   --heading: #1d3c4d;
@@ -25,28 +27,31 @@
   --tag-bg: #dff2ef;
   --tag-ink: #0f4c5c;
 
-  --footer-bg: #f3f4f2;
-  --footer-border: rgba(31, 59, 77, 0.11);
+  --footer-bg: rgba(255, 255, 255, 0.72);
+  --footer-border: rgba(23, 48, 66, 0.1);
 
   --shadow-sm: 0 2px 10px rgba(15, 35, 50, 0.05);
-  --shadow-md: 0 12px 30px rgba(15, 35, 50, 0.09);
+  --shadow-md: 0 14px 36px rgba(15, 35, 50, 0.08);
+  --shadow-glass: 0 14px 40px rgba(15, 35, 50, 0.065), 0 1px 3px rgba(15, 35, 50, 0.04);
 
   --radius-sm: 6px;
   --radius-md: 11px;
-  --radius-lg: 18px;
+  --radius-lg: 20px;
 
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
 
-  --max-width: 1220px;
-  --sidebar-width: 262px;
+  --max-width: 1260px;
+  --sidebar-width: 274px;
   --header-height: 68px;
 }
 
 [data-theme="dark"] {
-  --bg: #0f1319;
-  --surface: #161c24;
+  --bg: #0a1017;
+  --surface: #151c25;
+  --surface-glass: rgba(18, 25, 35, 0.82);
+  --surface-glass-strong: rgba(18, 25, 35, 0.86);
   --surface-subtle: #1c242f;
   --surface-banner: #0c2633;
   --border: rgba(203, 213, 225, 0.12);
@@ -65,11 +70,12 @@
   --tag-bg: rgba(78, 205, 196, 0.15);
   --tag-ink: #9be7e1;
 
-  --footer-bg: #131820;
+  --footer-bg: rgba(15, 21, 30, 0.78);
   --footer-border: rgba(203, 213, 225, 0.1);
 
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --shadow-glass: 0 16px 44px rgba(0, 0, 0, 0.36);
 }
 
 /* Reset & Base */
@@ -88,10 +94,13 @@ html {
 body {
   position: relative;
   margin: 0;
+  min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 68% 42% at 88% 0%, rgba(31, 138, 125, 0.065), transparent 68%),
-    radial-gradient(ellipse 52% 38% at 8% 4%, rgba(23, 48, 66, 0.045), transparent 64%);
+    radial-gradient(ellipse 64% 48% at 90% 4%, rgba(31, 138, 125, 0.16), transparent 66%),
+    radial-gradient(ellipse 56% 44% at 8% 8%, rgba(27, 79, 138, 0.12), transparent 64%),
+    radial-gradient(ellipse 52% 46% at 85% 94%, rgba(217, 148, 86, 0.1), transparent 64%),
+    radial-gradient(ellipse 48% 42% at 14% 88%, rgba(56, 132, 184, 0.09), transparent 62%);
   background-attachment: fixed;
   color: var(--ink-body);
   font-family: var(--font-sans);
@@ -100,29 +109,37 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Whisper-quiet finite-element triangular mesh backdrop inspired by computational geomechanics */
+/* Sculpted geological topographic contour curves across the ambient backdrop */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='138' viewBox='0 0 160 138'%3E%3Cg fill='none' stroke='%23173042' stroke-width='0.75'%3E%3Cpath d='M0 0 L80 46 L160 0 M0 138 L80 46 L160 138 M80 46 L80 138 M0 0 L0 138 M0 69 L80 46 L160 69 M0 69 L80 138 L160 69'/%3E%3C/g%3E%3Cg fill='%231f8a7d'%3E%3Ccircle cx='80' cy='46' r='1.7'/%3E%3Ccircle cx='0' cy='69' r='1.4'/%3E%3Ccircle cx='160' cy='69' r='1.4'/%3E%3Ccircle cx='80' cy='138' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 180px 155px;
-  -webkit-mask-image: radial-gradient(ellipse 92% 68% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.48) 54%, transparent 92%);
-  mask-image: radial-gradient(ellipse 92% 68% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.48) 54%, transparent 92%);
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480' viewBox='0 0 640 480'%3E%3Cg fill='none' stroke='%23173042' stroke-width='1.05'%3E%3Cpath d='M-40 90 C90 25, 195 155, 330 92 C465 29, 550 132, 680 74'/%3E%3Cpath d='M-40 135 C105 72, 210 198, 345 138 C480 78, 560 176, 680 120' opacity='0.82'/%3E%3Cpath d='M-40 185 C120 126, 225 245, 360 186 C495 127, 575 220, 680 170' opacity='0.68'/%3E%3Cpath d='M-40 280 C85 225, 220 340, 355 282 C490 224, 570 318, 680 264' stroke='%231f8a7d' opacity='0.85'/%3E%3Cpath d='M-40 328 C98 274, 232 384, 368 328 C504 272, 582 362, 680 312' stroke='%231f8a7d' opacity='0.65'/%3E%3Cpath d='M-40 380 C112 330, 245 432, 380 378 C515 324, 594 410, 680 364' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 640px 480px;
+}
+
+#bg-mesh-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
 [data-theme="dark"] body {
   background-image:
-    radial-gradient(ellipse 68% 42% at 88% 0%, rgba(78, 205, 196, 0.07), transparent 68%),
-    radial-gradient(ellipse 52% 38% at 8% 4%, rgba(56, 114, 150, 0.06), transparent 64%);
+    radial-gradient(ellipse 64% 48% at 90% 4%, rgba(78, 205, 196, 0.14), transparent 66%),
+    radial-gradient(ellipse 56% 44% at 8% 8%, rgba(45, 108, 174, 0.14), transparent 64%),
+    radial-gradient(ellipse 52% 46% at 85% 94%, rgba(217, 148, 86, 0.08), transparent 64%);
 }
 
 [data-theme="dark"] body::before {
-  opacity: 0.065;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='138' viewBox='0 0 160 138'%3E%3Cg fill='none' stroke='%239be7e1' stroke-width='0.75'%3E%3Cpath d='M0 0 L80 46 L160 0 M0 138 L80 46 L160 138 M80 46 L80 138 M0 0 L0 138 M0 69 L80 46 L160 69 M0 69 L80 138 L160 69'/%3E%3C/g%3E%3Cg fill='%234ecdc4'%3E%3Ccircle cx='80' cy='46' r='1.7'/%3E%3Ccircle cx='0' cy='69' r='1.4'/%3E%3Ccircle cx='160' cy='69' r='1.4'/%3E%3Ccircle cx='80' cy='138' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480' viewBox='0 0 640 480'%3E%3Cg fill='none' stroke='%2388b9d6' stroke-width='1.05'%3E%3Cpath d='M-40 90 C90 25, 195 155, 330 92 C465 29, 550 132, 680 74'/%3E%3Cpath d='M-40 135 C105 72, 210 198, 345 138 C480 78, 560 176, 680 120' opacity='0.82'/%3E%3Cpath d='M-40 185 C120 126, 225 245, 360 186 C495 127, 575 220, 680 170' opacity='0.68'/%3E%3Cpath d='M-40 280 C85 225, 220 340, 355 282 C490 224, 570 318, 680 264' stroke='%234ecdc4' opacity='0.85'/%3E%3Cpath d='M-40 328 C98 274, 232 384, 368 328 C504 272, 582 362, 680 312' stroke='%234ecdc4' opacity='0.65'/%3E%3Cpath d='M-40 380 C112 330, 245 432, 380 378 C515 324, 594 410, 680 364' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 img {
@@ -151,14 +168,15 @@ button {
   top: 0;
   z-index: 40;
   height: var(--header-height);
-  background: rgba(251, 251, 249, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 2px 16px rgba(15, 35, 50, 0.045);
 }
 
 [data-theme="dark"] .site-header {
-  background: rgba(15, 19, 25, 0.84);
+  background: rgba(12, 18, 26, 0.78);
   border-bottom-color: var(--border);
 }
 
@@ -300,8 +318,12 @@ button {
 
 .mobile-nav {
   display: none;
+  position: relative;
+  z-index: 35;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   padding: 10px 16px 14px;
 }
 
@@ -311,24 +333,35 @@ button {
   gap: 6px;
 }
 
-/* Main Page Grid (AcademicPages 2-Column Layout) */
+/* Main Page Grid (Floating Frosted-Glass Editorial 2-Column Layout) */
 .page-shell {
+  position: relative;
+  z-index: 1;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 34px 28px 72px;
+  padding: 32px 28px 68px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  gap: 46px;
+  gap: 28px;
   align-items: start;
 }
 
-/* Left Sticky Profile Sidebar */
+/* Left Sticky Profile Sidebar Card */
 .profile-sidebar {
   position: sticky;
-  top: calc(var(--header-height) + 28px);
-  padding-right: 26px;
-  border-right: 1px solid var(--border);
+  top: calc(var(--header-height) + 24px);
+  padding: 28px 22px 26px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
   text-align: center;
+}
+
+[data-theme="dark"] .profile-sidebar {
+  border-color: var(--border);
 }
 
 .avatar-frame {
@@ -496,9 +529,20 @@ button {
   color: var(--accent);
 }
 
-/* Main Content Area */
+/* Main Content Area Card */
 .main-content {
   min-width: 0;
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-lg);
+  padding: 34px 40px 42px;
+  box-shadow: var(--shadow-glass);
+}
+
+[data-theme="dark"] .main-content {
+  border-color: var(--border);
 }
 
 .page-section {
@@ -1440,9 +1484,13 @@ button {
 
 /* Footer */
 .site-footer {
+  position: relative;
+  z-index: 1;
   background: var(--footer-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--footer-border);
-  padding: 28px 24px;
+  padding: 26px 24px;
   font-size: 0.86rem;
   color: var(--ink-muted);
 }
@@ -1471,8 +1519,8 @@ button {
 @media (max-width: 860px) {
   .page-shell {
     grid-template-columns: 1fr;
-    gap: 32px;
-    padding-top: 24px;
+    gap: 20px;
+    padding-top: 22px;
   }
 
   .profile-sidebar {
@@ -1481,11 +1529,12 @@ button {
     grid-template-columns: 96px minmax(0, 1fr);
     gap: 18px;
     align-items: start;
-    padding-right: 0;
-    padding-bottom: 22px;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+    padding: 22px 20px;
     text-align: left;
+  }
+
+  .main-content {
+    padding: 26px 22px 32px;
   }
 
   .avatar-frame {
@@ -1530,11 +1579,18 @@ button {
   }
 
   .page-shell {
-    padding: 20px 16px 56px;
+    padding: 16px 14px 48px;
   }
 
   .profile-sidebar {
     grid-template-columns: 1fr;
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .main-content {
+    padding: 22px 18px 28px;
+    border-radius: 16px;
   }
 
   .avatar-frame {

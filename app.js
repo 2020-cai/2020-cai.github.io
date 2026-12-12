@@ -658,10 +658,182 @@
     updateLightbox();
   }
 
+  /* Ambient Computational Finite-Element Mesh Canvas */
+  function initAmbientMesh() {
+    const canvas = document.getElementById("bg-mesh-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let nodes = [];
+    let rafId = null;
+    const mouse = { x: -9999, y: -9999, active: false };
+
+    function buildNodes() {
+      const area = width * height;
+      const count = Math.max(36, Math.min(72, Math.round(area / 24000)));
+      nodes = [];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.14 + Math.random() * 0.24;
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.5 + Math.random() * 1.4,
+          accent: i % 3 === 0
+        });
+      }
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildNodes();
+      if (reducedMotion) drawFrame(false);
+    }
+
+    function drawFrame(advance = true) {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      ctx.clearRect(0, 0, width, height);
+
+      if (advance) {
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -30) n.x = width + 30;
+          if (n.x > width + 30) n.x = -30;
+          if (n.y < -30) n.y = height + 30;
+          if (n.y > height + 30) n.y = -30;
+        }
+      }
+
+      const maxEdge = 175;
+      const maxTri = 138;
+      const maxMouse = 195;
+
+      // Subtle finite-element triangular facets
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dxab = a.x - b.x;
+          const dyab = a.y - b.y;
+          const dab = Math.hypot(dxab, dyab);
+          if (dab > maxTri) continue;
+          for (let k = j + 1; k < nodes.length; k++) {
+            const c = nodes[k];
+            const dac = Math.hypot(a.x - c.x, a.y - c.y);
+            if (dac > maxTri) continue;
+            const dbc = Math.hypot(b.x - c.x, b.y - c.y);
+            if (dbc > maxTri) continue;
+            const factor = 1 - Math.max(dab, dac, dbc) / maxTri;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.lineTo(c.x, c.y);
+            ctx.closePath();
+            ctx.fillStyle = isDark
+              ? `rgba(78, 205, 196, ${(0.055 * factor).toFixed(4)})`
+              : `rgba(31, 138, 125, ${(0.042 * factor).toFixed(4)})`;
+            ctx.fill();
+          }
+        }
+      }
+
+      // Mesh edges
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < maxEdge) {
+            const alpha = (1 - d / maxEdge) * (isDark ? 0.2 : 0.16);
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = isDark
+              ? `rgba(120, 210, 205, ${alpha.toFixed(3)})`
+              : `rgba(27, 79, 120, ${alpha.toFixed(3)})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Cursor interaction lines
+      if (mouse.active) {
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+          if (dm < maxMouse) {
+            const alpha = (1 - dm / maxMouse) * (isDark ? 0.36 : 0.28);
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = isDark
+              ? `rgba(78, 205, 196, ${alpha.toFixed(3)})`
+              : `rgba(31, 138, 125, ${alpha.toFixed(3)})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const nearMouse = mouse.active && Math.hypot(n.x - mouse.x, n.y - mouse.y) < maxMouse;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, nearMouse ? n.r + 0.9 : n.r, 0, Math.PI * 2);
+        if (isDark) {
+          ctx.fillStyle = n.accent || nearMouse ? "rgba(78, 205, 196, 0.55)" : "rgba(180, 205, 224, 0.32)";
+        } else {
+          ctx.fillStyle = n.accent || nearMouse ? "rgba(31, 138, 125, 0.42)" : "rgba(23, 48, 66, 0.24)";
+        }
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      if (!document.hidden) drawFrame(true);
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+    window.addEventListener("mouseleave", () => {
+      mouse.active = false;
+    });
+
+    resize();
+    if (!reducedMotion) {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(loop);
+    }
+  }
+
   /* Boot */
   document.addEventListener("DOMContentLoaded", () => {
     renderChrome();
     initTheme();
+    initAmbientMesh();
 
     document.querySelectorAll("#desktop-nav .nav-btn, #mobile-nav .nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-nav")));
