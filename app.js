@@ -1018,7 +1018,7 @@
     let meteors = [];
     let rafId = null;
     let tick = 0;
-    let nextMeteorAt = 240;
+    let nextMeteorAt = 35;
     const mouse = { x: -9999, y: -9999, active: false };
 
     const STAR_PALETTE = [
@@ -1049,34 +1049,34 @@
         });
       }
 
-      // Dense 3-tier twinkling Arctic starfield for Starry Night mode
-      const starCount = Math.max(360, Math.min(640, Math.round(area / 2600)));
+      // Ultra-dense 3-tier twinkling Arctic starfield for Starry Night mode
+      const starCount = Math.max(720, Math.min(1250, Math.round(area / 1250)));
       stars = [];
       for (let i = 0; i < starCount; i++) {
         const tier = Math.random();
-        const isHero = tier > 0.965;
-        const isBright = tier > 0.89;
-        const isMid = tier > 0.62;
+        const isHero = tier > 0.972;
+        const isBright = tier > 0.92;
+        const isMid = tier > 0.58;
         const color = STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
           r: isHero
-            ? 1.7 + Math.random() * 0.85
+            ? 1.75 + Math.random() * 0.85
             : isBright
-              ? 1.2 + Math.random() * 0.65
+              ? 1.2 + Math.random() * 0.6
               : isMid
                 ? 0.8 + Math.random() * 0.5
-                : 0.4 + Math.random() * 0.45,
+                : 0.45 + Math.random() * 0.4,
           baseAlpha: isHero
-            ? 0.82 + Math.random() * 0.18
+            ? 0.86 + Math.random() * 0.14
             : isBright
-              ? 0.62 + Math.random() * 0.3
+              ? 0.68 + Math.random() * 0.28
               : isMid
-                ? 0.42 + Math.random() * 0.36
-                : 0.24 + Math.random() * 0.36,
+                ? 0.48 + Math.random() * 0.36
+                : 0.28 + Math.random() * 0.38,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.014 + Math.random() * 0.032,
+          speed: 0.015 + Math.random() * 0.036,
           driftX: (Math.random() - 0.5) * 0.035,
           driftY: (Math.random() - 0.5) * 0.02,
           glow: isBright,
@@ -1085,21 +1085,26 @@
         });
       }
       meteors = [];
+      // Seed 2 initial meteors staggered right away so the sky feels alive immediately
+      spawnMeteor();
     }
 
     function spawnMeteor() {
-      const startX = width * (0.15 + Math.random() * 0.78);
-      const startY = height * (0.04 + Math.random() * 0.32);
-      const angle = (Math.PI * 0.68) + (Math.random() - 0.5) * 0.22; // gentle diagonal streak
-      const speed = 9 + Math.random() * 5;
+      const startX = width * (0.06 + Math.random() * 0.92);
+      const startY = height * (0.02 + Math.random() * 0.58);
+      const angle = (Math.PI * 0.72) + (Math.random() - 0.5) * 0.24; // graceful diagonal streak
+      const speed = 8.5 + Math.random() * 6.5;
+      const isViolet = Math.random() > 0.62;
       meteors.push({
         x: startX,
         y: startY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        len: 75 + Math.random() * 65,
+        len: 95 + Math.random() * 95,
+        width: 1.4 + Math.random() * 0.9,
+        isViolet,
         life: 0,
-        maxLife: 34 + Math.floor(Math.random() * 18)
+        maxLife: 34 + Math.floor(Math.random() * 24)
       });
     }
 
@@ -1268,11 +1273,15 @@
         ctx.fill();
       }
 
-      // 3. Occasional gentle aurora shooting star
+      // 3. Frequent graceful aurora meteor shower
       if (advance) {
         if (tick >= nextMeteorAt) {
           spawnMeteor();
-          nextMeteorAt = tick + 340 + Math.floor(Math.random() * 400);
+          // Occasionally spawn a paired meteor for a richer meteor-shower feel
+          if (Math.random() < 0.32 && meteors.length < 6) {
+            spawnMeteor();
+          }
+          nextMeteorAt = tick + 42 + Math.floor(Math.random() * 68);
         }
         for (let i = meteors.length - 1; i >= 0; i--) {
           const m = meteors[i];
@@ -1286,17 +1295,36 @@
           const ty = m.y - (m.vy / mag) * m.len;
 
           const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
-          grad.addColorStop(0, `rgba(235, 255, 250, ${(0.9 * fade).toFixed(3)})`);
-          grad.addColorStop(0.32, `rgba(52, 245, 197, ${(0.52 * fade).toFixed(3)})`);
-          grad.addColorStop(0.68, `rgba(168, 85, 247, ${(0.28 * fade).toFixed(3)})`);
-          grad.addColorStop(1, "rgba(168, 85, 247, 0)");
+          grad.addColorStop(0, `rgba(242, 255, 252, ${(0.96 * fade).toFixed(3)})`);
+          if (m.isViolet) {
+            grad.addColorStop(0.28, `rgba(192, 132, 252, ${(0.62 * fade).toFixed(3)})`);
+            grad.addColorStop(0.68, `rgba(56, 189, 248, ${(0.3 * fade).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+          } else {
+            grad.addColorStop(0.28, `rgba(52, 245, 197, ${(0.65 * fade).toFixed(3)})`);
+            grad.addColorStop(0.68, `rgba(168, 85, 247, ${(0.32 * fade).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(168, 85, 247, 0)");
+          }
 
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = m.width;
+          ctx.lineCap = "round";
           ctx.beginPath();
           ctx.moveTo(m.x, m.y);
           ctx.lineTo(tx, ty);
           ctx.strokeStyle = grad;
           ctx.stroke();
+
+          // Luminous meteor head glow
+          const headGrad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 6);
+          headGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * fade).toFixed(3)})`);
+          headGrad.addColorStop(0.45, m.isViolet
+            ? `rgba(192, 132, 252, ${(0.45 * fade).toFixed(3)})`
+            : `rgba(52, 245, 197, ${(0.45 * fade).toFixed(3)})`);
+          headGrad.addColorStop(1, "rgba(52, 245, 197, 0)");
+          ctx.fillStyle = headGrad;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 6, 0, Math.PI * 2);
+          ctx.fill();
 
           if (m.life >= m.maxLife) meteors.splice(i, 1);
         }
