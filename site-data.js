@@ -50,7 +50,7 @@ window.SITE_DATA = {
 
   hero: {
     eyebrow: "THE UNIVERSITY OF OSAKA · COMPUTATIONAL ROCK MECHANICS",
-    image: "assets/home-hero.jpg",
+    image: "assets/home-hero.jpg?v=energy",
     title: "Computational Rock Mechanics & Subsurface Energy",
     subtitle:
       "Continuum–discontinuum multiphysics modeling of brittle fracture, geothermal reservoirs, and fluid–structure interaction"

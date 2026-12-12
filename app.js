@@ -180,7 +180,7 @@
   /* Page Renderers */
   function renderHome() {
     const heroBg = data.hero.image
-      ? ` style="background-image: linear-gradient(96deg, rgba(12, 36, 49, 0.84) 0%, rgba(16, 54, 70, 0.56) 52%, rgba(16, 54, 70, 0.14) 100%), url('${escapeHtml(data.hero.image)}');"`
+      ? ` style="background-image: linear-gradient(95deg, rgba(5, 16, 28, 0.78) 0%, rgba(7, 22, 36, 0.5) 42%, rgba(7, 22, 36, 0.08) 68%, rgba(7, 22, 36, 0.02) 100%), url('${escapeHtml(data.hero.image)}');"`
       : "";
     return `
       <section class="page-section home-section">
