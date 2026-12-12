@@ -192,20 +192,6 @@
         </div>
 
         <div class="content-block">
-          <h2 class="section-heading">Research Vision</h2>
-          <div class="home-vision prose"><p>${escapeHtml(data.researchVision)}</p></div>
-        </div>
-
-        <div class="content-block">
-          <h2 class="section-heading">Research Themes</h2>
-          <ol class="home-theme-list">
-            ${data.researchThemes
-              .map((t) => `<li>${escapeHtml(t.title)}</li>`)
-              .join("")}
-          </ol>
-        </div>
-
-        <div class="content-block">
           <h2 class="section-heading">Research Interests</h2>
           <div class="tag-list">
             ${data.researchInterests
