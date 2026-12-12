@@ -217,29 +217,29 @@ window.SITE_DATA = {
 
   publications: [
     {
-      id: "pub-2026-7",
-      year: 2026,
+      id: "pub-2027-1",
+      year: 2027,
       type: "Journal",
       firstOrCorr: false,
       title:
         "Crack initiation strength, peak strength and post-peak mechanical behavior of 3D non-persistent filled jointed rock-like specimens under uniaxial compression",
       authors:
-        "Zixiang Zhou, Yong Li, Jinzu Xu, Weibing Cai, Yulan Hu, Jiayuan Yu, Dacai Gou, Chen Wang, Kai Wang",
+        "Zixiang Zhou, Yong Li†, Jinzu Xu, Weibing Cai, Yulan Hu, Jiayuan Yu, Dacai Gou, Chen Wang, Kai Wang",
       venue: "Engineering Fracture Mechanics",
-      volumeInfo: "Dec 2026, 350, 112891",
+      volumeInfo: "Feb 2027, 350, 112891",
       note: "",
       doiUrl: "https://doi.org/10.1016/j.engfracmech.2026.112891",
       pdfUrl: "",
       codeUrl: "",
       abstract:
         "Investigates crack initiation strength, peak strength, and post-peak mechanical behavior of 3D non-persistent filled jointed rock-like specimens subjected to uniaxial compression.",
-      bibtex: `@article{zhou2026filled_jointed_3d,
+      bibtex: `@article{zhou2027filled_jointed_3d,
   title   = {Crack initiation strength, peak strength and post-peak mechanical behavior of 3D non-persistent filled jointed rock-like specimens under uniaxial compression},
   author  = {Zhou, Zixiang and Li, Yong and Xu, Jinzu and Cai, Weibing and Hu, Yulan and Yu, Jiayuan and Gou, Dacai and Wang, Chen and Wang, Kai},
   journal = {Engineering Fracture Mechanics},
   volume  = {350},
   pages   = {112891},
-  year    = {2026},
+  year    = {2027},
   doi     = {10.1016/j.engfracmech.2026.112891}
 }`
     },

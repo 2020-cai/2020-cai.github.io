@@ -345,7 +345,7 @@
 
         ${
           scholarLink
-            ? `<p class="publications-intro">Peer-reviewed journal and conference publications. A complete citation record is also maintained on <a href="${escapeHtml(scholarLink.url)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>`
+            ? `<p class="publications-intro">Peer-reviewed journal and conference publications († indicates corresponding author). A complete citation record is also maintained on <a href="${escapeHtml(scholarLink.url)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>`
             : ""
         }
 
