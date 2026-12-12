@@ -50,7 +50,7 @@ window.SITE_DATA = {
 
   hero: {
     eyebrow: "THE UNIVERSITY OF OSAKA",
-    image: "assets/home-hero.jpg?v=docu",
+    image: "assets/home-hero.jpg?v=energy2",
     titleTop: "Computational Rock Mechanics",
     titleAccent: "& Subsurface Energy",
     title: "Computational Rock Mechanics & Subsurface Energy",
