@@ -276,9 +276,8 @@
         <h1 class="pub-page-title">Research</h1>
         <p class="page-lead">${escapeHtml(data.researchPageIntro.lead)}</p>
 
-        <figure class="editorial-figure pillar-figure is-clickable" data-zoom-src="${escapeHtml(data.researchPageIntro.featuredImage)}" data-zoom-title="Fully Coupled THM–FDEM Framework" data-zoom-caption="${escapeHtml(data.researchPageIntro.featuredCaption)}" role="button" tabindex="0" title="Click to inspect full diagram">
+        <figure class="editorial-figure pillar-figure is-clickable" data-zoom-src="${escapeHtml(data.researchPageIntro.featuredImage)}" data-zoom-title="Fully Coupled THM–FDEM Framework" data-zoom-caption="" role="button" tabindex="0" title="Click to inspect full diagram">
           <img src="${escapeHtml(data.researchPageIntro.featuredImage)}" alt="Research framework diagram" class="${data.researchPageIntro.isDiagram ? "diagram-img" : ""}" />
-          <figcaption>${escapeHtml(data.researchPageIntro.featuredCaption)}</figcaption>
         </figure>
 
         <div class="pillar-list">
@@ -296,9 +295,8 @@
                   <p class="pillar-desc">${escapeHtml(t.detailDesc)}</p>
                   ${
                     t.figure
-                      ? `<figure class="editorial-figure pillar-figure is-clickable" data-zoom-src="${escapeHtml(t.figure)}" data-zoom-title="${escapeHtml(t.title)}" data-zoom-caption="${escapeHtml(t.figureCaption || "")}" role="button" tabindex="0" title="Click to inspect full diagram">
+                      ? `<figure class="editorial-figure pillar-figure is-clickable" data-zoom-src="${escapeHtml(t.figure)}" data-zoom-title="${escapeHtml(t.title)}" data-zoom-caption="" role="button" tabindex="0" title="Click to inspect full diagram">
                           <img src="${escapeHtml(t.figure)}" alt="${escapeHtml(t.title)}" class="diagram-img" loading="lazy" />
-                          ${t.figureCaption ? `<figcaption>${escapeHtml(t.figureCaption)}</figcaption>` : ""}
                         </figure>`
                       : ""
                   }
@@ -643,7 +641,9 @@
       media.innerHTML = `<img id="lightbox-img" src="${escapeHtml(src)}" alt="${escapeHtml(title)}" />`;
     }
     document.getElementById("lightbox-title").textContent = title;
-    document.getElementById("lightbox-caption").textContent = caption;
+    const capEl = document.getElementById("lightbox-caption");
+    capEl.textContent = caption;
+    capEl.style.display = caption ? "" : "none";
     document.getElementById("lightbox").classList.add("open");
   }
 
@@ -665,7 +665,9 @@
       }
     }
     document.getElementById("lightbox-title").textContent = `${item.title} (${item.date})`;
-    document.getElementById("lightbox-caption").textContent = item.caption;
+    const capEl = document.getElementById("lightbox-caption");
+    capEl.textContent = item.caption || "";
+    capEl.style.display = item.caption ? "" : "none";
   }
 
   function stepLightbox(delta) {
