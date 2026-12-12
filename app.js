@@ -680,11 +680,11 @@
     const mouse = { x: -9999, y: -9999, active: false };
 
     const STAR_PALETTE = [
-      [242, 247, 255], // crisp white starlight
-      [214, 232, 255], // cool blue-white
-      [162, 210, 255], // sapphire star
-      [138, 236, 226], // aurora cyan
-      [255, 229, 178]  // warm starlight gold
+      [240, 252, 255], // crisp arctic white
+      [167, 243, 208], // aurora emerald starlight
+      [125, 211, 252], // glacier cyan star
+      [216, 180, 254], // high-altitude aurora violet
+      [224, 242, 254]  // pale sky star
     ];
 
     function buildScene() {
@@ -759,7 +759,66 @@
       if (reducedMotion) drawFrame(false);
     }
 
+    function drawAuroraWaves() {
+      const ribbons = [
+        {
+          yBase: height * 0.22,
+          amp: 56,
+          freq: 0.0024,
+          speed: 0.009,
+          spread: 180,
+          c1: "rgba(34, 245, 186, 0.12)",
+          c2: "rgba(56, 189, 248, 0.09)",
+          c3: "rgba(168, 85, 247, 0.07)"
+        },
+        {
+          yBase: height * 0.36,
+          amp: 44,
+          freq: 0.0019,
+          speed: -0.007,
+          spread: 165,
+          c1: "rgba(168, 85, 247, 0.08)",
+          c2: "rgba(34, 245, 186, 0.11)",
+          c3: "rgba(34, 211, 238, 0.08)"
+        }
+      ];
+
+      const step = Math.max(36, Math.floor(width / 26));
+      for (let r = 0; r < ribbons.length; r++) {
+        const rb = ribbons[r];
+        const hGrad = ctx.createLinearGradient(0, rb.yBase - rb.spread, width, rb.yBase + rb.spread);
+        hGrad.addColorStop(0, rb.c1);
+        hGrad.addColorStop(0.5, rb.c2);
+        hGrad.addColorStop(1, rb.c3);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, rb.yBase - rb.spread);
+        for (let x = 0; x <= width + step; x += step) {
+          const y =
+            rb.yBase +
+            Math.sin(x * rb.freq + tick * rb.speed) * rb.amp +
+            Math.cos(x * rb.freq * 1.7 - tick * rb.speed * 0.7) * (rb.amp * 0.45);
+          ctx.lineTo(x, y - rb.spread * 0.45);
+        }
+        for (let x = width + step; x >= 0; x -= step) {
+          const y =
+            rb.yBase +
+            Math.sin(x * rb.freq + tick * rb.speed) * rb.amp +
+            Math.cos(x * rb.freq * 1.7 - tick * rb.speed * 0.7) * (rb.amp * 0.45);
+          ctx.lineTo(x, y + rb.spread * 0.75);
+        }
+        ctx.closePath();
+        ctx.fillStyle = hGrad;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     function drawStarryNight(advance) {
+      // 0. Flowing Aurora Borealis light ribbons
+      drawAuroraWaves();
+
       // 1. Twinkling multi-depth starfield
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
@@ -801,27 +860,27 @@
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < maxEdge) {
-            const alpha = (1 - d / maxEdge) * 0.14;
+            const alpha = (1 - d / maxEdge) * 0.16;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(148, 214, 245, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(94, 242, 208, ${alpha.toFixed(3)})`;
             ctx.stroke();
           }
         }
       }
 
       if (mouse.active) {
-        ctx.lineWidth = 0.9;
+        ctx.lineWidth = 0.95;
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
           const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
           if (dm < maxMouse) {
-            const alpha = (1 - dm / maxMouse) * 0.34;
+            const alpha = (1 - dm / maxMouse) * 0.4;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(94, 234, 212, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(52, 245, 197, ${alpha.toFixed(3)})`;
             ctx.stroke();
           }
         }
@@ -832,19 +891,19 @@
         const nearMouse = mouse.active && Math.hypot(n.x - mouse.x, n.y - mouse.y) < maxMouse;
         const pulse = 0.7 + 0.3 * Math.sin(tick * 0.025 + n.phase);
         ctx.beginPath();
-        ctx.arc(n.x, n.y, nearMouse ? n.r + 0.9 : n.r, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, nearMouse ? n.r + 0.95 : n.r, 0, Math.PI * 2);
         ctx.fillStyle =
           n.accent || nearMouse
-            ? `rgba(94, 234, 212, ${(0.72 * pulse).toFixed(3)})`
-            : `rgba(210, 230, 255, ${(0.45 * pulse).toFixed(3)})`;
+            ? `rgba(52, 245, 197, ${(0.78 * pulse).toFixed(3)})`
+            : `rgba(186, 230, 253, ${(0.5 * pulse).toFixed(3)})`;
         ctx.fill();
       }
 
-      // 3. Occasional gentle shooting star
+      // 3. Occasional gentle aurora shooting star
       if (advance) {
         if (tick >= nextMeteorAt) {
           spawnMeteor();
-          nextMeteorAt = tick + 360 + Math.floor(Math.random() * 420);
+          nextMeteorAt = tick + 340 + Math.floor(Math.random() * 400);
         }
         for (let i = meteors.length - 1; i >= 0; i--) {
           const m = meteors[i];
@@ -858,9 +917,10 @@
           const ty = m.y - (m.vy / mag) * m.len;
 
           const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
-          grad.addColorStop(0, `rgba(235, 250, 255, ${(0.85 * fade).toFixed(3)})`);
-          grad.addColorStop(0.35, `rgba(126, 232, 223, ${(0.42 * fade).toFixed(3)})`);
-          grad.addColorStop(1, "rgba(126, 232, 223, 0)");
+          grad.addColorStop(0, `rgba(235, 255, 250, ${(0.9 * fade).toFixed(3)})`);
+          grad.addColorStop(0.32, `rgba(52, 245, 197, ${(0.52 * fade).toFixed(3)})`);
+          grad.addColorStop(0.68, `rgba(168, 85, 247, ${(0.28 * fade).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(168, 85, 247, 0)");
 
           ctx.lineWidth = 1.6;
           ctx.beginPath();

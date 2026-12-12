@@ -48,34 +48,34 @@
 }
 
 [data-theme="dark"] {
-  --bg: #060b16;
-  --surface: rgba(16, 26, 44, 0.78);
-  --surface-glass: rgba(11, 18, 33, 0.72);
-  --surface-glass-strong: rgba(11, 18, 33, 0.76);
-  --surface-subtle: rgba(24, 37, 60, 0.72);
-  --surface-banner: #091d2d;
-  --border: rgba(168, 206, 255, 0.14);
-  --border-strong: rgba(168, 206, 255, 0.28);
+  --bg: #040a14;
+  --surface: rgba(10, 24, 38, 0.76);
+  --surface-glass: rgba(7, 17, 30, 0.68);
+  --surface-glass-strong: rgba(7, 17, 30, 0.72);
+  --surface-subtle: rgba(14, 34, 52, 0.72);
+  --surface-banner: #061c2b;
+  --border: rgba(94, 242, 208, 0.16);
+  --border-strong: rgba(94, 242, 208, 0.34);
 
-  --ink: #f1f6fc;
-  --heading: #dcf2f0;
-  --ink-body: #cbd7e6;
-  --ink-secondary: #a6b7ce;
-  --ink-muted: #7f94b0;
+  --ink: #f1fbf9;
+  --heading: #d6faf0;
+  --ink-body: #cce0ea;
+  --ink-secondary: #a2becd;
+  --ink-muted: #7898ad;
 
-  --accent: #5eead4;
-  --accent-hover: #fcd34d;
-  --accent-soft: rgba(94, 234, 212, 0.14);
+  --accent: #34f5c5;
+  --accent-hover: #c084fc;
+  --accent-soft: rgba(52, 245, 197, 0.14);
 
-  --tag-bg: rgba(94, 234, 212, 0.13);
-  --tag-ink: #a5f3ea;
+  --tag-bg: rgba(52, 245, 197, 0.12);
+  --tag-ink: #a7f8e4;
 
-  --footer-bg: rgba(7, 13, 25, 0.72);
-  --footer-border: rgba(168, 206, 255, 0.12);
+  --footer-bg: rgba(5, 13, 24, 0.7);
+  --footer-border: rgba(94, 242, 208, 0.14);
 
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.48);
-  --shadow-glass: 0 20px 52px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(210, 232, 255, 0.09);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.48);
+  --shadow-glass: 0 22px 56px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(130, 248, 224, 0.12);
 }
 
 /* Reset & Base */
@@ -131,23 +131,73 @@ body::before {
 }
 
 [data-theme="dark"] body {
-  background-color: #060b16;
+  background-color: #040a14;
   background-image:
-    radial-gradient(ellipse 68% 48% at 86% 6%, rgba(45, 196, 188, 0.17), transparent 64%),
-    radial-gradient(ellipse 60% 50% at 12% 10%, rgba(48, 96, 196, 0.22), transparent 64%),
-    radial-gradient(ellipse 56% 48% at 72% 88%, rgba(102, 74, 184, 0.15), transparent 66%),
-    radial-gradient(ellipse 64% 40% at 24% 96%, rgba(22, 68, 128, 0.2), transparent 66%),
-    linear-gradient(180deg, #050913 0%, #091224 52%, #070e1d 100%);
+    radial-gradient(ellipse 74% 52% at 84% 6%, rgba(16, 235, 175, 0.24), transparent 62%),
+    radial-gradient(ellipse 68% 48% at 14% 12%, rgba(34, 186, 245, 0.22), transparent 62%),
+    radial-gradient(ellipse 62% 46% at 54% 26%, rgba(139, 92, 246, 0.18), transparent 64%),
+    radial-gradient(ellipse 66% 48% at 82% 88%, rgba(168, 85, 247, 0.19), transparent 64%),
+    radial-gradient(ellipse 64% 44% at 18% 92%, rgba(20, 212, 168, 0.18), transparent 64%),
+    linear-gradient(180deg, #030812 0%, #071626 50%, #050d1c 100%);
 }
 
-/* Soft diagonal Milky Way stardust veil in Starry Night mode */
+/* Flowing Northern Lights (Aurora Borealis) curtains */
 [data-theme="dark"] body::before {
-  opacity: 0.55;
+  opacity: 0.78;
   background-image:
-    radial-gradient(ellipse 95% 24% at 52% 38%, rgba(126, 182, 255, 0.085), transparent 72%),
-    radial-gradient(ellipse 70% 18% at 62% 34%, rgba(94, 234, 212, 0.06), transparent 68%);
+    radial-gradient(ellipse 85% 28% at 28% 18%, rgba(34, 245, 186, 0.24), transparent 70%),
+    radial-gradient(ellipse 75% 26% at 72% 24%, rgba(56, 189, 248, 0.22), transparent 68%),
+    radial-gradient(ellipse 68% 24% at 52% 14%, rgba(168, 85, 247, 0.2), transparent 68%);
   background-size: 100% 100%;
-  transform: rotate(-14deg) scale(1.25);
+  filter: blur(28px);
+  transform-origin: center top;
+  animation: auroraDriftA 22s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: -12% -10%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.56;
+  background-image:
+    radial-gradient(ellipse 64% 24% at 80% 72%, rgba(16, 235, 175, 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 24% at 20% 78%, rgba(168, 85, 247, 0.22), transparent 70%),
+    radial-gradient(ellipse 52% 20% at 50% 52%, rgba(34, 211, 238, 0.14), transparent 70%);
+  filter: blur(34px);
+  animation: auroraDriftB 28s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(-3%, -2%, 0) rotate(-6deg) scale(1.06);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(-2deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-2%, 3%, 0) rotate(3deg) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(3%, 2%, 0) rotate(4deg) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-3%, -2%, 0) rotate(-3deg) scale(1.1);
+  }
+  100% {
+    transform: translate3d(2%, -3%, 0) rotate(2deg) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="dark"] body::before,
+  [data-theme="dark"] body::after {
+    animation: none;
+  }
 }
 
 img {
@@ -233,11 +283,11 @@ button {
 }
 
 [data-theme="dark"] .brand-hex-base {
-  fill: #244860;
+  fill: #13344d;
 }
 
 [data-theme="dark"] .brand-hex-top {
-  fill: #4ecdc4;
+  fill: #34f5c5;
 }
 
 .site-brand:hover {
@@ -278,6 +328,10 @@ button {
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.2s ease;
+}
+
+[data-theme="dark"] .nav-btn::after {
+  background: linear-gradient(90deg, #34f5c5 0%, #38bdf8 55%, #a855f7 100%);
 }
 
 .nav-btn:hover {
@@ -386,9 +440,9 @@ button {
 }
 
 [data-theme="dark"] .avatar-frame {
-  border-color: rgba(168, 206, 255, 0.24);
-  background: rgba(20, 32, 54, 0.9);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(94, 234, 212, 0.08);
+  border-color: rgba(52, 245, 197, 0.34);
+  background: rgba(12, 28, 44, 0.92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(52, 245, 197, 0.14), 0 0 26px rgba(56, 189, 248, 0.18);
 }
 
 .avatar-frame img {
@@ -878,6 +932,12 @@ button {
   border: none;
 }
 
+[data-theme="dark"] .tag-chip {
+  background: rgba(52, 245, 197, 0.11);
+  color: #a7f8e4;
+  border: 1px solid rgba(52, 245, 197, 0.22);
+}
+
 /* Selected Honors */
 .honors-list {
   list-style: none;
@@ -1084,6 +1144,22 @@ button {
   margin: 0 0 1rem;
   padding-bottom: 0.42rem;
   border-bottom: 2.5px solid var(--accent);
+}
+
+[data-theme="dark"] .pub-page-title {
+  border-bottom: none;
+  position: relative;
+}
+
+[data-theme="dark"] .pub-page-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #34f5c5 0%, #38bdf8 50%, #a855f7 100%);
 }
 
 .publications-intro {
@@ -1310,6 +1386,10 @@ button {
   padding-left: 1.6rem;
 }
 
+[data-theme="dark"] .news-timeline {
+  border-left-color: rgba(52, 245, 197, 0.28);
+}
+
 .news-item {
   position: relative;
   margin-bottom: 1.55rem;
@@ -1328,6 +1408,10 @@ button {
   height: 0.78rem;
   border-radius: 50%;
   background: var(--accent);
+}
+
+[data-theme="dark"] .news-item::before {
+  box-shadow: 0 0 12px rgba(52, 245, 197, 0.55);
 }
 
 .news-year {
