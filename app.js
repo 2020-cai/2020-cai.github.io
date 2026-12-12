@@ -707,23 +707,38 @@
         });
       }
 
-      // Multi-depth twinkling starfield for Starry Night mode
-      const starCount = Math.max(110, Math.min(220, Math.round(area / 7800)));
+      // Dense 3-tier twinkling Arctic starfield for Starry Night mode
+      const starCount = Math.max(360, Math.min(640, Math.round(area / 2600)));
       stars = [];
       for (let i = 0; i < starCount; i++) {
         const tier = Math.random();
-        const isBright = tier > 0.88;
+        const isHero = tier > 0.965;
+        const isBright = tier > 0.89;
+        const isMid = tier > 0.62;
         const color = STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: isBright ? 1.35 + Math.random() * 1.15 : 0.45 + Math.random() * 0.85,
-          baseAlpha: isBright ? 0.65 + Math.random() * 0.3 : 0.22 + Math.random() * 0.45,
+          r: isHero
+            ? 1.7 + Math.random() * 0.85
+            : isBright
+              ? 1.2 + Math.random() * 0.65
+              : isMid
+                ? 0.8 + Math.random() * 0.5
+                : 0.4 + Math.random() * 0.45,
+          baseAlpha: isHero
+            ? 0.82 + Math.random() * 0.18
+            : isBright
+              ? 0.62 + Math.random() * 0.3
+              : isMid
+                ? 0.42 + Math.random() * 0.36
+                : 0.24 + Math.random() * 0.36,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.012 + Math.random() * 0.026,
+          speed: 0.014 + Math.random() * 0.032,
           driftX: (Math.random() - 0.5) * 0.035,
           driftY: (Math.random() - 0.5) * 0.02,
           glow: isBright,
+          sparkle: isHero,
           rgb: color
         });
       }
@@ -835,13 +850,25 @@
         const [r, g, b] = s.rgb;
 
         if (s.glow) {
-          const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4.5);
-          halo.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.48).toFixed(3)})`);
+          const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4.2);
+          halo.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.5).toFixed(3)})`);
           halo.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r * 4.5, 0, Math.PI * 2);
+          ctx.arc(s.x, s.y, s.r * 4.2, 0, Math.PI * 2);
           ctx.fillStyle = halo;
           ctx.fill();
+        }
+
+        if (s.sparkle) {
+          const spike = s.r * (3.6 + 1.4 * twinkle);
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.55).toFixed(3)})`;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(s.x - spike, s.y);
+          ctx.lineTo(s.x + spike, s.y);
+          ctx.moveTo(s.x, s.y - spike);
+          ctx.lineTo(s.x, s.y + spike);
+          ctx.stroke();
         }
 
         ctx.beginPath();
