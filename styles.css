@@ -396,7 +396,7 @@ button {
   width: fit-content;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   text-align: left;
 }
 
@@ -408,52 +408,73 @@ button {
   color: var(--ink-secondary);
 }
 
-.profile-meta-item svg {
-  width: 17px;
-  height: 17px;
+.meta-icon-wrap {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  color: #3a5468;
-  transition: transform 0.16s ease, color 0.16s ease;
+  background: #f3f5f7;
+  border: 1px solid rgba(31, 59, 77, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.profile-meta-item.icon-scholar svg {
-  color: #3b6db3;
+.meta-icon-wrap svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
-.profile-meta-item.icon-orcid svg {
-  color: #8eb727;
+.icon-location .meta-icon-wrap {
+  background: #fdf2f0;
+  border-color: #f4d6d0;
 }
 
-.profile-meta-item.icon-researchgate svg {
-  color: #00a896;
+.icon-institution .meta-icon-wrap {
+  background: #eef4fb;
+  border-color: #d2e2f4;
 }
 
-.profile-meta-item.icon-github svg {
+.icon-email .meta-icon-wrap {
+  background: #eaf7f5;
+  border-color: #c8eae5;
+}
+
+.icon-scholar .meta-icon-wrap {
+  background: #eef4fe;
+  border-color: #d3e3fc;
+}
+
+.icon-orcid .meta-icon-wrap {
+  background: #f4f9e8;
+  border-color: #dcecb6;
+}
+
+.icon-researchgate .meta-icon-wrap {
+  background: #e7faf8;
+  border-color: #bceee8;
+}
+
+.icon-github .meta-icon-wrap {
+  background: #f1f3f5;
+  border-color: #dce1e7;
   color: #24292f;
 }
 
-[data-theme="dark"] .profile-meta-item svg {
-  color: var(--ink-secondary);
+[data-theme="dark"] .meta-icon-wrap {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.11);
 }
 
-[data-theme="dark"] .profile-meta-item.icon-scholar svg {
-  color: #7ba8ee;
+[data-theme="dark"] .icon-github .meta-icon-wrap {
+  color: #e6edf3;
 }
 
-[data-theme="dark"] .profile-meta-item.icon-orcid svg {
-  color: #a6ce39;
-}
-
-[data-theme="dark"] .profile-meta-item.icon-researchgate svg {
-  color: #2dd4bf;
-}
-
-[data-theme="dark"] .profile-meta-item.icon-github svg {
-  color: #e2e8f0;
-}
-
-.profile-meta-item:hover svg {
-  transform: translateY(-1px) scale(1.08);
+.profile-meta-item:hover .meta-icon-wrap {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 12px rgba(15, 35, 50, 0.1);
 }
 
 .profile-meta-item a,

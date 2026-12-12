@@ -12,19 +12,19 @@
 
   const ICONS = {
     location:
-      '<svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C7.3 1.5 3.5 5.3 3.5 10c0 5.8 7.3 11.7 8.1 12.3a.65.65 0 0 0 .8 0c.8-.6 8.1-6.5 8.1-12.3 0-4.7-3.8-8.5-8.5-8.5z" fill="#e05a47"/><circle cx="12" cy="9.8" r="3.4" fill="#ffffff"/><circle cx="12" cy="9.8" r="1.4" fill="#c0392b"/></svg>',
     institution:
-      '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160v8c0 13.3 10.7 24 24 24H456c13.3 0 24-10.7 24-24v-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224H64V420.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512H480c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1V224H384V416H344V224H280V416H232V224H168V416H128V224zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7.5V9.5H22V7.5L12 2Z" fill="#1b4f8a"/><rect x="3.5" y="18.5" width="17" height="2.2" rx="0.8" fill="#1b4f8a"/><rect x="2" y="20.7" width="20" height="1.8" rx="0.8" fill="#0f3561"/><rect x="5" y="10.5" width="2.2" height="7.4" rx="0.5" fill="#4a86c8"/><rect x="9.1" y="10.5" width="2.2" height="7.4" rx="0.5" fill="#4a86c8"/><rect x="13.2" y="10.5" width="2.2" height="7.4" rx="0.5" fill="#4a86c8"/><rect x="17.3" y="10.5" width="2.2" height="7.4" rx="0.5" fill="#4a86c8"/><circle cx="12" cy="6.2" r="1.15" fill="#a8d0ff"/></svg>',
     email:
-      '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.6" fill="#2a9d8f"/><path d="M2.6 6.2L11.2 12.6a1.35 1.35 0 0 0 1.6 0l8.6-6.4" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.6 18.2L8.4 12.8M21.4 18.2L15.6 12.8" fill="none" stroke="#a6e3db" stroke-width="1.35" stroke-linecap="round"/></svg>',
     scholar:
-      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12 1.6L0.6 10.4 5.9 14.5A6.9 6.9 0 0 1 12 10.5V1.6z"/><path fill="#356AC3" d="M12 1.6L23.4 10.4 18.1 14.5A6.9 6.9 0 0 0 12 10.5V1.6z"/><circle cx="12" cy="16.3" r="6.2" fill="#A0C3FF"/><path fill="#76A7FA" d="M12 10.1a6.2 6.2 0 0 1 0 12.4V10.1z"/></svg>',
     orcid:
-      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#A6CE39"/><path fill="#ffffff" d="M7.85 5.8a.88.88 0 1 1 0 1.76.88.88 0 0 1 0-1.76zM7.18 8.55h1.34v9.05H7.18V8.55zm3.26 0h3.56c3.38 0 4.86 2.4 4.86 4.53s-1.82 4.52-4.84 4.52h-3.58V8.55zm1.34 1.2v6.65h2.07c2.94 0 3.62-2.22 3.62-3.32 0-1.82-1.16-3.33-3.69-3.33h-2.0z"/></svg>',
     researchgate:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4.5" fill="currentColor"/><text x="4.2" y="18.2" font-family="Georgia, Times New Roman, serif" font-size="13.5" font-weight="700" fill="var(--bg)">R</text><text x="13.5" y="11.2" font-family="Georgia, Times New Roman, serif" font-size="8.2" font-weight="700" fill="var(--bg)">G</text></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="5" fill="#00CCBB"/><path fill="#ffffff" fill-rule="evenodd" d="M5.4 9.0h4.75c1.75 0 2.95.88 2.95 2.45 0 1.24-.74 2.08-1.92 2.38l2.18 3.68c.26.44.52.66.96.69v.72h-2.1c-.46 0-.78-.2-1.06-.7l-1.95-3.56H7.95v3.18c0 .25.14.36.44.36h.58v.72H5.4v-.72h.56c.3 0 .44-.11.44-.36V10.1c0-.25-.14-.36-.44-.36H5.4V9.0zm2.55 1.15v3.52h1.8c1.1 0 1.72-.62 1.72-1.76 0-1.15-.62-1.76-1.72-1.76h-1.8z"/><path fill="#ffffff" d="M17.25 4.45c.72 0 1.32.22 1.74.56l-.48.72c-.34-.26-.74-.42-1.22-.42-1.02 0-1.68.76-1.68 1.98 0 1.24.64 2.0 1.68 2.0.52 0 .92-.16 1.18-.4V7.78h-1.26v-.82h2.24v2.38c-.48.5-1.26.86-2.22.86-1.66 0-2.78-1.14-2.78-2.92 0-1.78 1.14-2.83 2.8-2.83z"/></svg>',
     github:
-      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+      '<svg viewBox="0 0 24 24" class="github-mark" fill="currentColor" aria-hidden="true"><path d="M12 .8C5.65.8.5 5.95.5 12.3c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55 0-.27-.01-1.0-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 2.88-.39c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.13 0 1.54-.01 2.78-.01 3.15 0 .31.21.67.79.55 4.57-1.52 7.85-5.83 7.85-10.91C23.5 5.95 18.35.8 12 .8z"/></svg>',
     link:
       '<svg viewBox="0 0 640 512" fill="currentColor" aria-hidden="true"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg>',
     sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
@@ -149,10 +149,10 @@
           ${p.focusTags.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
         </ul>
         <ul class="profile-meta-list">
-          <li class="profile-meta-item icon-location">${ICONS.location}<span>${escapeHtml(p.location)}</span></li>
-          <li class="profile-meta-item icon-institution">${ICONS.institution}<span>${escapeHtml(p.institutionShort)}</span></li>
+          <li class="profile-meta-item icon-location"><span class="meta-icon-wrap">${ICONS.location}</span><span>${escapeHtml(p.location)}</span></li>
+          <li class="profile-meta-item icon-institution"><span class="meta-icon-wrap">${ICONS.institution}</span><span>${escapeHtml(p.institutionShort)}</span></li>
           <li class="profile-meta-item icon-email">
-            ${ICONS.email}
+            <span class="meta-icon-wrap">${ICONS.email}</span>
             <button type="button" class="copy-email-btn" id="copy-email-btn" title="${escapeHtml(p.email)} (click to copy)">
               <span>Email</span>
             </button>
@@ -161,7 +161,7 @@
             .map(
               (l) => `
             <li class="profile-meta-item icon-${escapeHtml(l.icon)}">
-              ${ICONS[l.icon] || ICONS.researchgate}
+              <span class="meta-icon-wrap">${ICONS[l.icon] || ICONS.researchgate}</span>
               <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>
             </li>`
             )
