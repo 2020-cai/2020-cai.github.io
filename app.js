@@ -97,24 +97,26 @@
     document.body.removeChild(ta);
   }
 
-  /* Theme */
+  /* Theme (Default: Starry Night dark mode) */
+  const THEME_STORAGE_KEY = "academic-site-theme-v2";
+
   function initTheme() {
-    const saved = localStorage.getItem("academic-site-theme");
-    const theme = saved || "light";
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    const theme = saved || "dark";
     applyTheme(theme);
   }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("academic-site-theme", theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
     const btn = document.getElementById("theme-toggle");
     if (btn) {
       btn.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
       btn.setAttribute(
         "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        theme === "dark" ? "Switch to light mode" : "Switch to starry night mode"
       );
-      btn.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      btn.title = theme === "dark" ? "Switch to light mode" : "Switch to starry night mode";
     }
   }
 
@@ -658,7 +660,7 @@
     updateLightbox();
   }
 
-  /* Ambient Computational Finite-Element Mesh Canvas */
+  /* Ambient Starry Night Sky (Dark) & Finite-Element Mesh (Light) */
   function initAmbientMesh() {
     const canvas = document.getElementById("bg-mesh-canvas");
     if (!canvas || !canvas.getContext) return;
@@ -670,25 +672,78 @@
     let height = 0;
     let dpr = 1;
     let nodes = [];
+    let stars = [];
+    let meteors = [];
     let rafId = null;
+    let tick = 0;
+    let nextMeteorAt = 240;
     const mouse = { x: -9999, y: -9999, active: false };
 
-    function buildNodes() {
+    const STAR_PALETTE = [
+      [242, 247, 255], // crisp white starlight
+      [214, 232, 255], // cool blue-white
+      [162, 210, 255], // sapphire star
+      [138, 236, 226], // aurora cyan
+      [255, 229, 178]  // warm starlight gold
+    ];
+
+    function buildScene() {
       const area = width * height;
-      const count = Math.max(36, Math.min(72, Math.round(area / 24000)));
+
+      // Constellation / finite-element nodes
+      const nodeCount = Math.max(30, Math.min(58, Math.round(area / 28000)));
       nodes = [];
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < nodeCount; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 0.14 + Math.random() * 0.24;
+        const speed = 0.1 + Math.random() * 0.18;
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          r: 1.5 + Math.random() * 1.4,
-          accent: i % 3 === 0
+          r: 1.3 + Math.random() * 1.2,
+          accent: i % 3 === 0,
+          phase: Math.random() * Math.PI * 2
         });
       }
+
+      // Multi-depth twinkling starfield for Starry Night mode
+      const starCount = Math.max(110, Math.min(220, Math.round(area / 7800)));
+      stars = [];
+      for (let i = 0; i < starCount; i++) {
+        const tier = Math.random();
+        const isBright = tier > 0.88;
+        const color = STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: isBright ? 1.35 + Math.random() * 1.15 : 0.45 + Math.random() * 0.85,
+          baseAlpha: isBright ? 0.65 + Math.random() * 0.3 : 0.22 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.012 + Math.random() * 0.026,
+          driftX: (Math.random() - 0.5) * 0.035,
+          driftY: (Math.random() - 0.5) * 0.02,
+          glow: isBright,
+          rgb: color
+        });
+      }
+      meteors = [];
+    }
+
+    function spawnMeteor() {
+      const startX = width * (0.15 + Math.random() * 0.78);
+      const startY = height * (0.04 + Math.random() * 0.32);
+      const angle = (Math.PI * 0.68) + (Math.random() - 0.5) * 0.22; // gentle diagonal streak
+      const speed = 9 + Math.random() * 5;
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 75 + Math.random() * 65,
+        life: 0,
+        maxLife: 34 + Math.floor(Math.random() * 18)
+      });
     }
 
     function resize() {
@@ -700,38 +755,135 @@
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildNodes();
+      buildScene();
       if (reducedMotion) drawFrame(false);
     }
 
-    function drawFrame(advance = true) {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      ctx.clearRect(0, 0, width, height);
-
-      if (advance) {
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < -30) n.x = width + 30;
-          if (n.x > width + 30) n.x = -30;
-          if (n.y < -30) n.y = height + 30;
-          if (n.y > height + 30) n.y = -30;
+    function drawStarryNight(advance) {
+      // 1. Twinkling multi-depth starfield
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        if (advance) {
+          s.x += s.driftX;
+          s.y += s.driftY;
+          if (s.x < 0) s.x = width;
+          if (s.x > width) s.x = 0;
+          if (s.y < 0) s.y = height;
+          if (s.y > height) s.y = 0;
         }
+        const twinkle = 0.58 + 0.42 * Math.sin(tick * s.speed + s.phase);
+        const alpha = Math.min(1, s.baseAlpha * twinkle);
+        const [r, g, b] = s.rgb;
+
+        if (s.glow) {
+          const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4.5);
+          halo.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.48).toFixed(3)})`);
+          halo.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.fill();
       }
 
-      const maxEdge = 175;
-      const maxTri = 138;
-      const maxMouse = 195;
-
-      // Subtle finite-element triangular facets
+      // 2. Subtle celestial constellation / finite-element mesh lines
+      const maxEdge = 165;
+      const maxMouse = 185;
+      ctx.lineWidth = 0.75;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const dxab = a.x - b.x;
-          const dyab = a.y - b.y;
-          const dab = Math.hypot(dxab, dyab);
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < maxEdge) {
+            const alpha = (1 - d / maxEdge) * 0.14;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(148, 214, 245, ${alpha.toFixed(3)})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      if (mouse.active) {
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+          if (dm < maxMouse) {
+            const alpha = (1 - dm / maxMouse) * 0.34;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(94, 234, 212, ${alpha.toFixed(3)})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const nearMouse = mouse.active && Math.hypot(n.x - mouse.x, n.y - mouse.y) < maxMouse;
+        const pulse = 0.7 + 0.3 * Math.sin(tick * 0.025 + n.phase);
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, nearMouse ? n.r + 0.9 : n.r, 0, Math.PI * 2);
+        ctx.fillStyle =
+          n.accent || nearMouse
+            ? `rgba(94, 234, 212, ${(0.72 * pulse).toFixed(3)})`
+            : `rgba(210, 230, 255, ${(0.45 * pulse).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // 3. Occasional gentle shooting star
+      if (advance) {
+        if (tick >= nextMeteorAt) {
+          spawnMeteor();
+          nextMeteorAt = tick + 360 + Math.floor(Math.random() * 420);
+        }
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life += 1;
+          const progress = m.life / m.maxLife;
+          const fade = Math.sin(Math.min(1, progress) * Math.PI);
+          const mag = Math.hypot(m.vx, m.vy) || 1;
+          const tx = m.x - (m.vx / mag) * m.len;
+          const ty = m.y - (m.vy / mag) * m.len;
+
+          const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+          grad.addColorStop(0, `rgba(235, 250, 255, ${(0.85 * fade).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(126, 232, 223, ${(0.42 * fade).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(126, 232, 223, 0)");
+
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tx, ty);
+          ctx.strokeStyle = grad;
+          ctx.stroke();
+
+          if (m.life >= m.maxLife) meteors.splice(i, 1);
+        }
+      }
+    }
+
+    function drawLightMesh() {
+      const maxEdge = 175;
+      const maxTri = 138;
+      const maxMouse = 195;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dab = Math.hypot(a.x - b.x, a.y - b.y);
           if (dab > maxTri) continue;
           for (let k = j + 1; k < nodes.length; k++) {
             const c = nodes[k];
@@ -745,15 +897,12 @@
             ctx.lineTo(b.x, b.y);
             ctx.lineTo(c.x, c.y);
             ctx.closePath();
-            ctx.fillStyle = isDark
-              ? `rgba(78, 205, 196, ${(0.055 * factor).toFixed(4)})`
-              : `rgba(31, 138, 125, ${(0.042 * factor).toFixed(4)})`;
+            ctx.fillStyle = `rgba(31, 138, 125, ${(0.042 * factor).toFixed(4)})`;
             ctx.fill();
           }
         }
       }
 
-      // Mesh edges
       ctx.lineWidth = 0.85;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -761,49 +910,63 @@
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < maxEdge) {
-            const alpha = (1 - d / maxEdge) * (isDark ? 0.2 : 0.16);
+            const alpha = (1 - d / maxEdge) * 0.16;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = isDark
-              ? `rgba(120, 210, 205, ${alpha.toFixed(3)})`
-              : `rgba(27, 79, 120, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(27, 79, 120, ${alpha.toFixed(3)})`;
             ctx.stroke();
           }
         }
       }
 
-      // Cursor interaction lines
       if (mouse.active) {
         ctx.lineWidth = 1;
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
           const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
           if (dm < maxMouse) {
-            const alpha = (1 - dm / maxMouse) * (isDark ? 0.36 : 0.28);
+            const alpha = (1 - dm / maxMouse) * 0.28;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = isDark
-              ? `rgba(78, 205, 196, ${alpha.toFixed(3)})`
-              : `rgba(31, 138, 125, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(31, 138, 125, ${alpha.toFixed(3)})`;
             ctx.stroke();
           }
         }
       }
 
-      // Nodes
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const nearMouse = mouse.active && Math.hypot(n.x - mouse.x, n.y - mouse.y) < maxMouse;
         ctx.beginPath();
         ctx.arc(n.x, n.y, nearMouse ? n.r + 0.9 : n.r, 0, Math.PI * 2);
-        if (isDark) {
-          ctx.fillStyle = n.accent || nearMouse ? "rgba(78, 205, 196, 0.55)" : "rgba(180, 205, 224, 0.32)";
-        } else {
-          ctx.fillStyle = n.accent || nearMouse ? "rgba(31, 138, 125, 0.42)" : "rgba(23, 48, 66, 0.24)";
-        }
+        ctx.fillStyle = n.accent || nearMouse ? "rgba(31, 138, 125, 0.42)" : "rgba(23, 48, 66, 0.24)";
         ctx.fill();
+      }
+    }
+
+    function drawFrame(advance = true) {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      ctx.clearRect(0, 0, width, height);
+
+      if (advance) {
+        tick += 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -30) n.x = width + 30;
+          if (n.x > width + 30) n.x = -30;
+          if (n.y < -30) n.y = height + 30;
+          if (n.y > height + 30) n.y = -30;
+        }
+      }
+
+      if (isDark) {
+        drawStarryNight(advance);
+      } else {
+        drawLightMesh();
       }
     }
 
