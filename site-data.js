@@ -172,6 +172,10 @@ window.SITE_DATA = {
   ],
 
   service: [
+    {
+      title: 'Guest Editor, Symmetry (Special Issue: "Symmetry and Asymmetry in Engineering Geology")',
+      year: "Present"
+    },
     { title: "Young Editorial Board Member, GeoStorage", year: "Present" },
     { title: "Session Chair & Organizer, ASME IMECE 2024", year: "2024" },
     {
