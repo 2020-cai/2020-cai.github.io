@@ -975,6 +975,24 @@ window.SITE_DATA = {
 
   gallery: [
     {
+      src: "assets/sim-ae-fault-seismicity.gif",
+      category: "Induced Seismicity",
+      isDiagram: true,
+      title: "Induced Seismicity in a Geothermal Fault System",
+      date: "THM · AE",
+      caption:
+        "Spatiotemporal evolution and moment magnitude of induced seismicity along a fault network during geothermal extraction."
+    },
+    {
+      src: "assets/sim-hm-wave-propagation.gif",
+      category: "Hydraulic-Mechanical",
+      isDiagram: true,
+      title: "Wave Propagation During Hydraulic Fracturing",
+      date: "HM",
+      caption:
+        "Dynamic elastic-wave radiation and nodal velocity field emitted by a propagating hydraulic fracture."
+    },
+    {
       src: "assets/sim-fsi-dkt-sedimentation.gif",
       category: "Fluid–Structure Interaction",
       isDiagram: true,
