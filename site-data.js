@@ -49,11 +49,13 @@ window.SITE_DATA = {
   },
 
   hero: {
-    eyebrow: "THE UNIVERSITY OF OSAKA · COMPUTATIONAL ROCK MECHANICS",
+    eyebrow: "THE UNIVERSITY OF OSAKA",
     image: "assets/home-hero.jpg?v=energy",
+    titleTop: "Computational Rock Mechanics",
+    titleAccent: "& Subsurface Energy",
     title: "Computational Rock Mechanics & Subsurface Energy",
     subtitle:
-      "Continuum–discontinuum multiphysics modeling of brittle fracture, geothermal reservoirs, and fluid–structure interaction"
+      "Multiphysics FDEM modeling for geothermal reservoirs, brittle fracturing, and fluid–structure interaction."
   },
 
   about: [

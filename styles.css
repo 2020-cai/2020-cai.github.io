@@ -634,57 +634,81 @@ button {
 .hero-banner {
   position: relative;
   overflow: hidden;
-  background-color: var(--surface-banner);
+  background-color: #050f1c;
   background-size: cover;
-  background-position: center;
+  background-position: right center;
   border-radius: var(--radius-lg);
   min-height: 360px;
-  padding: 50px 54px;
+  padding: 40px 44px;
   margin: 0 0 36px;
   display: flex;
   align-items: center;
-  box-shadow: 0 16px 38px rgba(15, 35, 50, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 38px rgba(15, 35, 50, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 [data-theme="dark"] .hero-banner {
-  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(152, 212, 255, 0.18);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(120, 236, 214, 0.18);
 }
 
 .hero-content {
-  max-width: 58%;
+  max-width: 47%;
 }
 
 .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a9e5de;
-  margin: 0 0 12px;
+  color: #9bf6e2;
+  background: rgba(52, 245, 197, 0.09);
+  border: 1px solid rgba(52, 245, 197, 0.24);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 0 0 16px;
+  white-space: nowrap;
+}
+
+.hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34f5c5;
+  box-shadow: 0 0 8px rgba(52, 245, 197, 0.85);
 }
 
 .hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 2.85vw, 2.52rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.55rem, 2.25vw, 2.08rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   margin: 0 0 14px;
-  color: #ffffff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+  color: #f4fafc;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.hero-title-accent {
+  background: linear-gradient(95deg, #6ef7d4 0%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
 }
 
 .hero-subtitle {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.04rem, 1.35vw, 1.22rem);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-style: normal;
   font-weight: 400;
-  color: #e8f5f3;
-  line-height: 1.55;
-  max-width: 46ch;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.22);
+  color: rgba(212, 232, 242, 0.86);
+  line-height: 1.62;
+  max-width: 38ch;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* Section Typography */

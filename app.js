@@ -180,14 +180,18 @@
   /* Page Renderers */
   function renderHome() {
     const heroBg = data.hero.image
-      ? ` style="background-image: linear-gradient(95deg, rgba(5, 16, 28, 0.78) 0%, rgba(7, 22, 36, 0.5) 42%, rgba(7, 22, 36, 0.08) 68%, rgba(7, 22, 36, 0.02) 100%), url('${escapeHtml(data.hero.image)}');"`
+      ? ` style="background-image: linear-gradient(92deg, rgba(4, 13, 24, 0.92) 0%, rgba(5, 16, 29, 0.78) 38%, rgba(6, 18, 32, 0.22) 56%, rgba(6, 18, 32, 0.02) 76%), url('${escapeHtml(data.hero.image)}');"`
       : "";
+    const heroTitleHtml =
+      data.hero.titleTop && data.hero.titleAccent
+        ? `${escapeHtml(data.hero.titleTop)}<br/><span class="hero-title-accent">${escapeHtml(data.hero.titleAccent)}</span>`
+        : escapeHtml(data.hero.title);
     return `
       <section class="page-section home-section">
         <div class="hero-banner"${heroBg}>
           <div class="hero-content">
-            ${data.hero.eyebrow ? `<p class="hero-eyebrow">${escapeHtml(data.hero.eyebrow)}</p>` : ""}
-            <h1 class="hero-title">${escapeHtml(data.hero.title)}</h1>
+            ${data.hero.eyebrow ? `<div class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span>${escapeHtml(data.hero.eyebrow)}</div>` : ""}
+            <h1 class="hero-title">${heroTitleHtml}</h1>
             <p class="hero-subtitle">${escapeHtml(data.hero.subtitle)}</p>
           </div>
         </div>
