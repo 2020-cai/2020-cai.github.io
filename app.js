@@ -182,7 +182,7 @@
 
   function renderHome() {
     const heroBg = data.hero.image
-      ? ` style="background-image: linear-gradient(92deg, rgba(4, 13, 24, 0.92) 0%, rgba(5, 16, 29, 0.78) 38%, rgba(6, 18, 32, 0.22) 56%, rgba(6, 18, 32, 0.02) 76%), url('${escapeHtml(data.hero.image)}');"`
+      ? ` style="background-image: linear-gradient(92deg, rgba(6, 15, 25, 0.84) 0%, rgba(7, 18, 30, 0.62) 40%, rgba(8, 20, 32, 0.16) 62%, rgba(8, 20, 32, 0.02) 82%), url('${escapeHtml(data.hero.image)}');"`
       : "";
     const heroTitleHtml =
       data.hero.titleTop && data.hero.titleAccent
@@ -675,7 +675,7 @@
     updateLightbox();
   }
 
-  /* Interactive 60fps THM & Hydraulic Fracture Propagation Overlay on Hero Banner */
+  /* Subtle Documentary Cinemagraph on Hero Photo (Natural Geothermal Steam + Soft Aurora Breath) */
   function initHeroSimulation() {
     const canvas = document.getElementById("hero-sim-canvas");
     if (!canvas || !canvas.getContext || !data.hero.image) return null;
@@ -691,53 +691,59 @@
       imgReady = true;
     };
 
-    // Pixel-calibrated normalized (u, v) paths on home-hero.jpg (1344x756)
-    const INJ_WELL = [
-      [0.546, 0.365], [0.546, 0.48], [0.547, 0.60], [0.556, 0.69],
-      [0.580, 0.765], [0.635, 0.812], [0.715, 0.855], [0.800, 0.896]
-    ];
-    const PROD_WELL = [
-      [0.835, 0.815], [0.745, 0.775], [0.662, 0.732], [0.620, 0.680],
-      [0.600, 0.605], [0.596, 0.50], [0.596, 0.358]
+    // Real cooling-tower steam emitters calibrated on geothermal_iceland_hero_v2 (1344x756)
+    const EMITTERS = [
+      { u: 0.548, v: 0.535, spread: 0.022, rise: 0.19, wind: 0.055, count: 16 },
+      { u: 0.585, v: 0.525, spread: 0.02, rise: 0.17, wind: 0.052, count: 14 },
+      { u: 0.822, v: 0.532, spread: 0.024, rise: 0.18, wind: 0.048, count: 16 },
+      { u: 0.865, v: 0.538, spread: 0.02, rise: 0.16, wind: 0.045, count: 12 }
     ];
 
-    const FRACTURES = [
-      // Cold hydraulic fracture branches (cyan -> emerald)
-      { kind: "cold", delay: 0.04, pts: [[0.688, 0.745], [0.695, 0.695], [0.703, 0.640], [0.698, 0.578]] },
-      { kind: "cold", delay: 0.14, pts: [[0.790, 0.795], [0.806, 0.742], [0.830, 0.705], [0.865, 0.682]] },
-      { kind: "cold", delay: 0.08, pts: [[0.688, 0.745], [0.665, 0.768], [0.640, 0.810], [0.605, 0.868], [0.580, 0.905]] },
-      { kind: "cold", delay: 0.16, pts: [[0.692, 0.840], [0.678, 0.890], [0.672, 0.942], [0.652, 0.978]] },
-      { kind: "cold", delay: 0.00, pts: [[0.645, 0.815], [0.678, 0.822], [0.712, 0.792], [0.735, 0.768]] },
-      // Thermal / geothermal fracture branches (amber-gold shifting with THM cooling front)
-      { kind: "hot", delay: 0.10, pts: [[0.735, 0.768], [0.748, 0.705], [0.766, 0.640], [0.788, 0.562]] },
-      { kind: "hot", delay: 0.20, pts: [[0.752, 0.698], [0.792, 0.680], [0.828, 0.655], [0.855, 0.605]] },
-      { kind: "hot", delay: 0.18, pts: [[0.762, 0.876], [0.775, 0.925], [0.798, 0.962]] },
-      { kind: "hot", delay: 0.24, pts: [[0.785, 0.828], [0.825, 0.858], [0.862, 0.878], [0.892, 0.862]] },
-      { kind: "hot", delay: 0.12, pts: [[0.610, 0.665], [0.586, 0.705], [0.555, 0.742], [0.525, 0.775]] },
-      { kind: "hot", delay: 0.22, pts: [[0.728, 0.862], [0.712, 0.915], [0.702, 0.960]] }
+    // Pre-seed soft steam wisps so motion looks natural immediately on frame 1
+    const puffs = [];
+    EMITTERS.forEach((em) => {
+      for (let i = 0; i < em.count; i++) {
+        puffs.push({
+          em,
+          phase: i / em.count + Math.random() * 0.05,
+          speed: 0.048 + Math.random() * 0.026,
+          offsetU: (Math.random() - 0.5) * em.spread,
+          wobbleAmp: 0.008 + Math.random() * 0.012,
+          wobbleFreq: 1.4 + Math.random() * 1.2,
+          wobbleSeed: Math.random() * Math.PI * 2,
+          baseR: 0.022 + Math.random() * 0.018,
+          maxAlpha: 0.075 + Math.random() * 0.055
+        });
+      }
+    });
+
+    // Subtle hairline thermal flow trace along the foreground geothermal steam pipeline
+    const PIPE_PATH = [
+      [0.578, 0.678], [0.608, 0.665], [0.642, 0.688],
+      [0.725, 0.735], [0.855, 0.818], [0.995, 0.905]
     ];
 
-    function samplePolyline(pts, t) {
+    function samplePipe(t) {
       const clamped = Math.max(0, Math.min(1, t));
       const segs = [];
       let total = 0;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+      for (let i = 0; i < PIPE_PATH.length - 1; i++) {
+        const d = Math.hypot(PIPE_PATH[i + 1][0] - PIPE_PATH[i][0], PIPE_PATH[i + 1][1] - PIPE_PATH[i][1]);
         segs.push(d);
         total += d;
       }
-      let target = clamped * total;
+      let rem = clamped * total;
       for (let i = 0; i < segs.length; i++) {
-        if (target <= segs[i] || i === segs.length - 1) {
-          const frac = segs[i] > 0 ? target / segs[i] : 0;
+        if (rem <= segs[i] || i === segs.length - 1) {
+          const f = segs[i] > 0 ? rem / segs[i] : 0;
           return [
-            pts[i][0] + (pts[i + 1][0] - pts[i][0]) * frac,
-            pts[i][1] + (pts[i + 1][1] - pts[i][1]) * frac
+            PIPE_PATH[i][0] + (PIPE_PATH[i + 1][0] - PIPE_PATH[i][0]) * f,
+            PIPE_PATH[i][1] + (PIPE_PATH[i + 1][1] - PIPE_PATH[i][1]) * f
           ];
         }
-        target -= segs[i];
+        rem -= segs[i];
       }
-      return pts[pts.length - 1];
+      return PIPE_PATH[PIPE_PATH.length - 1];
     }
 
     let cw = 0;
@@ -745,8 +751,6 @@
     let dpr = 1;
     let rafId = null;
     let startTime = performance.now();
-    const aeRings = [];
-    let lastRingSpawn = 0;
 
     function resize() {
       const parent = canvas.parentElement;
@@ -774,45 +778,10 @@
       } else {
         drawH = ch;
         drawW = ch * imgAspect;
-        ox = cw - drawW; // matches background-position: right center
+        ox = cw - drawW;
         oy = 0;
       }
       return { drawW, drawH, ox, oy };
-    }
-
-    function drawPartialPolyline(pts, frac, toXY) {
-      if (frac <= 0.001) return null;
-      const segs = [];
-      let total = 0;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
-        segs.push(d);
-        total += d;
-      }
-      let rem = Math.min(1, frac) * total;
-      ctx.beginPath();
-      const [sx, sy] = toXY(pts[0][0], pts[0][1]);
-      ctx.moveTo(sx, sy);
-      let tip = [sx, sy];
-      for (let i = 0; i < segs.length; i++) {
-        if (rem >= segs[i]) {
-          const [nx, ny] = toXY(pts[i + 1][0], pts[i + 1][1]);
-          ctx.lineTo(nx, ny);
-          tip = [nx, ny];
-          rem -= segs[i];
-        } else {
-          const f = segs[i] > 0 ? rem / segs[i] : 0;
-          const [tx, ty] = toXY(
-            pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f,
-            pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f
-          );
-          ctx.lineTo(tx, ty);
-          tip = [tx, ty];
-          break;
-        }
-      }
-      ctx.stroke();
-      return tip;
     }
 
     function render(now) {
@@ -820,173 +789,70 @@
       if (document.hidden || !imgReady || cw < 2 || ch < 2) return;
 
       const elapsed = (now - startTime) / 1000;
-      const cycleSec = 10.5;
-      const cycle = (elapsed % cycleSec) / cycleSec; // 0..1 continuous THM fracturing cycle
-      const thermalWave = 0.5 - 0.5 * Math.cos(elapsed * 0.55); // smooth 0..1 cold-to-hot thermal exchange
-
       const { drawW, drawH, ox, oy } = getTransform();
       const toXY = (u, v) => [ox + u * drawW, oy + v * drawH];
 
       ctx.clearRect(0, 0, cw, ch);
       ctx.drawImage(img, ox, oy, drawW, drawH);
 
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      // 1. Natural drifting white geothermal vapor plumes rising from the cooling towers
+      for (let i = 0; i < puffs.length; i++) {
+        const p = puffs[i];
+        const life = (p.phase + elapsed * p.speed) % 1; // 0 -> 1 smooth rise
+        const fade = Math.sin(life * Math.PI);
+        const alpha = p.maxAlpha * fade * (1 - life * 0.35);
 
-      // 1. Dynamic THM Thermal Drawdown & Geothermal Heat Exchange Field
-      const [cx, cy] = toXY(0.675, 0.805);
-      const coldR = drawW * (0.095 + 0.055 * thermalWave);
-      const coldGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coldR);
-      coldGrad.addColorStop(0, `rgba(48, 224, 245, ${(0.18 + 0.14 * thermalWave).toFixed(3)})`);
-      coldGrad.addColorStop(0.55, `rgba(34, 211, 185, ${(0.09 + 0.06 * thermalWave).toFixed(3)})`);
-      coldGrad.addColorStop(1, "rgba(34, 211, 238, 0)");
-      ctx.fillStyle = coldGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, coldR, 0, Math.PI * 2);
-      ctx.fill();
+        const u =
+          p.em.u +
+          p.offsetU +
+          life * p.em.wind +
+          Math.sin(life * p.wobbleFreq * Math.PI * 2 + p.wobbleSeed) * p.wobbleAmp;
+        const v = p.em.v - life * p.em.rise;
+        const [px, py] = toXY(u, v);
+        const rad = drawW * p.baseR * (0.65 + life * 1.75);
 
-      const [hx, hy] = toXY(0.768, 0.795);
-      const hotIntensity = 1 - thermalWave * 0.45;
-      const hotR = drawW * (0.115 + 0.025 * Math.sin(elapsed * 0.9));
-      const hotGrad = ctx.createRadialGradient(hx, hy, 0, hx, hy, hotR);
-      hotGrad.addColorStop(0, `rgba(255, 166, 48, ${(0.22 * hotIntensity).toFixed(3)})`);
-      hotGrad.addColorStop(0.55, `rgba(245, 118, 24, ${(0.11 * hotIntensity).toFixed(3)})`);
-      hotGrad.addColorStop(1, "rgba(245, 118, 24, 0)");
-      ctx.fillStyle = hotGrad;
-      ctx.beginPath();
-      ctx.arc(hx, hy, hotR, 0, Math.PI * 2);
-      ctx.fill();
+        const grad = ctx.createRadialGradient(px, py, 0, px, py, rad);
+        grad.addColorStop(0, `rgba(218, 230, 240, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(196, 212, 226, ${(alpha * 0.45).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(196, 212, 226, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-      // 2. Subtle Breathing Aurora Shimmer over Surface Plant
-      const [ax, ay] = toXY(0.79, 0.09);
-      const aPulse = 0.5 + 0.5 * Math.sin(elapsed * 0.8);
-      const aGrad = ctx.createRadialGradient(ax, ay, 0, ax, ay, drawW * 0.17);
-      aGrad.addColorStop(0, `rgba(52, 245, 197, ${(0.1 + 0.08 * aPulse).toFixed(3)})`);
-      aGrad.addColorStop(0.55, `rgba(168, 85, 247, ${(0.05 + 0.04 * (1 - aPulse)).toFixed(3)})`);
-      aGrad.addColorStop(1, "rgba(52, 245, 197, 0)");
+      // 2. Whisper-subtle breathing of the pale natural northern-lights mist in the upper right sky
+      const auroraBreath = 0.5 + 0.5 * Math.sin(elapsed * 0.45);
+      const [ax, ay] = toXY(0.82, 0.27);
+      const aGrad = ctx.createRadialGradient(ax, ay, 0, ax, ay, drawW * 0.22);
+      aGrad.addColorStop(0, `rgba(148, 224, 198, ${(0.045 + 0.045 * auroraBreath).toFixed(3)})`);
+      aGrad.addColorStop(0.6, `rgba(120, 192, 214, ${(0.02 + 0.02 * auroraBreath).toFixed(3)})`);
+      aGrad.addColorStop(1, "rgba(120, 192, 214, 0)");
       ctx.fillStyle = aGrad;
       ctx.beginPath();
-      ctx.arc(ax, ay, drawW * 0.17, 0, Math.PI * 2);
+      ctx.arc(ax, ay, drawW * 0.22, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3. Hydraulic & Thermal Fracture Propagation + Bright Crack Tips
-      // Growth phase: 0.0 -> 0.58; Hold/flow phase: 0.58 -> 0.86; Soft fade reset: 0.86 -> 1.0
-      const cycleFade = cycle > 0.86 ? Math.max(0, 1 - (cycle - 0.86) / 0.14) : 1;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
+      // 3. Restrained infrared-style thermal flow pulse gliding softly along the surface pipeline
+      const pulseT = (elapsed * 0.14) % 1;
+      const [fx, fy] = toXY(...samplePipe(pulseT));
+      const pipeFade = Math.sin(pulseT * Math.PI);
+      const fGrad = ctx.createRadialGradient(fx, fy, 0, fx, fy, drawW * 0.035);
+      fGrad.addColorStop(0, `rgba(120, 232, 218, ${(0.18 * pipeFade).toFixed(3)})`);
+      fGrad.addColorStop(0.5, `rgba(120, 215, 224, ${(0.07 * pipeFade).toFixed(3)})`);
+      fGrad.addColorStop(1, "rgba(120, 215, 224, 0)");
+      ctx.fillStyle = fGrad;
+      ctx.beginPath();
+      ctx.arc(fx, fy, drawW * 0.035, 0, Math.PI * 2);
+      ctx.fill();
 
-      for (let i = 0; i < FRACTURES.length; i++) {
-        const f = FRACTURES[i];
-        const localT = (cycle - f.delay) / 0.52;
-        if (localT <= 0) continue;
-        const frac = Math.min(1, localT);
-        const isGrowing = localT > 0.04 && localT < 0.98;
-
-        // Smooth THM color shift: cold fractures stay vibrant cyan-emerald; hot fractures shift amber -> warm cyan-gold as cooling sweeps
-        const isCold = f.kind === "cold";
-        const glowColor = isCold
-          ? `rgba(56, 232, 255, ${(0.52 * cycleFade).toFixed(3)})`
-          : `rgba(${Math.round(255 - 80 * thermalWave)}, ${Math.round(168 + 52 * thermalWave)}, ${Math.round(52 + 125 * thermalWave)}, ${(0.5 * cycleFade).toFixed(3)})`;
-        const coreColor = isCold
-          ? `rgba(210, 252, 255, ${(0.78 * cycleFade).toFixed(3)})`
-          : `rgba(255, 236, 185, ${(0.72 * cycleFade).toFixed(3)})`;
-
-        ctx.lineWidth = Math.max(3.5, drawW * 0.0042);
-        ctx.strokeStyle = glowColor;
-        drawPartialPolyline(f.pts, frac, toXY);
-
-        ctx.lineWidth = Math.max(1.3, drawW * 0.0015);
-        ctx.strokeStyle = coreColor;
-        const tip = drawPartialPolyline(f.pts, frac, toXY);
-
-        // Bright moving crack-tip stress hotspot while propagating
-        if (tip && isGrowing) {
-          const tipR = Math.max(7, drawW * 0.011);
-          const tipGrad = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], tipR);
-          tipGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-          tipGrad.addColorStop(0.4, isCold ? "rgba(52, 245, 220, 0.65)" : "rgba(255, 190, 64, 0.65)");
-          tipGrad.addColorStop(1, "rgba(52, 245, 220, 0)");
-          ctx.fillStyle = tipGrad;
-          ctx.beginPath();
-          ctx.arc(tip[0], tip[1], tipR, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Occasional subtle micro-seismic Acoustic Emission (AE) pulse ring at propagating tip
-          if (now - lastRingSpawn > 520 && Math.random() < 0.08) {
-            aeRings.push({
-              x: tip[0],
-              y: tip[1],
-              r: 2,
-              maxR: Math.max(16, drawW * 0.022),
-              isCold,
-              life: 0
-            });
-            lastRingSpawn = now;
-          }
-        }
-      }
-
-      // Draw & update micro-seismic AE rings
-      for (let i = aeRings.length - 1; i >= 0; i--) {
-        const ring = aeRings[i];
-        ring.life += 0.032;
-        ring.r = 2 + (ring.maxR - 2) * ring.life;
-        const a = Math.max(0, (1 - ring.life) * 0.58);
-        ctx.lineWidth = 1.1;
-        ctx.strokeStyle = ring.isCold
-          ? `rgba(110, 245, 255, ${a.toFixed(3)})`
-          : `rgba(255, 200, 96, ${a.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
-        ctx.stroke();
-        if (ring.life >= 1) aeRings.splice(i, 1);
-      }
-
-      // 4. Cold Fluid Particles Descending Injection Well (Left Borehole)
-      const injCount = 12;
-      for (let i = 0; i < injCount; i++) {
-        const t = ((elapsed * 0.22) + i / injCount) % 1;
-        const [u, v] = samplePolyline(INJ_WELL, t);
-        const [px, py] = toXY(u, v);
-        const edgeFade = Math.sin(t * Math.PI);
-        const pr = Math.max(3.2, drawW * 0.0045);
-        const pGrad = ctx.createRadialGradient(px, py, 0, px, py, pr * 2.2);
-        pGrad.addColorStop(0, `rgba(215, 253, 255, ${(0.92 * edgeFade).toFixed(3)})`);
-        pGrad.addColorStop(0.45, `rgba(56, 224, 255, ${(0.55 * edgeFade).toFixed(3)})`);
-        pGrad.addColorStop(1, "rgba(56, 224, 255, 0)");
-        ctx.fillStyle = pGrad;
-        ctx.beginPath();
-        ctx.arc(px, py, pr * 2.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 5. Heated Geothermal Fluid / Steam Rising Production Well (Right Borehole)
-      const prodCount = 11;
-      for (let i = 0; i < prodCount; i++) {
-        const t = ((elapsed * 0.2) + i / prodCount) % 1;
-        const [u, v] = samplePolyline(PROD_WELL, t);
-        const [px, py] = toXY(u, v);
-        const edgeFade = Math.sin(t * Math.PI);
-        const pr = Math.max(3.2, drawW * 0.0045);
-        const pGrad = ctx.createRadialGradient(px, py, 0, px, py, pr * 2.3);
-        pGrad.addColorStop(0, `rgba(255, 244, 200, ${(0.92 * edgeFade).toFixed(3)})`);
-        pGrad.addColorStop(0.45, `rgba(255, 162, 48, ${(0.58 * edgeFade).toFixed(3)})`);
-        pGrad.addColorStop(1, "rgba(255, 140, 32, 0)");
-        ctx.fillStyle = pGrad;
-        ctx.beginPath();
-        ctx.arc(px, py, pr * 2.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.restore();
-
-      // 6. Clean left-side dark scrim so overlaid headline text always reads effortlessly
+      // 4. Clean left-side twilight shadow scrim so left typography reads with effortless contrast
       const scrim = ctx.createLinearGradient(0, 0, cw, 0);
-      scrim.addColorStop(0, "rgba(4, 13, 24, 0.92)");
-      scrim.addColorStop(0.38, "rgba(5, 16, 29, 0.78)");
-      scrim.addColorStop(0.56, "rgba(6, 18, 32, 0.2)");
-      scrim.addColorStop(0.76, "rgba(6, 18, 32, 0.02)");
-      scrim.addColorStop(1, "rgba(6, 18, 32, 0)");
+      scrim.addColorStop(0, "rgba(6, 15, 25, 0.84)");
+      scrim.addColorStop(0.4, "rgba(7, 18, 30, 0.62)");
+      scrim.addColorStop(0.62, "rgba(8, 20, 32, 0.16)");
+      scrim.addColorStop(0.82, "rgba(8, 20, 32, 0.02)");
+      scrim.addColorStop(1, "rgba(8, 20, 32, 0)");
       ctx.fillStyle = scrim;
       ctx.fillRect(0, 0, cw, ch);
     }
