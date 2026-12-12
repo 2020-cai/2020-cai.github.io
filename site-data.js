@@ -10,9 +10,9 @@ window.SITE_DATA = {
     name: "Weibing Cai",
     siteTitle: "Weibing Cai — The University of Osaka | Computational Rock Mechanics",
     metaDescription:
-      "Academic homepage of Dr. Weibing Cai, Specially Appointed Associate Professor (Lecturer) in Rock Mechanics at The University of Osaka. Research in FDEM rock fracturing, THMC multiphysics coupling, FDEM-LBM-IBM fluid-structure interaction, and MPI+GPU high-performance computing.",
+      "Academic homepage of Dr. Weibing Cai, Specially Appointed Associate Professor (Lecturer) at The University of Osaka. Research in FDEM rock fracturing, THMC multiphysics coupling, FDEM-LBM-IBM fluid-structure interaction, and MPI+GPU high-performance computing.",
     role: "Specially Appointed Associate Professor (Lecturer)",
-    affiliation: "Rock Mechanics, The University of Osaka",
+    affiliation: "The University of Osaka",
     institutionShort: "The University of Osaka",
     location: "Osaka, Japan",
     avatar: "assets/avatar.jpg",
@@ -49,15 +49,16 @@ window.SITE_DATA = {
   },
 
   hero: {
+    eyebrow: "THE UNIVERSITY OF OSAKA · COMPUTATIONAL ROCK MECHANICS",
     image: "assets/home-hero.jpg",
-    title: "Computational Rock Mechanics & Deep Energy",
+    title: "Computational Rock Mechanics & Subsurface Energy",
     subtitle:
-      "Multiphysics continuum–discontinuum modeling for subsurface energy exploitation and rock fracturing"
+      "Continuum–discontinuum multiphysics modeling of brittle fracture, geothermal reservoirs, and fluid–structure interaction"
   },
 
   about: [
-    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> at <a href=\"https://www.osaka-u.ac.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">The University of Osaka</a>. Prior to this appointment, I conducted postdoctoral research at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University (NTU)</a> and <a href=\"https://www.jhu.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Johns Hopkins University</a> / <a href=\"https://www.morgan.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Morgan State University</a>, after receiving my Ph.D. from the <a href=\"https://www.sustech.edu.cn/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Southern University of Science and Technology (SUSTech)</a> in 2024.",
-    "My research advances computational rock mechanics across <strong>finite–discrete element method (FDEM)</strong> formulations, coupled <strong>thermo–hydro–mechanical–chemical (THMC)</strong> modeling for deep subsurface energy, moment-tensor acoustic emission analysis, <strong>FDEM–LBM–IBM</strong> fluid–structure interaction, and heterogeneous <strong>MPI + GPU</strong> high-performance computing."
+    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> at <a href=\"https://www.osaka-u.ac.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">The University of Osaka</a>. Previously, I held postdoctoral appointments at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University (NTU)</a> and <a href=\"https://www.jhu.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Johns Hopkins University</a> / <a href=\"https://www.morgan.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Morgan State University</a>, after receiving my Ph.D. from the <a href=\"https://www.sustech.edu.cn/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Southern University of Science and Technology (SUSTech)</a> in 2024.",
+    "My research develops physics-based numerical frameworks for fracturing geomaterials and coupled multiphysics systems, spanning <strong>finite–discrete element method (FDEM)</strong> formulations, <strong>thermo–hydro–mechanical–chemical (THMC)</strong> modeling for deep subsurface energy, moment-tensor acoustic emission analysis, <strong>FDEM–LBM–IBM</strong> fluid–structure interaction, and heterogeneous <strong>MPI + GPU</strong> high-performance computing."
   ],
 
   researchVision:
@@ -71,7 +72,7 @@ window.SITE_DATA = {
       shortDesc:
         "Node-binding Extrinsic Cohesive Zone Models (ECZM), energy-conserving contact, and 2D/3D unified distance potential field algorithms.",
       detailDesc:
-        "We formulate node-binding extrinsic cohesive zone models (ECZM) that eliminate artificial compliance and time-discontinuity issues in FDEM, paired with 2D energy-conserving contact models and 2D/3D unified distance potential field algorithms for robust, physically consistent multibody rock fracturing.",
+        "Development of node-binding extrinsic cohesive zone models (ECZM) that eliminate artificial compliance and time discontinuities in FDEM, coupled with energy-conserving 2D contact formulations and 2D/3D unified distance potential field algorithms for physically consistent multibody fracturing.",
       methods: ["FDEM", "Extrinsic CZM", "Node Binding Scheme", "2D/3D Contact Mechanics"],
       representativePubIds: ["pub-2026-2", "pub-2026-4", "pub-2025-2", "pub-2025-5", "pub-2024-2", "pub-2023-1"]
     },
@@ -82,7 +83,7 @@ window.SITE_DATA = {
       shortDesc:
         "Fully coupled thermo–hydro–mechanical–chemical modeling of pore–fracture seepage, thermal cracking, and fault activation in EGS.",
       detailDesc:
-        "We integrate continuous–discontinuous pore–fracture seepage and thermal-cracking heat transport into node-binding FDEM to simulate cold-fluid injection, thermal fracturing, and fault reactivation in deep geothermal reservoirs and unconventional shale formations.",
+        "Integration of continuous–discontinuous pore–fracture seepage and thermal-cracking heat transport within node-binding FDEM to resolve cold-fluid injection, thermal fracturing, and fault reactivation in deep geothermal and unconventional shale reservoirs.",
       figure: "assets/egs-thm-coupling.png?v=hd",
       figureCaption:
         "Coupled thermo–hydro–mechanical (THM) and fracturing interactions in an enhanced geothermal system (EGS) reservoir, linking solid deformation/contact, hydraulic and thermal fracturing, pore–fracture seepage, and heat transfer.",
@@ -96,7 +97,7 @@ window.SITE_DATA = {
       shortDesc:
         "Moment-tensor-based AE modeling in brittle rocks and experimental–numerical analysis of 2D/3D flaw propagation and coalescence.",
       detailDesc:
-        "By embedding seismic moment-tensor calculations into FDEM and combining laboratory testing with discrete modeling, we quantify micro-fracture focal mechanisms, acoustic emission energy release, and 3D crack coalescence under hydraulic pressure, shear, and dynamic impact.",
+        "Seismic moment-tensor formulations embedded in FDEM, paired with laboratory testing, to quantify micro-fracture focal mechanisms, acoustic emission energy release, and 3D crack coalescence under coupled hydraulic, shear, and dynamic loading.",
       methods: ["Moment Tensor AE", "3D Flaw Coalescence", "Hydro–Shear Loading", "Micro-Fracturing"],
       representativePubIds: ["pub-2023-2", "pub-2022-1", "pub-2022-2", "pub-2021-1", "pub-2020-2"]
     },
@@ -107,7 +108,7 @@ window.SITE_DATA = {
       shortDesc:
         "Coupled FDEM–LBM–IBM frameworks for fracturing fluid–solid systems, wind farm LES/aeroelasticity, and endolaryngeal biomechanics.",
       detailDesc:
-        "We develop high-resolution coupled FDEM–LBM–IBM frameworks to resolve moving fluid–solid boundaries involving active solid fracturing, alongside LES wind-farm aerodynamics, synthetic actuator disk turbine analysis, and biomechanical FSI modeling of vocal fold vibration and mobilization.",
+        "Tightly coupled FDEM–LBM–IBM frameworks resolving moving fluid–solid interfaces with active solid fracturing, alongside LES wind-farm aerodynamics, synthetic actuator disk turbine modeling, and biomechanical FSI of vocal fold dynamics.",
       figure: "assets/fdem-lbm-ibm-framework.png?v=hd",
       figureCaption:
         "Coupled FDEM–LBM–IBM computational framework for fluid–structure interaction involving active solid fracturing, integrating D2Q9 lattice Boltzmann flow, immersed boundary coupling, cohesive fracture mechanics, and potential-based contact.",
@@ -121,7 +122,7 @@ window.SITE_DATA = {
       shortDesc:
         "GPGPU-accelerated and MPI-distributed solvers scaling multiphysics FDEM and THM fracturing simulations to engineering domains.",
       detailDesc:
-        "To overcome the computational cost of 3D multiphysics continuum–discontinuum modeling, we architect heterogeneous MPI + GPU parallelization schemes that accelerate contact detection, matrix/fracture solvers, and thermal-hydraulic fracturing simulations for enhanced geothermal systems.",
+        "Heterogeneous MPI + GPU parallelization architectures accelerating contact detection, coupled matrix–fracture solvers, and large-scale 3D thermo–hydro–mechanical fracturing simulations for enhanced geothermal systems.",
       methods: ["GPGPU / CUDA", "MPI Parallelization", "Heterogeneous HPC", "Scalable Solvers"],
       representativePubIds: ["pub-2025-3", "pub-2025-2"]
     }
@@ -141,38 +142,38 @@ window.SITE_DATA = {
   appointments: [
     {
       title: "Specially Appointed Associate Professor (Lecturer) — The University of Osaka, Japan",
-      year: "11/2026–Present"
+      year: "Nov 2026 – Present"
     },
     {
-      title: "Postdoctoral Research Fellow (Geotechnical Engineering, CEE) — Nanyang Technological University (NTU), Singapore",
-      year: "03/2026–11/2026"
+      title: "Postdoctoral Research Fellow (CEE) — Nanyang Technological University (NTU), Singapore",
+      year: "Mar – Nov 2026"
     },
     {
-      title: "Postdoctoral Research Fellow / Visiting Scholar (Solid Mechanics & Biomechanics) — Johns Hopkins University / Morgan State University, USA",
-      year: "07/2024–09/2025"
+      title: "Postdoctoral Research Fellow & Visiting Scholar — Johns Hopkins University / Morgan State University, USA",
+      year: "Jul 2024 – Sep 2025"
     }
   ],
 
   education: [
     {
-      title: "Ph.D. in Rock Mechanics & Computational Mechanics — Southern University of Science and Technology (SUSTech), China",
-      year: "09/2020–06/2024"
+      title: "Ph.D. in Rock Mechanics & Computational Mechanics — Southern University of Science and Technology (SUSTech)",
+      year: "2020 – 2024"
     },
     {
-      title: "M.Eng. in Geotechnical Engineering (School of Qilu Transportation) — Shandong University, China",
-      year: "09/2017–06/2020"
+      title: "M.Eng. in Geotechnical Engineering — Shandong University",
+      year: "2017 – 2020"
     },
     {
-      title: "B.Eng. in Civil Engineering — Wuhan University of Science and Technology, China",
-      year: "09/2013–06/2017"
+      title: "B.Eng. in Civil Engineering — Wuhan University of Science and Technology",
+      year: "2013 – 2017"
     }
   ],
 
   service: [
-    { title: "Young Editorial Board Member — GeoStorage", year: "Current" },
-    { title: "Session Chair & Organizer — ASME IMECE 2024", year: "2024" },
+    { title: "Young Editorial Board Member, GeoStorage", year: "Present" },
+    { title: "Session Chair & Organizer, ASME IMECE 2024", year: "2024" },
     {
-      title: "Independent Peer Reviewer for 20+ International Journals (IJRMMS, RMRE, TUST, COGE, JRMGE, JOH, EFM, etc.)",
+      title: "Peer Reviewer for 20+ International Journals (IJRMMS, RMRE, TUST, COGE, JRMGE, EFM, etc.)",
       year: "Ongoing"
     }
   ],
@@ -207,11 +208,11 @@ window.SITE_DATA = {
   honors: [],
 
   researchPageIntro: {
-    lead: "My research integrates computational rock mechanics, multiphysics THMC coupling, FDEM–LBM–IBM fluid–structure interaction, and MPI+GPU high-performance computing to tackle challenging fracture and energy engineering problems.",
+    lead: "Our research combines continuum–discontinuum fracture mechanics, coupled THMC multiphysics, FDEM–LBM–IBM fluid–structure interaction, and MPI+GPU computing to model complex geomechanical and energy systems.",
     featuredImage: "assets/thm-model.png?v=hd",
     isDiagram: true,
     featuredCaption:
-      "Fully coupled Thermo–Hydro–Mechanical (THM) FDEM framework developed during Ph.D. research, integrating cohesive fracturing, unified potential-based contact, matrix pore seepage and solid heat conduction, and fracture seepage with fluid heat conduction and convection."
+      "Fully coupled thermo–hydro–mechanical (THM) FDEM framework integrating extrinsic cohesive fracturing, unified potential-based contact, matrix pore seepage and heat conduction, and discrete fracture flow with convective heat transfer."
   },
 
   publications: [

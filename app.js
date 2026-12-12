@@ -124,10 +124,11 @@
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", data.profile.metaDescription);
 
-    document.getElementById("brand-link").textContent = data.profile.name;
+    const brandText = document.getElementById("brand-text");
+    if (brandText) brandText.textContent = data.profile.name;
     document.getElementById(
       "footer-copy"
-    ).textContent = `© ${new Date().getFullYear()} ${data.profile.name}. Hosted on GitHub Pages.`;
+    ).textContent = `© ${new Date().getFullYear()} ${data.profile.name} · ${data.profile.institutionShort}`;
 
     const navHtml = PAGES.map(
       (p) =>
@@ -143,13 +144,14 @@
       </div>
       <div class="profile-info">
         <div class="profile-name">${escapeHtml(p.name)}</div>
+        <p class="profile-role">${escapeHtml(p.role)}</p>
         <ul class="profile-focus-list">
           ${p.focusTags.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
         </ul>
         <ul class="profile-meta-list">
-          <li class="profile-meta-item">${ICONS.location}<span>${escapeHtml(p.location)}</span></li>
-          <li class="profile-meta-item">${ICONS.institution}<span>${escapeHtml(p.institutionShort)}</span></li>
-          <li class="profile-meta-item">
+          <li class="profile-meta-item icon-location">${ICONS.location}<span>${escapeHtml(p.location)}</span></li>
+          <li class="profile-meta-item icon-institution">${ICONS.institution}<span>${escapeHtml(p.institutionShort)}</span></li>
+          <li class="profile-meta-item icon-email">
             ${ICONS.email}
             <button type="button" class="copy-email-btn" id="copy-email-btn" title="${escapeHtml(p.email)} (click to copy)">
               <span>Email</span>
@@ -158,7 +160,7 @@
           ${p.links
             .map(
               (l) => `
-            <li class="profile-meta-item">
+            <li class="profile-meta-item icon-${escapeHtml(l.icon)}">
               ${ICONS[l.icon] || ICONS.researchgate}
               <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>
             </li>`
@@ -176,12 +178,13 @@
   /* Page Renderers */
   function renderHome() {
     const heroBg = data.hero.image
-      ? ` style="background-image: linear-gradient(90deg, rgba(16, 57, 73, 0.78) 0%, rgba(16, 57, 73, 0.48) 52%, rgba(16, 57, 73, 0.14) 100%), url('${escapeHtml(data.hero.image)}');"`
+      ? ` style="background-image: linear-gradient(96deg, rgba(12, 36, 49, 0.84) 0%, rgba(16, 54, 70, 0.56) 52%, rgba(16, 54, 70, 0.14) 100%), url('${escapeHtml(data.hero.image)}');"`
       : "";
     return `
       <section class="page-section home-section">
         <div class="hero-banner"${heroBg}>
           <div class="hero-content">
+            ${data.hero.eyebrow ? `<p class="hero-eyebrow">${escapeHtml(data.hero.eyebrow)}</p>` : ""}
             <h1 class="hero-title">${escapeHtml(data.hero.title)}</h1>
             <p class="hero-subtitle">${escapeHtml(data.hero.subtitle)}</p>
           </div>
@@ -204,11 +207,11 @@
           data.appointments && data.appointments.length
             ? `<div class="content-block">
                 <h2 class="section-heading">Academic Appointments</h2>
-                <ul class="home-bullets">
+                <ul class="cv-list">
                   ${data.appointments
                     .map(
                       (a) =>
-                        `<li><strong>${escapeHtml(a.year)}</strong> — ${escapeHtml(a.title)}</li>`
+                        `<li class="cv-row"><span class="cv-date">${escapeHtml(a.year)}</span><span class="cv-desc">${escapeHtml(a.title)}</span></li>`
                     )
                     .join("")}
                 </ul>
@@ -220,11 +223,11 @@
           data.education && data.education.length
             ? `<div class="content-block">
                 <h2 class="section-heading">Education</h2>
-                <ul class="home-bullets">
+                <ul class="cv-list">
                   ${data.education
                     .map(
                       (e) =>
-                        `<li><strong>${escapeHtml(e.year)}</strong> — ${escapeHtml(e.title)}</li>`
+                        `<li class="cv-row"><span class="cv-date">${escapeHtml(e.year)}</span><span class="cv-desc">${escapeHtml(e.title)}</span></li>`
                     )
                     .join("")}
                 </ul>
@@ -236,11 +239,11 @@
           data.service && data.service.length
             ? `<div class="content-block">
                 <h2 class="section-heading">Academic Service</h2>
-                <ul class="home-bullets">
+                <ul class="cv-list">
                   ${data.service
                     .map(
                       (s) =>
-                        `<li><strong>${escapeHtml(s.year)}</strong> — ${escapeHtml(s.title)}</li>`
+                        `<li class="cv-row"><span class="cv-date">${escapeHtml(s.year)}</span><span class="cv-desc">${escapeHtml(s.title)}</span></li>`
                     )
                     .join("")}
                 </ul>
@@ -249,7 +252,7 @@
         }
 
         <div class="home-quick-links">
-          <button type="button" class="quick-link-btn" data-nav="research">Research</button>
+          <button type="button" class="quick-link-btn" data-nav="research">Explore Research →</button>
           <button type="button" class="quick-link-btn" data-nav="publications">Publications</button>
           <button type="button" class="quick-link-btn" data-nav="news">News</button>
           <button type="button" class="quick-link-btn" data-nav="gallery">Gallery</button>
@@ -342,7 +345,7 @@
 
         ${
           scholarLink
-            ? `<p class="publications-intro">A complete list of my peer-reviewed publications is also available on <a href="${escapeHtml(scholarLink.url)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>`
+            ? `<p class="publications-intro">Peer-reviewed journal and conference publications. A complete citation record is also maintained on <a href="${escapeHtml(scholarLink.url)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>`
             : ""
         }
 
@@ -390,7 +393,7 @@
     return `
       <section class="page-section news-page">
         <h1 class="pub-page-title">News</h1>
-        <p class="news-intro">Selected research updates, publications, and academic activities. This page is continuously updated.</p>
+        <p class="news-intro">Selected milestones, publications, and academic service.</p>
 
         <div class="news-timeline">
           ${data.news
@@ -428,7 +431,7 @@
     return `
       <section class="page-section">
         <h1 class="pub-page-title">Gallery</h1>
-        <p class="page-lead">Multiphysics simulation animations across thermo–mechanical (TM), hydro–mechanical (HM), thermo–hydraulic (TH), and fluid–structure interaction (FSI) modeling. Click any animation to inspect in full view.</p>
+        <p class="page-lead">Multiphysics simulation animations across fluid–structure interaction (FSI), thermo–mechanical (TM), hydro–mechanical (HM), and thermo–hydraulic (TH) coupling. Select any simulation to view full size.</p>
 
         ${
           categories.length > 1
