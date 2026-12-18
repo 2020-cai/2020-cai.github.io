@@ -8,9 +8,9 @@
 window.SITE_DATA = {
   profile: {
     name: "Weibing Cai",
-    siteTitle: "Weibing Cai — The University of Osaka | Computational Rock Mechanics",
+    siteTitle: "Weibing Cai (Cai Weibing) | The University of Osaka",
     metaDescription:
-      "Academic homepage of Dr. Weibing Cai, Specially Appointed Associate Professor (Lecturer) at The University of Osaka. Research in FDEM rock fracturing, THMC multiphysics coupling, FDEM-LBM-IBM fluid-structure interaction, and MPI+GPU high-performance computing.",
+      "Weibing Cai (Cai Weibing) studies computational rock mechanics at The University of Osaka, with a focus on FDEM, hydraulic fracturing and geothermal energy.",
     role: "Specially Appointed Associate Professor (Lecturer)",
     affiliation: "The University of Osaka",
     institutionShort: "The University of Osaka",
@@ -59,7 +59,7 @@ window.SITE_DATA = {
   },
 
   about: [
-    "I am a <strong>Specially Appointed Associate Professor (Lecturer)</strong> at <a href=\"https://www.osaka-u.ac.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">The University of Osaka</a>. Previously, I held postdoctoral appointments at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University (NTU)</a> and <a href=\"https://www.jhu.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Johns Hopkins University</a> / <a href=\"https://www.morgan.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Morgan State University</a>, after receiving my Ph.D. from the <a href=\"https://www.sustech.edu.cn/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Southern University of Science and Technology (SUSTech)</a> in 2024.",
+    "I am Weibing Cai (Cai Weibing), a <strong>Specially Appointed Associate Professor (Lecturer)</strong> at <a href=\"https://www.osaka-u.ac.jp/en\" target=\"_blank\" rel=\"noopener noreferrer\">The University of Osaka</a>. Previously, I held postdoctoral appointments at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University (NTU)</a> and <a href=\"https://www.jhu.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Johns Hopkins University</a> / <a href=\"https://www.morgan.edu/\" target=\"_blank\" rel=\"noopener noreferrer\">Morgan State University</a>, after receiving my Ph.D. from the <a href=\"https://www.sustech.edu.cn/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Southern University of Science and Technology (SUSTech)</a> in 2024.",
     "My research develops physics-based numerical frameworks for fracturing geomaterials and coupled multiphysics systems, spanning <strong>finite–discrete element method (FDEM)</strong> formulations, <strong>thermo–hydro–mechanical–chemical (THMC)</strong> modeling for deep subsurface energy, moment-tensor acoustic emission analysis, <strong>FDEM–LBM–IBM</strong> fluid–structure interaction, and heterogeneous <strong>MPI + GPU</strong> high-performance computing."
   ],
 
