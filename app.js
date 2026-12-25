@@ -132,8 +132,31 @@
           data-tooltip="${escapeHtml(t.short)}"
           aria-label="${escapeHtml(t.label)}"
           title="${escapeHtml(t.label)}"
-        >${ICONS[t.icon]}</button>`
+        >${ICONS[t.icon]}<span class="theme-opt-label">${escapeHtml(t.label)}</span></button>`
     ).join("");
+
+    /* Mobile: a single toggle button opens the five themes as a dropdown */
+    let toggle = document.getElementById("theme-toggle");
+    if (!toggle) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.id = "theme-toggle";
+      toggle.className = "icon-btn theme-toggle";
+      toggle.setAttribute("aria-haspopup", "true");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "theme-switcher");
+      container.parentNode.insertBefore(toggle, container);
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setThemeMenu(!container.classList.contains("open"));
+      });
+      document.addEventListener("click", (e) => {
+        if (!container.contains(e.target) && e.target !== toggle) setThemeMenu(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setThemeMenu(false);
+      });
+    }
 
     container.querySelectorAll("[data-theme-opt]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -141,8 +164,17 @@
         if (nextTheme !== document.documentElement.getAttribute("data-theme")) {
           applyTheme(nextTheme, true);
         }
+        setThemeMenu(false);
       });
     });
+  }
+
+  function setThemeMenu(open) {
+    const container = document.getElementById("theme-switcher");
+    const toggle = document.getElementById("theme-toggle");
+    if (!container || !toggle) return;
+    container.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
   function initTheme() {
@@ -162,6 +194,13 @@
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-checked", isActive ? "true" : "false");
     });
+
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      toggle.innerHTML = ICONS[meta.icon];
+      toggle.setAttribute("aria-label", `Theme: ${meta.label} (change theme)`);
+      toggle.title = meta.label;
+    }
 
     window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: meta.id } }));
     if (notify) {
@@ -554,6 +593,7 @@
         html = renderHome();
     }
     main.innerHTML = html;
+    document.body.setAttribute("data-page", state.page);
 
     document.querySelectorAll("[data-nav]").forEach((el) => {
       if (el.classList.contains("nav-btn")) {
@@ -571,8 +611,15 @@
       window.location.hash = `#${valid}`;
     }
     document.getElementById("mobile-nav").classList.remove("open");
+    document.getElementById("mobile-menu-btn").setAttribute("aria-expanded", "false");
     renderCurrentPage();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const rootStyle = document.documentElement.style;
+    const prevBehavior = rootStyle.scrollBehavior;
+    rootStyle.scrollBehavior = "auto";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    requestAnimationFrame(() => {
+      rootStyle.scrollBehavior = prevBehavior;
+    });
   }
 
   function bindPageEvents() {
@@ -2208,8 +2255,9 @@
       navigateTo("home");
     });
 
-    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-      document.getElementById("mobile-nav").classList.toggle("open");
+    document.getElementById("mobile-menu-btn").addEventListener("click", (e) => {
+      const isOpen = document.getElementById("mobile-nav").classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
 
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
