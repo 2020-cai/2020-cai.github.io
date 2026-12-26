@@ -979,7 +979,7 @@ window.SITE_DATA = {
 
   gallery: [
     {
-      src: "assets/sim-eq-supershear-rupture.gif",
+      src: "assets/sim-eq-supershear-rupture.gif?v=2",
       category: "Dynamic Rupture",
       isDiagram: true,
       title: "Supershear Earthquake Rupture with Off-Fault Damage",
