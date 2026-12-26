@@ -979,6 +979,15 @@ window.SITE_DATA = {
 
   gallery: [
     {
+      src: "assets/sim-eq-supershear-rupture.gif",
+      category: "Dynamic Rupture",
+      isDiagram: true,
+      title: "Supershear Earthquake Rupture with Off-Fault Damage",
+      date: "FDEM-MFI · GPU",
+      caption:
+        "Bilateral dynamic earthquake rupture, daughter-crack supershear transition, and coseismic off-fault fracture network (~683k unstructured elements on NVIDIA A100)."
+    },
+    {
       src: "assets/sim-ae-fault-seismicity.gif",
       category: "Induced Seismicity",
       isDiagram: true,

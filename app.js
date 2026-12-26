@@ -526,7 +526,7 @@
     return `
       <section class="page-section">
         <h1 class="pub-page-title">Gallery</h1>
-        <p class="page-lead gallery-lead">Multiphysics FDEM animations (THM, hydraulic fracturing, induced seismicity, and FSI). Select any item to zoom.</p>
+        <p class="page-lead gallery-lead">Multiphysics FDEM animations (dynamic earthquake rupture, THM, hydraulic fracturing, induced seismicity, and FSI). Select any item to zoom.</p>
 
         ${
           categories.length > 1
