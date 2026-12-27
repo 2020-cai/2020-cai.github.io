@@ -979,6 +979,15 @@ window.SITE_DATA = {
 
   gallery: [
     {
+      src: "assets/sim-gouge-fragmentation.gif?v=1",
+      category: "Fault Mechanics",
+      isDiagram: true,
+      title: "Periodic Fault Gouge Fragmentation & PSZ Localization",
+      date: "FDEM-MFI · GPU",
+      caption:
+        "Grain-scale comminution of 158 angular quartz grains into >7,300 discrete fragments under 40 MPa servo confinement, spontaneous principal slip zone (PSZ) localization, and macroscopic frictional weakening (NVIDIA A100)."
+    },
+    {
       src: "assets/sim-eq-supershear-rupture.gif?v=2",
       category: "Dynamic Rupture",
       isDiagram: true,
